@@ -16,9 +16,10 @@
 <meta property="og:image" content="https://prpf31.org/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PRPF31 Patient Community: a DNA double helix inside a green and gold ring with a rising sun, beside the words PRPF31 Patient Community.">
+<meta property="og:image:alt" content="The PRPF31 logo on midnight navy: an eye whose iris holds a DNA double helix and a golden sunburst, above the word PRPF31.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>document.documentElement.classList.add('js');</script>
@@ -221,27 +222,27 @@
 <style>
 @font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
-/* Layout: one calm reading column on a pale sage ground, opened by a deep-navy band where the emblem rises like the logo's sunrise. Built for low vision first. */
+/* Layout: one calm reading column on a pale blue ground, opened by a midnight-navy band that carries the eye logo. Built for low vision first. */
 :root {
-  --bg: #f3f6f4;
-  --panel: #e3ece8;
-  --ink: #0b232b;
-  --muted: #33474d;
-  --link: #1d5546;
-  --rule: #bfd0ca;
-  --marker: #0b232b;
-  --marker-ink: #f8f4e9;
-  --focus: #1d5546;
-  --dia-sage-fill: #d6e9e0;
-  --dia-sage-stroke: #1d5546;
-  --dia-gold-fill: #f6e2b4;
-  --dia-gold-stroke: #8a5a10;
-  --dia-off: #dfe5e2;
-  --hero-bg: #012631;
-  --hero-ink: #f8f4e9;
-  --hero-muted: #c9d9d4;
-  --hero-sage: #a2d1bc;
-  --hero-gold: #f0c879;
+  --bg: #F2F5F9;
+  --panel: #E3EAF3;
+  --ink: #0E1E33;
+  --muted: #4A5D6E;
+  --link: #1F4E7A;
+  --rule: #C3D0DF;
+  --marker: #0E1E33;
+  --marker-ink: #F8F4E9;
+  --focus: #1F4E7A;
+  --dia-blue-fill: #D9E6F3;
+  --dia-blue-stroke: #1F4E7A;
+  --dia-gold-fill: #FBE6BC;
+  --dia-gold-stroke: #8A5A10;
+  --dia-off: #DFE5EC;
+  --hero-bg: #001839;
+  --hero-ink: #F8F4E9;
+  --hero-muted: #C5D3E3;
+  --hero-blue: #9CC3E6;
+  --hero-gold: #FDCB72;
   --font: "Atkinson Hyperlegible", "Verdana", "Segoe UI", system-ui, sans-serif;
   --measure: 44rem;
   --page: 70rem;
@@ -249,38 +250,38 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #071b22;
-    --panel: #0e2c35;
-    --ink: #eef2ef;
-    --muted: #bfcdc9;
-    --link: #a9d8c3;
-    --rule: #26464f;
-    --marker: #f0c879;
-    --marker-ink: #0a2b35;
-    --focus: #f0c879;
-    --dia-sage-fill: #1c4741;
-    --dia-sage-stroke: #a9d8c3;
-    --dia-gold-fill: #4d3d16;
-    --dia-gold-stroke: #f0c879;
-    --dia-off: #1a333b;
+    --bg: #04111F;
+    --panel: #0B2340;
+    --ink: #EEF2F7;
+    --muted: #B9C7D6;
+    --link: #9CC3E6;
+    --rule: #22395A;
+    --marker: #FDCB72;
+    --marker-ink: #001839;
+    --focus: #FDCB72;
+    --dia-blue-fill: #143457;
+    --dia-blue-stroke: #9CC3E6;
+    --dia-gold-fill: #4D3D16;
+    --dia-gold-stroke: #FDCB72;
+    --dia-off: #172B44;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #071b22;
-  --panel: #0e2c35;
-  --ink: #eef2ef;
-  --muted: #bfcdc9;
-  --link: #a9d8c3;
-  --rule: #26464f;
-  --marker: #f0c879;
-  --marker-ink: #0a2b35;
-  --focus: #f0c879;
-  --dia-sage-fill: #1c4741;
-  --dia-sage-stroke: #a9d8c3;
-  --dia-gold-fill: #4d3d16;
-  --dia-gold-stroke: #f0c879;
-  --dia-off: #1a333b;
+  --bg: #04111F;
+  --panel: #0B2340;
+  --ink: #EEF2F7;
+  --muted: #B9C7D6;
+  --link: #9CC3E6;
+  --rule: #22395A;
+  --marker: #FDCB72;
+  --marker-ink: #001839;
+  --focus: #FDCB72;
+  --dia-blue-fill: #143457;
+  --dia-blue-stroke: #9CC3E6;
+  --dia-gold-fill: #4D3D16;
+  --dia-gold-stroke: #FDCB72;
+  --dia-off: #172B44;
   color-scheme: dark;
 }
 
@@ -321,14 +322,16 @@ main.wrap, footer .wrap { max-width: calc(var(--measure) + 2.5rem); }
   color: var(--hero-ink);
   border-bottom: 4px solid var(--hero-gold);
 }
-.hero a { color: var(--hero-sage); }
+.hero a { color: var(--hero-blue); }
 .hero :focus-visible { outline-color: var(--hero-gold); }
 .topbar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end;
   gap: 0.75rem 1.5rem; padding-block: 0.5rem 1rem;
 }
 .site-name { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.01em; color: var(--hero-ink) !important; text-decoration: none; }
-.site-name span { color: var(--hero-sage); }
+.site-name { display: inline-flex; align-items: center; }
+.site-icon { width: 2rem; height: 2rem; flex: none; margin-right: 0.5rem; }
+.site-name span { color: var(--hero-blue); }
 .textsize { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; color: var(--hero-muted); }
 .textsize button {
   font: inherit; font-weight: 700; color: var(--hero-ink);
@@ -340,7 +343,7 @@ main.wrap, footer .wrap { max-width: calc(var(--measure) + 2.5rem); }
 .textsize button[aria-pressed="true"] { background: var(--hero-ink); color: var(--hero-bg); border-color: var(--hero-ink); }
 
 .hero-body { display: grid; gap: 1.5rem; padding-block: 1rem 3rem; justify-items: center; text-align: center; }
-.emblem { width: 15rem; max-width: 70%; margin-inline: auto; display: block; }
+.emblem { width: 22rem; max-width: 85%; margin-inline: auto; display: block; }
 h1 {
   font-size: clamp(2.75rem, 1.6rem + 4.5vw, 4rem);
   line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.01em;
@@ -354,7 +357,7 @@ h1 {
 }
 .btn-primary { background: var(--hero-gold); color: var(--hero-bg) !important; border: 2px solid var(--hero-gold); }
 .btn-secondary { color: var(--hero-ink) !important; border: 2px solid var(--hero-ink); }
-.btn-primary:hover { background: #f6d896; }
+.btn-primary:hover { background: #FEDC9A; }
 .btn-secondary:hover { background: rgba(248, 244, 233, 0.12); }
 
 /* Site bar: the section menu, pinned to the top while reading.
@@ -502,7 +505,7 @@ figure.dia figcaption { margin-top: 0.875rem; font-size: 1.125rem; line-height: 
 .dia .s { font-size: 21px; }
 .dia .b { font-weight: 700; }
 .dia .box { fill: var(--panel); stroke: var(--rule); stroke-width: 2; }
-.dia .sage { fill: var(--dia-sage-fill); stroke: var(--dia-sage-stroke); stroke-width: 2; }
+.dia .blue { fill: var(--dia-blue-fill); stroke: var(--dia-blue-stroke); stroke-width: 2; }
 .dia .gold { fill: var(--dia-gold-fill); stroke: var(--dia-gold-stroke); stroke-width: 2.5; }
 .dia .off { fill: var(--dia-off); stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 4; }
 .dia .track { fill: var(--panel); stroke: var(--rule); stroke-width: 2; }
@@ -512,7 +515,7 @@ figure.dia figcaption { margin-top: 0.875rem; font-size: 1.125rem; line-height: 
 .dia .dash { stroke-dasharray: 6 5; }
 .dia .ah { fill: var(--muted); }
 .dia .eyeball { fill: var(--panel); stroke: var(--muted); stroke-width: 2.5; }
-.dia .lens { fill: var(--dia-sage-fill); stroke: var(--dia-sage-stroke); stroke-width: 2; }
+.dia .lens { fill: var(--dia-blue-fill); stroke: var(--dia-blue-stroke); stroke-width: 2; }
 .dia .retina { fill: none; stroke: var(--dia-gold-stroke); stroke-width: 10; stroke-linecap: round; }
 .dia .ray { fill: none; stroke: var(--dia-gold-stroke); stroke-width: 1.75; stroke-dasharray: 5 5; }
 .dia .zoom { fill: none; stroke: var(--ink); stroke-width: 2.5; }
@@ -531,7 +534,7 @@ figure.sim { max-width: none; }
 @media (max-width: 30rem) {
   body { font-size: 1.2rem; }
   .textsize-label { display: none; }
-  .emblem { width: 12rem; }
+  .emblem { width: 17rem; }
   .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -541,12 +544,12 @@ figure.sim { max-width: none; }
 </style>
 </head>
 <body id="top">
-<div style="background:#f0c879;color:#012631;font:700 1rem/1.4 system-ui,sans-serif;text-align:center;padding:0.5rem 1rem">Staging preview of unpublished changes. The live site is <a href="https://prpf31.org" style="color:#012631">prpf31.org</a>.</div>
+<div style="background:#FDCB72;color:#001839;font:700 1rem/1.4 system-ui,sans-serif;text-align:center;padding:0.5rem 1rem">Staging preview of unpublished changes. The live site is <a href="https://prpf31.org" style="color:#001839">prpf31.org</a>.</div>
 <a class="skip" href="#main">Skip to main content</a>
 
 <div class="sitebar">
   <div class="wrap sitebar-inner">
-    <a class="site-name" href="#top">PRPF31<span>.org</span></a>
+    <a class="site-name" href="#top"><img class="site-icon" src="assets/logo-icon.svg" width="32" height="32" alt="">PRPF31<span>.org</span></a>
     <nav class="sitenav" aria-label="Sections">
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
       <div class="menu-panel" id="menu-panel">
@@ -604,7 +607,7 @@ figure.sim { max-width: none; }
       </div>
     </div>
     <div class="hero-body">
-      <img class="emblem" src="assets/logo.png" width="640" height="640" alt="PRPF31 Patient Community logo: a DNA double helix inside a green and gold ring, with a rising sun">
+      <img class="emblem" src="assets/logo-mark-reversed.svg" width="1108" height="697" alt="PRPF31 logo: an eye whose iris holds a DNA double helix and a golden sunburst">
       <h1>PRPF31 Patient Community</h1>
       <div class="actions">
         <a class="btn btn-primary" href="https://www.facebook.com/groups/prpf31">Join our private group</a>
@@ -630,12 +633,12 @@ figure.sim { max-width: none; }
     <h2 id="what-h">PRPF31 Explained</h2>
     <p><a href="https://medlineplus.gov/genetics/condition/retinitis-pigmentosa/">Retinitis pigmentosa</a> (RP) is a group of inherited conditions in which the retina's light-sensing cells lose function over time. PRPF31 is one of the genes that cause it. RP caused by PRPF31 is also called RP11, its older name. Genetic test reports usually name the gene and the specific change in it that causes the disease. That change is also called a mutation or, on the report itself, a pathogenic or likely pathogenic variant.</p>
     <figure class="dia" id="dia-eye">
-      <svg viewBox="0 0 440 500" role="img" aria-label="Diagram of the eye. Light passes through the lens and lands on the retina at the back of the eye. A close-up shows the retina's light-sensing cells, the rods and cones, standing on a support layer called the RPE."><circle class="eyeball" cx="178" cy="140" r="112"/><path class="ln" d="M80 78Q32 140 80 202"/><path class="ray" d="M2 106L106 106L282 140"/><path class="ray" d="M2 140L106 140L282 140"/><path class="ray" d="M2 174L106 174L282 140"/><ellipse class="lens" cx="106" cy="140" rx="13" ry="40"/><path class="retina" d="M223.6 46.5A104 104 0 0 1 223.6 233.5"/><text class="s" x="2" y="92" text-anchor="start">Light</text><text class="s" x="100" y="208" text-anchor="start">Lens</text><path class="ln thin" d="M263.7 67.2L330 38"/><text class="s b" x="336" y="44" text-anchor="start">Retina</text><path class="ln dash thin" d="M250.2 208.2L4 290M278.2 208.2L436 290"/><circle class="zoom" cx="264.2" cy="198.2" r="18"/><rect class="box" x="2" y="290" width="436" height="206" rx="14"/><rect class="sage" x="22" y="326" width="18" height="104" rx="9"/><path class="sage" d="M52 430V384Q65 354 78 384V430Z"/><rect class="sage" x="90" y="326" width="18" height="104" rx="9"/><rect class="sage" x="120" y="326" width="18" height="104" rx="9"/><path class="sage" d="M150 430V384Q163 354 176 384V430Z"/><rect class="sage" x="188" y="326" width="18" height="104" rx="9"/><rect class="gold" x="16" y="434" width="208" height="30" rx="6"/><text class="s b" x="240" y="342" text-anchor="start">Light-sensing</text><text class="s" x="240" y="368" text-anchor="start">cells (rods</text><text class="s" x="240" y="394" text-anchor="start">and cones)</text><text class="s b" x="240" y="456" text-anchor="start">Support layer</text><text class="s" x="240" y="482" text-anchor="start">(RPE)</text></svg>
+      <svg viewBox="0 0 440 500" role="img" aria-label="Diagram of the eye. Light passes through the lens and lands on the retina at the back of the eye. A close-up shows the retina's light-sensing cells, the rods and cones, standing on a support layer called the RPE."><circle class="eyeball" cx="178" cy="140" r="112"/><path class="ln" d="M80 78Q32 140 80 202"/><path class="ray" d="M2 106L106 106L282 140"/><path class="ray" d="M2 140L106 140L282 140"/><path class="ray" d="M2 174L106 174L282 140"/><ellipse class="lens" cx="106" cy="140" rx="13" ry="40"/><path class="retina" d="M223.6 46.5A104 104 0 0 1 223.6 233.5"/><text class="s" x="2" y="92" text-anchor="start">Light</text><text class="s" x="100" y="208" text-anchor="start">Lens</text><path class="ln thin" d="M263.7 67.2L330 38"/><text class="s b" x="336" y="44" text-anchor="start">Retina</text><path class="ln dash thin" d="M250.2 208.2L4 290M278.2 208.2L436 290"/><circle class="zoom" cx="264.2" cy="198.2" r="18"/><rect class="box" x="2" y="290" width="436" height="206" rx="14"/><rect class="blue" x="22" y="326" width="18" height="104" rx="9"/><path class="blue" d="M52 430V384Q65 354 78 384V430Z"/><rect class="blue" x="90" y="326" width="18" height="104" rx="9"/><rect class="blue" x="120" y="326" width="18" height="104" rx="9"/><path class="blue" d="M150 430V384Q163 354 176 384V430Z"/><rect class="blue" x="188" y="326" width="18" height="104" rx="9"/><rect class="gold" x="16" y="434" width="208" height="30" rx="6"/><text class="s b" x="240" y="342" text-anchor="start">Light-sensing</text><text class="s" x="240" y="368" text-anchor="start">cells (rods</text><text class="s" x="240" y="394" text-anchor="start">and cones)</text><text class="s b" x="240" y="456" text-anchor="start">Support layer</text><text class="s" x="240" y="482" text-anchor="start">(RPE)</text></svg>
       <figcaption>RP affects the retina at the back of the eye: its light-sensing cells and the support layer beneath them.</figcaption>
     </figure>
     <p>Every cell edits its genetic instructions before using them, a step called splicing. The PRPF31 protein is one of the parts that hold the cell's editing machinery together. Most of us with PRPF31 RP have one copy of the gene that doesn't work, so our cells make less of the protein than they need. The leading explanation for why the retina suffers is that it is one of the busiest tissues in the body. The rest of the body does not seem to be affected.</p>
     <figure class="dia" id="dia-splicing">
-      <svg viewBox="0 0 440 736" role="img" aria-label="How splicing works, in four steps. 1: a gene is copied. The copy has exons, which are kept, and introns, which are cut out. 2: the cell's editing machine grips both ends of an intron, which folds up into a loop. PRPF31 holds the machine together. 3: the intron loop is cut out and the exons are joined. 4: the cell reads the edited copy to make a protein."><circle class="num" cx="17" cy="17" r="17"/><text class="numt" x="17" y="24" text-anchor="middle">1</text><text class="t b" x="46" y="25" text-anchor="start">The gene is copied</text><rect class="sage" x="1" y="50" width="144" height="34" rx="6"/><text class="s b" x="73" y="74" text-anchor="middle">Exon</text><rect class="intron" x="151" y="50" width="138" height="34" rx="6"/><text class="s b" x="220" y="74" text-anchor="middle">Intron</text><rect class="sage" x="295" y="50" width="144" height="34" rx="6"/><text class="s b" x="367" y="74" text-anchor="middle">Exon</text><text class="s" x="0" y="116" text-anchor="start">Exons are kept. Introns are cut out.</text><circle class="num" cx="17" cy="162" r="17"/><text class="numt" x="17" y="169" text-anchor="middle">2</text><text class="t b" x="46" y="170" text-anchor="start">The intron loops out</text><path class="band-o" d="M186 339C116 197 324 197 254 339"/><path class="band-i" d="M186 339C116 197 324 197 254 339"/><text class="s b" x="220" y="209" text-anchor="middle">Intron</text><rect class="sage" x="1" y="311" width="158" height="34" rx="6"/><text class="s b" x="56" y="335" text-anchor="middle">Exon</text><rect class="sage" x="281" y="311" width="158" height="34" rx="6"/><text class="s b" x="384" y="335" text-anchor="middle">Exon</text><rect class="mach" x="112" y="293" width="216" height="86" rx="16"/><text class="s b" x="220" y="321" text-anchor="middle">Editing machine</text><rect class="gold" x="162" y="331" width="116" height="36" rx="9"/><text class="s b" x="220" y="356" text-anchor="middle">PRPF31</text><text class="s" x="0" y="413" text-anchor="start">The machine grips both ends of the intron.</text><text class="s" x="0" y="441" text-anchor="start">PRPF31 holds the machine together.</text><circle class="num" cx="17" cy="497" r="17"/><text class="numt" x="17" y="504" text-anchor="middle">3</text><text class="t b" x="46" y="505" text-anchor="start">The exons are joined</text><rect class="sage" x="1" y="544" width="120" height="34" rx="6"/><text class="s b" x="61" y="568" text-anchor="middle">Exon</text><rect class="sage" x="121" y="544" width="120" height="34" rx="6"/><text class="s b" x="181" y="568" text-anchor="middle">Exon</text><path class="band-o" d="M270 561a30 30 0 1 0 60 0a30 30 0 1 0 -60 0"/><path class="band-i" d="M270 561a30 30 0 1 0 60 0a30 30 0 1 0 -60 0"/><text class="s b" x="356" y="556" text-anchor="start">Intron</text><text class="s" x="356" y="582" text-anchor="start">removed</text><circle class="num" cx="17" cy="647" r="17"/><text class="numt" x="17" y="654" text-anchor="middle">4</text><text class="t b" x="46" y="655" text-anchor="start">The cell makes protein</text><path class="chain" d="M14.0 704.0 L35.0 716.5 L56.0 719.6 L77.0 710.8 L98.0 696.9 L119.0 688.4 L140.0 691.6 L161.0 704.3 L182.0 716.7 L203.0 719.5 L224.0 710.6 L245.0 696.7 L266.0 688.3"/><circle class="gold" cx="14.0" cy="704.0" r="9"/><circle class="gold" cx="35.0" cy="716.5" r="9"/><circle class="gold" cx="56.0" cy="719.6" r="9"/><circle class="gold" cx="77.0" cy="710.8" r="9"/><circle class="gold" cx="98.0" cy="696.9" r="9"/><circle class="gold" cx="119.0" cy="688.4" r="9"/><circle class="gold" cx="140.0" cy="691.6" r="9"/><circle class="gold" cx="161.0" cy="704.3" r="9"/><circle class="gold" cx="182.0" cy="716.7" r="9"/><circle class="gold" cx="203.0" cy="719.5" r="9"/><circle class="gold" cx="224.0" cy="710.6" r="9"/><circle class="gold" cx="245.0" cy="696.7" r="9"/><circle class="gold" cx="266.0" cy="688.3" r="9"/><text class="s b" x="292" y="712" text-anchor="start">Protein</text></svg>
+      <svg viewBox="0 0 440 736" role="img" aria-label="How splicing works, in four steps. 1: a gene is copied. The copy has exons, which are kept, and introns, which are cut out. 2: the cell's editing machine grips both ends of an intron, which folds up into a loop. PRPF31 holds the machine together. 3: the intron loop is cut out and the exons are joined. 4: the cell reads the edited copy to make a protein."><circle class="num" cx="17" cy="17" r="17"/><text class="numt" x="17" y="24" text-anchor="middle">1</text><text class="t b" x="46" y="25" text-anchor="start">The gene is copied</text><rect class="blue" x="1" y="50" width="144" height="34" rx="6"/><text class="s b" x="73" y="74" text-anchor="middle">Exon</text><rect class="intron" x="151" y="50" width="138" height="34" rx="6"/><text class="s b" x="220" y="74" text-anchor="middle">Intron</text><rect class="blue" x="295" y="50" width="144" height="34" rx="6"/><text class="s b" x="367" y="74" text-anchor="middle">Exon</text><text class="s" x="0" y="116" text-anchor="start">Exons are kept. Introns are cut out.</text><circle class="num" cx="17" cy="162" r="17"/><text class="numt" x="17" y="169" text-anchor="middle">2</text><text class="t b" x="46" y="170" text-anchor="start">The intron loops out</text><path class="band-o" d="M186 339C116 197 324 197 254 339"/><path class="band-i" d="M186 339C116 197 324 197 254 339"/><text class="s b" x="220" y="209" text-anchor="middle">Intron</text><rect class="blue" x="1" y="311" width="158" height="34" rx="6"/><text class="s b" x="56" y="335" text-anchor="middle">Exon</text><rect class="blue" x="281" y="311" width="158" height="34" rx="6"/><text class="s b" x="384" y="335" text-anchor="middle">Exon</text><rect class="mach" x="112" y="293" width="216" height="86" rx="16"/><text class="s b" x="220" y="321" text-anchor="middle">Editing machine</text><rect class="gold" x="162" y="331" width="116" height="36" rx="9"/><text class="s b" x="220" y="356" text-anchor="middle">PRPF31</text><text class="s" x="0" y="413" text-anchor="start">The machine grips both ends of the intron.</text><text class="s" x="0" y="441" text-anchor="start">PRPF31 holds the machine together.</text><circle class="num" cx="17" cy="497" r="17"/><text class="numt" x="17" y="504" text-anchor="middle">3</text><text class="t b" x="46" y="505" text-anchor="start">The exons are joined</text><rect class="blue" x="1" y="544" width="120" height="34" rx="6"/><text class="s b" x="61" y="568" text-anchor="middle">Exon</text><rect class="blue" x="121" y="544" width="120" height="34" rx="6"/><text class="s b" x="181" y="568" text-anchor="middle">Exon</text><path class="band-o" d="M270 561a30 30 0 1 0 60 0a30 30 0 1 0 -60 0"/><path class="band-i" d="M270 561a30 30 0 1 0 60 0a30 30 0 1 0 -60 0"/><text class="s b" x="356" y="556" text-anchor="start">Intron</text><text class="s" x="356" y="582" text-anchor="start">removed</text><circle class="num" cx="17" cy="647" r="17"/><text class="numt" x="17" y="654" text-anchor="middle">4</text><text class="t b" x="46" y="655" text-anchor="start">The cell makes protein</text><path class="chain" d="M14.0 704.0 L35.0 716.5 L56.0 719.6 L77.0 710.8 L98.0 696.9 L119.0 688.4 L140.0 691.6 L161.0 704.3 L182.0 716.7 L203.0 719.5 L224.0 710.6 L245.0 696.7 L266.0 688.3"/><circle class="gold" cx="14.0" cy="704.0" r="9"/><circle class="gold" cx="35.0" cy="716.5" r="9"/><circle class="gold" cx="56.0" cy="719.6" r="9"/><circle class="gold" cx="77.0" cy="710.8" r="9"/><circle class="gold" cx="98.0" cy="696.9" r="9"/><circle class="gold" cx="119.0" cy="688.4" r="9"/><circle class="gold" cx="140.0" cy="691.6" r="9"/><circle class="gold" cx="161.0" cy="704.3" r="9"/><circle class="gold" cx="182.0" cy="716.7" r="9"/><circle class="gold" cx="203.0" cy="719.5" r="9"/><circle class="gold" cx="224.0" cy="710.6" r="9"/><circle class="gold" cx="245.0" cy="696.7" r="9"/><circle class="gold" cx="266.0" cy="688.3" r="9"/><text class="s b" x="292" y="712" text-anchor="start">Protein</text></svg>
       <figcaption>Splicing, step by step. With too little PRPF31, the editing machine works less well, and the retina seems to be hit hardest.</figcaption>
     </figure>
     <p>PRPF31 RP is rare. Even so, PRPF31 is one of the most common genetic causes of autosomal dominant RP and is probably undercounted, because some people with a PRPF31 change never have symptoms.</p>
@@ -664,7 +667,7 @@ figure.sim { max-width: none; }
     <h2 id="inheritance-h">Inheritance</h2>
     <p>Everyone has two copies of the PRPF31 gene, one inherited from each biological parent. PRPF31 RP is autosomal dominant: one changed copy of the gene (a mutation) is enough to put someone at risk. Each child of a person who has it has a 50% chance of inheriting it, sons and daughters alike.</p>
     <figure class="dia" id="dia-inheritance">
-      <svg viewBox="0 0 440 426" role="img" aria-label="A parent with the PRPF31 change and a parent without it. Each child gets one copy of the gene from each parent. Of four children, two inherit the change and may or may not develop symptoms, and two do not inherit it."><rect class="box" x="2" y="2" width="206" height="116" rx="14"/><text class="s b" x="105" y="36" text-anchor="middle">Parent with</text><text class="s b" x="105" y="62" text-anchor="middle">the change</text><rect class="off" x="53" y="80" width="48" height="20" rx="10"/><rect class="sage" x="109" y="80" width="48" height="20" rx="10"/><rect class="box" x="232" y="2" width="206" height="116" rx="14"/><text class="s b" x="335" y="36" text-anchor="middle">Parent without</text><text class="s b" x="335" y="62" text-anchor="middle">the change</text><rect class="sage" x="283" y="80" width="48" height="20" rx="10"/><rect class="sage" x="339" y="80" width="48" height="20" rx="10"/><path class="ln" d="M208 60H232M220 60V140H24"/><path class="ln" d="M24 140V364"/><path class="ln" d="M24 172H44"/><rect class="off" x="50" y="162" width="48" height="20" rx="10"/><rect class="sage" x="106" y="162" width="48" height="20" rx="10"/><path class="ln" d="M24 236H44"/><rect class="off" x="50" y="226" width="48" height="20" rx="10"/><rect class="sage" x="106" y="226" width="48" height="20" rx="10"/><path class="ln" d="M24 300H44"/><rect class="sage" x="50" y="290" width="48" height="20" rx="10"/><rect class="sage" x="106" y="290" width="48" height="20" rx="10"/><path class="ln" d="M24 364H44"/><rect class="sage" x="50" y="354" width="48" height="20" rx="10"/><rect class="sage" x="106" y="354" width="48" height="20" rx="10"/><path class="ln thin" d="M168 158H176V250H168"/><text class="s b" x="192" y="185" text-anchor="start">Inherited</text><text class="s" x="192" y="211" text-anchor="start">may or may not</text><text class="s" x="192" y="237" text-anchor="start">have symptoms</text><path class="ln thin" d="M168 286H176V378H168"/><text class="s b" x="192" y="339" text-anchor="start">Not inherited</text><rect class="off" x="2" y="400" width="44" height="20" rx="10"/><text class="s" x="56" y="416" text-anchor="start">Changed copy</text><rect class="sage" x="232" y="400" width="44" height="20" rx="10"/><text class="s" x="286" y="416" text-anchor="start">Working copy</text></svg>
+      <svg viewBox="0 0 440 426" role="img" aria-label="A parent with the PRPF31 change and a parent without it. Each child gets one copy of the gene from each parent. Of four children, two inherit the change and may or may not develop symptoms, and two do not inherit it."><rect class="box" x="2" y="2" width="206" height="116" rx="14"/><text class="s b" x="105" y="36" text-anchor="middle">Parent with</text><text class="s b" x="105" y="62" text-anchor="middle">the change</text><rect class="off" x="53" y="80" width="48" height="20" rx="10"/><rect class="blue" x="109" y="80" width="48" height="20" rx="10"/><rect class="box" x="232" y="2" width="206" height="116" rx="14"/><text class="s b" x="335" y="36" text-anchor="middle">Parent without</text><text class="s b" x="335" y="62" text-anchor="middle">the change</text><rect class="blue" x="283" y="80" width="48" height="20" rx="10"/><rect class="blue" x="339" y="80" width="48" height="20" rx="10"/><path class="ln" d="M208 60H232M220 60V140H24"/><path class="ln" d="M24 140V364"/><path class="ln" d="M24 172H44"/><rect class="off" x="50" y="162" width="48" height="20" rx="10"/><rect class="blue" x="106" y="162" width="48" height="20" rx="10"/><path class="ln" d="M24 236H44"/><rect class="off" x="50" y="226" width="48" height="20" rx="10"/><rect class="blue" x="106" y="226" width="48" height="20" rx="10"/><path class="ln" d="M24 300H44"/><rect class="blue" x="50" y="290" width="48" height="20" rx="10"/><rect class="blue" x="106" y="290" width="48" height="20" rx="10"/><path class="ln" d="M24 364H44"/><rect class="blue" x="50" y="354" width="48" height="20" rx="10"/><rect class="blue" x="106" y="354" width="48" height="20" rx="10"/><path class="ln thin" d="M168 158H176V250H168"/><text class="s b" x="192" y="185" text-anchor="start">Inherited</text><text class="s" x="192" y="211" text-anchor="start">may or may not</text><text class="s" x="192" y="237" text-anchor="start">have symptoms</text><path class="ln thin" d="M168 286H176V378H168"/><text class="s b" x="192" y="339" text-anchor="start">Not inherited</text><rect class="off" x="2" y="400" width="44" height="20" rx="10"/><text class="s" x="56" y="416" text-anchor="start">Changed copy</text><rect class="blue" x="232" y="400" width="44" height="20" rx="10"/><text class="s" x="286" y="416" text-anchor="start">Working copy</text></svg>
       <figcaption>Each child has a 50% chance of inheriting the change. Some who inherit it never develop symptoms but can still pass it on.</figcaption>
     </figure>
     <p>What makes PRPF31 unusual is that some people with a PRPF31 change never lose any sight. This is called <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7065041/">incomplete penetrance</a>. In some people the healthy copy of the gene works harder and makes up most of the shortfall. Inherited differences act like a dimmer on the healthy copy and help decide who is affected. The best confirmed is a stretch of repeated DNA right next to the gene called MSR1: four copies of the repeat on the healthy copy, instead of three, are linked to staying symptom-free. Another is a gene called CNOT3, which can act as a brake on PRPF31. Researchers are still working out how these and other factors combine. So the condition can seem to skip a generation: a parent with normal sight can still pass it on.</p>
