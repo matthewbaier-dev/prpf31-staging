@@ -316,14 +316,28 @@ strong { font-weight: 700; }
 .wrap { max-width: var(--page); margin-inline: auto; padding-inline: 1.25rem; }
 main.wrap, footer .wrap { max-width: calc(var(--measure) + 2.5rem); }
 
-/* Hero band: the same deep navy in both themes, so the emblem always sits on its own ground */
+/* Masthead: white in light mode so the full-colour logo sits on a light ground; midnight navy with the reversed logo in dark mode, to spare light-sensitive eyes */
 .hero {
   background: var(--hero-bg);
   color: var(--hero-ink);
   border-bottom: 4px solid var(--hero-gold);
 }
+.hero {
+  --hero-bg: #FFFFFF; --hero-ink: #0E1E33; --hero-muted: #4A5D6E; --hero-blue: #1F4E7A; --hero-focus: #1F4E7A;
+  --cta-bg: #001839; --cta-ink: #F8F4E9; --cta-hover: #1F4E7A; --ghost-hover: rgba(0, 24, 57, 0.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero {
+    --hero-bg: #001839; --hero-ink: #F8F4E9; --hero-muted: #C5D3E3; --hero-blue: #9CC3E6; --hero-focus: #FDCB72;
+    --cta-bg: #FDCB72; --cta-ink: #001839; --cta-hover: #FEDC9A; --ghost-hover: rgba(248, 244, 233, 0.12);
+  }
+}
+:root[data-theme="dark"] .hero {
+  --hero-bg: #001839; --hero-ink: #F8F4E9; --hero-muted: #C5D3E3; --hero-blue: #9CC3E6; --hero-focus: #FDCB72;
+  --cta-bg: #FDCB72; --cta-ink: #001839; --cta-hover: #FEDC9A; --ghost-hover: rgba(248, 244, 233, 0.12);
+}
 .hero a { color: var(--hero-blue); }
-.hero :focus-visible { outline-color: var(--hero-gold); }
+.hero :focus-visible { outline-color: var(--hero-focus); }
 .topbar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end;
   gap: 0.75rem 1.5rem; padding-block: 0.5rem 1rem;
@@ -343,7 +357,7 @@ main.wrap, footer .wrap { max-width: calc(var(--measure) + 2.5rem); }
 .textsize button[aria-pressed="true"] { background: var(--hero-ink); color: var(--hero-bg); border-color: var(--hero-ink); }
 
 .hero-body { display: grid; gap: 1.5rem; padding-block: 1rem 3rem; justify-items: center; text-align: center; }
-.emblem { width: 22rem; max-width: 85%; margin-inline: auto; display: block; }
+.emblem { width: 21rem; max-width: 80%; margin-inline: auto; display: block; }
 h1 {
   font-size: clamp(2.75rem, 1.6rem + 4.5vw, 4rem);
   line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.01em;
@@ -355,10 +369,10 @@ h1 {
   min-height: 3.25rem; padding: 0.6rem 1.4rem; border-radius: 8px;
   font-weight: 700; font-size: 1.15rem; text-decoration: none; line-height: 1.25;
 }
-.btn-primary { background: var(--hero-gold); color: var(--hero-bg) !important; border: 2px solid var(--hero-gold); }
+.btn-primary { background: var(--cta-bg); color: var(--cta-ink) !important; border: 2px solid var(--cta-bg); }
 .btn-secondary { color: var(--hero-ink) !important; border: 2px solid var(--hero-ink); }
-.btn-primary:hover { background: #FEDC9A; }
-.btn-secondary:hover { background: rgba(248, 244, 233, 0.12); }
+.btn-primary:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
+.btn-secondary:hover { background: var(--ghost-hover); }
 
 /* Site bar: the section menu, pinned to the top while reading.
    Narrow: one Menu button opens a panel. Wide: one dropdown per theme.
@@ -534,7 +548,7 @@ figure.sim { max-width: none; }
 @media (max-width: 30rem) {
   body { font-size: 1.2rem; }
   .textsize-label { display: none; }
-  .emblem { width: 17rem; }
+  .emblem { width: 15rem; }
   .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -607,7 +621,7 @@ figure.sim { max-width: none; }
       </div>
     </div>
     <div class="hero-body">
-      <img class="emblem" src="assets/logo-mark-reversed.svg" width="1108" height="697" alt="PRPF31 logo: an eye whose iris holds a DNA double helix and a golden sunburst">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-reversed.svg"><img class="emblem" src="assets/logo.svg" width="1108" height="842" alt="PRPF31 logo: an eye whose iris holds a DNA double helix and a golden sunburst, with PRPF31 beneath"></picture>
       <h1>PRPF31 Patient Community</h1>
       <div class="actions">
         <a class="btn btn-primary" href="https://www.facebook.com/groups/prpf31">Join our private group</a>
