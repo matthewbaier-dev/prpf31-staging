@@ -28,9 +28,9 @@ document.documentElement.classList.add('js');
   var r = document.documentElement;
   if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) { r.classList.add('motion'); }
   /* Staging only: compare font pairings with ?font=a|b|c */
-  var f = (location.search.match(/[?&]font=([a-f])/) || [])[1];
+  var f = (location.search.match(/[?&]font=([abef])/) || [])[1];
   try { if (f) { localStorage.setItem('prpf31-font', f); } else { f = localStorage.getItem('prpf31-font'); } } catch (e) {}
-  if (f && f !== 'a') { r.setAttribute('data-font', f); }
+  if (f === 'b' || f === 'e' || f === 'f') { r.setAttribute('data-font', f); }
 })();
 </script>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -723,7 +723,7 @@ html.motion main section.rv.in { opacity: 1; transform: none; }
 </style>
 </head>
 <body id="top">
-<div style="background:#FDCB72;color:#001839;font:700 1rem/1.4 system-ui,sans-serif;text-align:center;padding:0.5rem 1rem">Staging preview of unpublished changes. The live site is <a href="https://prpf31.org" style="color:#001839">prpf31.org</a>. <span class="fontpick">Compare fonts: <a href="?font=a">A</a> <a href="?font=b">B</a> <a href="?font=c">C</a> <a href="?font=d">D</a> <a href="?font=e">E</a> <a href="?font=f">F</a> <a class="fp-all" href="fonts.html">All side by side</a></span></div>
+<div style="background:#FDCB72;color:#001839;font:700 1rem/1.4 system-ui,sans-serif;text-align:center;padding:0.5rem 1rem">Staging preview of unpublished changes. The live site is <a href="https://prpf31.org" style="color:#001839">prpf31.org</a>. <span class="fontpick">Compare fonts: <a href="?font=a">A</a> <a href="?font=b">B</a> <a href="?font=e">E</a> <a href="?font=f">F</a> <a class="fp-all" href="fonts.html">All side by side</a></span></div>
 <a class="skip" href="#main">Skip to main content</a>
 
 <div class="sitebar">
@@ -778,14 +778,6 @@ html.motion main section.rv.in { opacity: 1; transform: none; }
 <header class="hero">
   <div class="wrap hero-wrap">
     <a class="brand" href="#top"><img class="brand-logo" src="assets/logo.svg" width="1108" height="842" alt="PRPF31.org home. The PRPF31 logo: an eye whose iris holds a DNA double helix and a golden sunburst, with PRPF31 beneath"></a>
-    <div class="topbar">
-      <div class="textsize" role="group" aria-label="Text size">
-        <span class="textsize-label" aria-hidden="true">Text size</span>
-        <button type="button" id="size-standard" data-size="standard" aria-pressed="true" aria-label="Standard text size">A</button>
-        <button type="button" id="size-large" data-size="large" aria-pressed="false" aria-label="Large text size">A</button>
-        <button type="button" id="size-larger" data-size="larger" aria-pressed="false" aria-label="Larger text size">A</button>
-      </div>
-    </div>
     <div class="hero-body">
       <div class="hero-text">
         <p class="eyebrow">PRPF31 retinitis pigmentosa (RP11)</p>
@@ -1065,23 +1057,6 @@ html.motion main section.rv.in { opacity: 1; transform: none; }
 </footer>
 
 <script>
-(function () {
-  var root = document.documentElement;
-  var buttons = document.querySelectorAll('.textsize button');
-  function apply(size) {
-    if (size === 'standard') { root.removeAttribute('data-size'); } else { root.setAttribute('data-size', size); }
-    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.size === size)); });
-  }
-  var saved = null;
-  try { saved = localStorage.getItem('prpf31-text-size'); } catch (e) {}
-  if (saved === 'large' || saved === 'larger') { apply(saved); }
-  buttons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      apply(b.dataset.size);
-      try { localStorage.setItem('prpf31-text-size', b.dataset.size); } catch (e) {}
-    });
-  });
-})();
 
 (function () {
   var nav = document.querySelector('.sitenav');
