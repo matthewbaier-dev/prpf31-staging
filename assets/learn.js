@@ -40,9 +40,10 @@
 })();
 
 (function () {
-  var KEY = 'prpf31-learn-v1';
-  var TOTAL = 33;
-  var STAGE_START = [1, 5, 14, 20, 26];
+  var KEY = 'prpf31-learn-v2';
+  var root = document.documentElement;
+  var TOTAL = Number(root.getAttribute('data-total')) || 22;
+  var STAGE_START = (root.getAttribute('data-stage-starts') || '1,4,10,14,18').split(',').map(Number);
   var done = {};
 
   function load() {
@@ -107,7 +108,7 @@
         cont.firstChild.nodeValue = cont.getAttribute('data-label');
         cont.setAttribute('href', cont.getAttribute('data-href'));
       } else if (next === null) {
-        cont.firstChild.nodeValue = 'You finished all 33 steps ';
+        cont.firstChild.nodeValue = 'You finished all ' + TOTAL + ' steps ';
         cont.setAttribute('href', '#stages');
       } else {
         cont.firstChild.nodeValue = 'Continue with step ' + next + ' ';

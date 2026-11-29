@@ -109,7 +109,7 @@ def nav():
 def page(title, desc, path, hero, body, extra_head="", full_title=None):
     canonical = BASE + path
     return f'''<!doctype html>
-<html lang="en">
+<html lang="en" data-total="{len(ALL_STEPS)}" data-stage-starts="{",".join(str(st["steps"][0]["n"]) for st in C.STAGES)}">
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
@@ -268,7 +268,7 @@ STEP_STAGE = {s["n"]: st for st in C.STAGES for s in st["steps"]}
 
 def build_hub():
     total_steps = len(ALL_STEPS)
-    meta = pills([("layers", "5 stages"), ("steps", f"{total_steps} steps"), ("clock", "About 8 hours, plus papers")])
+    meta = pills([("layers", "5 stages"), ("steps", f"{total_steps} steps"), ("clock", "About 8 hours")])
     actions = f'''<div class="hero-actions">
       <a class="btn btn-primary" href="/learn/stage-1/#step-1" data-continue>Start with step 1{icon("arrow", "ic ic-sm")}</a>
       <a class="btn btn-secondary" href="#stages">See the five stages</a>
@@ -418,7 +418,7 @@ def build_guide(g):
     step = next(s for s in st["steps"] if s["n"] == g["step"])
     meta = pills([("clock", step["time"] + " read"), ("guide", "Written by PRPF31.org")])
     h = hero([(C.SHORT, "/learn/"), (f"Stage {st['n']}", f"/learn/{st['slug']}/"), (f"Step {g['step']}", None)],
-             f"Our Guide &middot; Step {g['step']} of 33", esc(g["title"]), esc(g["lede"]), meta)
+             f"Our Guide &middot; Step {g['step']} of {len(ALL_STEPS)}", esc(g["title"]), esc(g["lede"]), meta)
     parts = [markup(g["body"])]
     if g.get("tests"):
         parts.append(tests_block(g["tests"]))
