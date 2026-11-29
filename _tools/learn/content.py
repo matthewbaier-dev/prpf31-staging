@@ -69,7 +69,7 @@ STAGES = [
         "outcome": "By the end of this stage you'll understand what genes are, how they are inherited and how a cell edits a gene's message before using it. That editing step is called splicing. It is the most important idea in this course.",
         "why": "PRPF31 (RP11) is part of the machinery that does the editing. Once splicing makes sense, the rest of the course is much easier to follow.",
         "steps": [
-            {"n": 4, "type": "video", "title": "DNA, Chromosomes, Genes, and Traits: An Intro to Heredity", "source": "Amoeba Sisters", "time": "9 min",
+            {"n": 4, "type": "video", "title": "DNA, Chromosomes, Genes, and Traits: An Intro to Heredity", "source": "Amoeba Sisters", "time": "8 min",
              "url": "https://www.youtube.com/watch?v=8m6hHRlKwxY",
              "why": "A clear cartoon explainer that ties DNA, chromosomes and genes together."},
             {"n": 5, "type": "reading", "title": "What Are Dominant and Recessive?", "source": "Learn.Genetics, University of Utah", "time": "10 min",
