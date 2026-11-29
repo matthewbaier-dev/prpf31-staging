@@ -501,12 +501,24 @@ def build_vision():
         "day": "A street crossing seen from the curb. Three short bollards stand at the start of a zebra crosswalk that leads to a shop front. A cyclist and a car approach from the left and a blue tram approaches from the right.",
         "night": "The same crossing at night. Street lamps, shop windows and the tram are lit and the wet road reflects the lights. The cyclist in dark clothes, the car and the bollards are dark shapes.",
         "rp_day": "The same crossing with narrowed side vision. The edges are dark, so the cyclist, the car, the tram and the bollards at the sides are hard or impossible to see. The controls below change the simulation.",
-        "rp_night": "The same crossing at night with RP. The lights glare and dark objects such as the cyclist and the bollards fade into the darkness. The controls below change the simulation.",
+        "rp_night": "The same crossing at night with RP. Only the lights stand out: the cyclist, the car, the tram and the bollards fade into the darkness. The controls below change the simulation.",
     }
     def pic(src, alt, cls, extra=""):
         return f'<picture class="{cls}"><source type="image/webp" srcset="{src}.webp"><img class="sim-photo{extra}" src="{src}.jpg" width="1200" height="800" decoding="async"{" loading=\"lazy\"" if cls == "night" else ""} alt="{attr(alt)}"></picture>'
     street = f"""<figure class="sim-scene" id="scene-street">
-      <svg class="sim-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="rp-night" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="0.95" exponent="2.4" offset="0"/><feFuncG type="gamma" amplitude="0.95" exponent="2.4" offset="0"/><feFuncB type="gamma" amplitude="0.95" exponent="2.4" offset="0"/></feComponentTransfer></filter></svg>
+      <svg class="sim-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <filter id="rp-night" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="0.85" exponent="5.4" offset="0"/><feFuncG type="gamma" amplitude="0.85" exponent="5.4" offset="0"/><feFuncB type="gamma" amplitude="0.85" exponent="5.4" offset="0"/></feComponentTransfer><feColorMatrix type="saturate" values="0.8"/></filter>
+        <filter id="cat-glare" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+          <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.2126 0.7152 0.0722 0 0" result="lum"/>
+          <feComponentTransfer in="lum" result="mask"><feFuncA type="table" tableValues="0 0 0 0 0 0 0.05 0.35 0.8 1"/></feComponentTransfer>
+          <feComposite in="SourceGraphic" in2="mask" operator="in" result="bright"/>
+          <feGaussianBlur in="bright" stdDeviation="4" result="g1"/>
+          <feGaussianBlur in="bright" stdDeviation="14" result="g2"/>
+          <feGaussianBlur in="bright" stdDeviation="40" result="g3"/>
+          <feMerge result="glow"><feMergeNode in="g3"/><feMergeNode in="g2"/><feMergeNode in="g2"/><feMergeNode in="g1"/></feMerge>
+          <feComponentTransfer in="glow"><feFuncR type="linear" slope="1.5"/><feFuncG type="linear" slope="1.5"/><feFuncB type="linear" slope="1.5"/></feComponentTransfer>
+        </filter>
+      </svg>
       <div class="sim-pair">
         <div>
           <p class="sim-label">Typical Vision</p>
@@ -518,20 +530,26 @@ def build_vision():
           <div class="sim-view">
             {pic(day, alts["rp_day"], "day", " sim-base")}
             {pic(night, alts["rp_night"], "night", " sim-base sim-nightbase")}
+            <img class="sim-layer sim-cblur day" src="{day}.jpg" alt="" aria-hidden="true">
+            <img class="sim-layer sim-cblur night" src="{night}.jpg" loading="lazy" alt="" aria-hidden="true">
+            <img class="sim-layer sim-bloom night" src="{night}.jpg" loading="lazy" alt="" aria-hidden="true">
             <img class="sim-layer sim-glare day" src="{day}.jpg" alt="" aria-hidden="true">
             <img class="sim-layer sim-glare night" src="{night}.jpg" loading="lazy" alt="" aria-hidden="true">
-            <img class="sim-layer sim-bloom night" src="{night}.jpg" loading="lazy" alt="" aria-hidden="true">
-            <div class="sim-layer sim-veil" aria-hidden="true"></div>
             <div class="sim-layer sim-blur" aria-hidden="true"></div>
             <div class="sim-layer sim-dark" aria-hidden="true"></div>
           </div>
           <div class="sim-control">
             <label class="sim-control-label" for="street-range">Side vision loss</label>
-            <div class="sim-range-row"><span aria-hidden="true">Less</span><input class="sim-range" type="range" id="street-range" min="0" max="100" step="1" value="50"><span aria-hidden="true">More</span></div>
-            <p class="sim-level" aria-hidden="true">Moderate loss</p>
+            <div class="sim-range-row"><span aria-hidden="true">Less</span><input class="sim-range" data-sim="side" type="range" id="street-range" min="0" max="100" step="1" value="50"><span aria-hidden="true">More</span></div>
+            <p class="sim-level" data-sim="side" aria-hidden="true">Moderate loss</p>
             <div class="sim-checks">
               <label class="sim-check"><input type="checkbox" data-sim-toggle="night" data-sim-scope="scene">At night</label>
               <label class="sim-check"><input type="checkbox" data-sim-toggle="cataract">Add a cataract</label>
+            </div>
+            <div class="sim-night-control">
+              <label class="sim-control-label" for="street-night">Night blindness</label>
+              <div class="sim-range-row"><span aria-hidden="true">Less</span><input class="sim-range" data-sim="night" type="range" id="street-night" min="0" max="100" step="1" value="60"><span aria-hidden="true">More</span></div>
+              <p class="sim-level" data-sim="night" aria-hidden="true">Moderate night blindness</p>
             </div>
           </div>
         </div>
@@ -541,6 +559,8 @@ def build_vision():
         ("American Academy of Ophthalmology, EyeNet: Use straylight to plan cataract surgery in retinal dystrophy patients.", "https://www.aao.org/eyenet/article/use-straylight-to-plan-cataract-surgery"),
         ("MSD Manual Professional Version: Cataract.", "https://msdmanuals.com/professional/eye-disorders/cataract/cataract"),
         ("MedlinePlus: Retinitis pigmentosa.", "https://medlineplus.gov/genetics/condition/retinitis-pigmentosa/"),
+        ("Factors influencing contrast sensitivity function in eyes with mild cataract. Journal of Clinical Medicine, 2021.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8038429/"),
+        ("RNIB: Light sensitivity (photophobia).", "https://www.rnib.org.uk/eye-health/eye-conditions/light-sensitivity"),
     ]
     lis = "".join(f'<li>{link(esc(t), u)}</li>' for t, u in sources)
     body = f'''
@@ -549,8 +569,8 @@ def build_vision():
     <h2 id="street-h">Crossing a Street</h2>
     <p>As side vision narrows, the way ahead can look clear while a tram, a car and a cyclist approach unseen from the sides.</p>
     {street}
-    <p>Night vision is usually the first thing RP affects. Tick At night to see how, in dim light, a cyclist in dark clothes or a bollard can fade into the background while headlights and street lamps stand out.</p>
-    <p>Cataracts are common in RP. The type seen most often in RP blurs vision and causes glare, especially in bright light and from headlights at night. Cataracts can be treated with surgery, so they're worth asking about at check-ups.</p>
+    <p>Night vision is usually the first thing RP affects, because the rods that work in dim light are lost first. Tick At night, then use the night blindness slider to see how a cyclist in dark clothes, a car, a tram or a bollard can disappear while only their lights stand out.</p>
+    <p>Cataracts are common in RP. A cataract scatters light inside the eye, which spreads a veil of glare over the picture: bright lights dazzle and things near them lose contrast. The type seen most often in RP also blurs the center of vision, especially in bright light. Cataracts can be treated with surgery, so they're worth asking about at check-ups.</p>
   </section>
 
   <section class="lp-section" aria-labelledby="about-h">
