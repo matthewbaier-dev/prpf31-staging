@@ -1,4 +1,4 @@
-/* PRPF31.org vision simulations: sliders for side vision loss and night blindness, checkboxes for added effects. */
+/* PRPF31 Vision Loss Simulator: sliders for side vision loss and night blindness, checkboxes for added effects. */
 (function () {
   var sideLevels = [
     [15, 'Little loss', 'the whole scene is visible'],

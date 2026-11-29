@@ -87,7 +87,7 @@ def markup(text):
 # ---------- shared chrome ----------
 
 NAV_GROUPS = [
-    ("about", "About PRPF31", [("/#what-is-prpf31", "PRPF31 Explained"), ("/#symptoms", "Symptoms"), ("/what-rp-can-look-like/", "What RP Can Look Like"), ("/#inheritance", "Inheritance")]),
+    ("about", "About PRPF31", [("/#what-is-prpf31", "PRPF31 Explained"), ("/#symptoms", "Symptoms"), ("/vision-loss-simulator/", "Vision Loss Simulator"), ("/#inheritance", "Inheritance")]),
     ("care", "Testing &amp; Care", [("/#genetic-testing", "Genetic Testing"), ("/#next-steps", "Next Steps")]),
     ("research", "Research &amp; Trials", [("/#why-prpf31-is-different", "Why PRPF31 Is Different"), ("/#treatment-research", "Research"), ("/#which-trials", "Which Trials Fit You")]),
     ("community", "Community", [("/#why-organize", "Why We Organize"), ("/#community", "Our Private Group"), ("/#about", "About Us")]),
@@ -492,10 +492,10 @@ def build_guide(g):
     write(f'/learn/{g["slug"]}/', page(g["title"], g["lede"], f'/learn/{g["slug"]}/', h, body))
 
 def build_vision():
-    path = "/what-rp-can-look-like/"
-    title = "What RP Can Look Like"
-    lede = "Simulations of how retinitis pigmentosa (RP) can change what someone sees in everyday places. Use the controls under each picture to change what it shows."
-    h = hero([("Home", "/"), (title, None)], "Simulations", esc(title), esc(lede))
+    path = "/vision-loss-simulator/"
+    title = "PRPF31 Vision Loss Simulator"
+    lede = "See how PRPF31 retinitis pigmentosa (RP11) can change what someone sees in everyday places. Use the controls under each picture to change what it shows."
+    h = hero([("Home", "/"), ("Vision Loss Simulator", None)], "Interactive", esc(title), esc(lede))
     day, night = "/assets/img/crossing-day", "/assets/img/crossing-night"
     alts = {
         "day": "A street crossing seen from the curb. Three short bollards stand at the start of a zebra crosswalk that leads to a shop front. A cyclist and a car approach from the left and a blue tram approaches from the right.",
@@ -574,7 +574,7 @@ def build_vision():
   </section>
 
   <section class="lp-section" aria-labelledby="about-h">
-    <h2 id="about-h">About These Simulations</h2>
+    <h2 id="about-h">About the Simulator</h2>
     <p>These pictures are a simplified view. Real vision with RP varies a great deal from person to person. Your retina specialist can explain what your own test results show.</p>
     <p>To learn more about RP and PRPF31, start with <a href="/learn/">PRPF31 Academy</a>, our free course.</p>
   </section>
@@ -586,6 +586,25 @@ def build_vision():
 </div>'''
     write(path, page(title, lede, path, h, body, extra_head='<link rel="stylesheet" href="/assets/sim.css">\n', strip=False, current="about", title_suffix=" | PRPF31.org", extra_script='<script src="/assets/sim.js" defer></script>\n'))
 
+def build_old_vision_redirect():
+    # The simulator first went live at /what-rp-can-look-like/; keep that address working.
+    new = BASE + "/vision-loss-simulator/"
+    write("/what-rp-can-look-like/", f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>PRPF31 Vision Loss Simulator | PRPF31.org</title>
+<link rel="canonical" href="{new}">
+<meta http-equiv="refresh" content="0; url=/vision-loss-simulator/">
+<script>location.replace("/vision-loss-simulator/" + location.hash);</script>
+</head>
+<body>
+<p>This page has moved to the <a href="/vision-loss-simulator/">PRPF31 Vision Loss Simulator</a>.</p>
+</body>
+</html>
+''')
+
 if __name__ == "__main__":
     build_hub()
     for st in C.STAGES:
@@ -593,6 +612,7 @@ if __name__ == "__main__":
     for g in C.GUIDES:
         build_guide(g)
     build_vision()
+    build_old_vision_redirect()
     # sanity: every guide URL used in steps exists
     slugs = {"/learn/" + g["slug"] + "/" for g in C.GUIDES}
     for s in ALL_STEPS:
