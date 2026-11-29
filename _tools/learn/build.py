@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the PRPF31.org learning path pages into the staging repo."""
+"""Builds the PRPF31 Academy pages into the staging repo."""
 import html, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import content as C
@@ -106,7 +106,7 @@ def nav():
     g.append('        <div class="menu-group menu-single"><a class="group-link" href="/#faq">Questions</a></div>')
     return "\n".join(g)
 
-def page(title, desc, path, hero, body, extra_head=""):
+def page(title, desc, path, hero, body, extra_head="", full_title=None):
     canonical = BASE + path
     return f'''<!doctype html>
 <html lang="en">
@@ -114,13 +114,13 @@ def page(title, desc, path, hero, body, extra_head=""):
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{esc(title)} | PRPF31.org</title>
+<title>{esc(full_title or (title + " | PRPF31 Academy"))}</title>
 <meta name="description" content="{attr(desc)}">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PRPF31.org">
 <meta property="og:url" content="{canonical}">
-<meta property="og:title" content="{attr(title)}">
+<meta property="og:title" content="{attr(full_title or title)}">
 <meta property="og:description" content="{attr(desc)}">
 <meta property="og:image" content="https://prpf31.org/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -273,7 +273,7 @@ def build_hub():
       <a class="btn btn-primary" href="/learn/stage-1/#step-1" data-continue>Start with step 1{icon("arrow", "ic ic-sm")}</a>
       <a class="btn btn-secondary" href="#stages">See the five stages</a>
     </div>'''
-    h = hero(None, C.SHORT, esc(C.TITLE), esc(C.HUB["lede"]), meta, actions)
+    h = hero(None, C.EYEBROW, esc(C.TITLE), esc(C.HUB["lede"]), meta, actions)
     intro = "".join(f"<p>{inline(p)}</p>" for p in C.HUB["intro"])
     how_icons = ["path", "layers", "check"]
     how = "".join(f'<li class="how-card">{icon(how_icons[i], "ic ic-lg")}<h3>{esc(t)}</h3><p>{inline(d)}</p></li>' for i, (t, d) in enumerate(C.HUB["how"]))
@@ -316,7 +316,7 @@ def build_hub():
 
   <section class="lp-section" aria-labelledby="guides-h">
     <h2 id="guides-h">Our Short Guides</h2>
-    <p>Seven of the steps are short guides we wrote ourselves, for topics where we couldn't find a good plain explanation elsewhere. You'll meet each one in its place along the path.</p>
+    <p>Seven of the steps are short guides we wrote ourselves, for topics where we couldn't find a good plain explanation elsewhere. You'll meet each one in its place along the way.</p>
     <ul class="guide-list">{"".join(guides)}</ul>
   </section>
 
@@ -326,13 +326,13 @@ def build_hub():
     <p class="reset-row"><button type="button" class="btn-text" data-reset>Clear my progress on this device</button></p>
   </section>
 </div>'''
-    write("/learn/", page(C.TITLE, C.HUB["lede"], "/learn/", h, body))
+    write("/learn/", page(C.TITLE, C.HUB["lede"], "/learn/", h, body, full_title=C.FULL_TITLE))
 
 def build_stage(st):
     n = st["n"]
     steps = [s["n"] for s in st["steps"]]
     meta = pills([("clock", st["time"]), ("steps", f'{len(steps)} steps, {steps[0]} to {steps[-1]}')])
-    h = hero([("Learning Path", "/learn/"), (f"Stage {n}", None)], f"Stage {n} of 5", esc(st["title"]), esc(st["outcome"]), meta, progress(n, steps))
+    h = hero([(C.SHORT, "/learn/"), (f"Stage {n}", None)], f"Stage {n} of 5", esc(st["title"]), esc(st["outcome"]), meta, progress(n, steps))
     cards = "\n      ".join(step_card(s, st) for s in st["steps"])
     opt = ""
     if st["optional"]:
@@ -350,7 +350,7 @@ def build_stage(st):
     if prev_st:
         pager += f'<a class="pager-prev" href="/learn/{prev_st["slug"]}/"><span class="pager-dir">{icon("back", "ic ic-sm")}Previous stage</span><span class="pager-title">Stage {prev_st["n"]}: {esc(prev_st["title"])}</span></a>'
     else:
-        pager += f'<a class="pager-prev" href="/learn/"><span class="pager-dir">{icon("back", "ic ic-sm")}Back to</span><span class="pager-title">Learning Path overview</span></a>'
+        pager += f'<a class="pager-prev" href="/learn/"><span class="pager-dir">{icon("back", "ic ic-sm")}Back to</span><span class="pager-title">Course overview</span></a>'
     if next_st:
         pager += f'<a class="pager-next" href="/learn/{next_st["slug"]}/"><span class="pager-dir">Next stage{icon("arrow", "ic ic-sm")}</span><span class="pager-title">Stage {next_st["n"]}: {esc(next_st["title"])}</span></a>'
     else:
@@ -417,7 +417,7 @@ def build_guide(g):
     st = STEP_STAGE[g["step"]]
     step = next(s for s in st["steps"] if s["n"] == g["step"])
     meta = pills([("clock", step["time"] + " read"), ("guide", "Written by PRPF31.org")])
-    h = hero([("Learning Path", "/learn/"), (f"Stage {st['n']}", f"/learn/{st['slug']}/"), (f"Step {g['step']}", None)],
+    h = hero([(C.SHORT, "/learn/"), (f"Stage {st['n']}", f"/learn/{st['slug']}/"), (f"Step {g['step']}", None)],
              f"Our Guide &middot; Step {g['step']} of 33", esc(g["title"]), esc(g["lede"]), meta)
     parts = [markup(g["body"])]
     if g.get("tests"):

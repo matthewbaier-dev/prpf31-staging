@@ -1,14 +1,16 @@
-# Content for the PRPF31.org learning path.
+# Content for PRPF31 Academy, the PRPF31.org course.
 # Mini markup in guide bodies: "## " heading, "- " bullet, "1. " numbered item,
 # "> " callout note, [text](url) link, **bold**. Blank line between blocks.
 
-TITLE = "Eye Level: Understanding PRPF31"
-SHORT = "Learning Path"
+TITLE = "PRPF31 Academy"
+FULL_TITLE = "PRPF31 Academy: A Free Step-by-Step Course on PRPF31 Retinitis Pigmentosa (RP11)"
+SHORT = "PRPF31 Academy"
+EYEBROW = "Free Online Course"
 
 HUB = {
-    "lede": "A step-by-step path from the basics of biology to the science of PRPF31 retinitis pigmentosa (RP11) and the treatments being developed. Free, at your own pace.",
+    "lede": "A step-by-step course on PRPF31 retinitis pigmentosa (RP11), from the basics of biology to the treatments being developed. Go at your own pace.",
     "intro": [
-        "Most of us start with a diagnosis and a page of unfamiliar words. This path is for anyone with PRPF31 (RP11) and for the people who support them: partners, parents, grown children and friends. No science background is needed.",
+        "Most of us start with a diagnosis and a page of unfamiliar words. This course is for anyone with PRPF31 (RP11) and for the people who support them: partners, parents, grown children and friends. No science background is needed.",
         "It takes about 8 hours, plus 3 to 4 more if you read the research papers at the end. By the last stage you'll be able to follow a conversation with your retina specialist, genetic counselor or a researcher and know which questions to ask.",
     ],
     "how": [
@@ -16,7 +18,7 @@ HUB = {
         ("Trusted Sources and Our Own Guides", "Most steps are free videos, readings and interactive pages from places like the National Eye Institute, MedlinePlus and Cold Spring Harbor Laboratory. Where we couldn't find a good plain explanation, we wrote a short guide ourselves."),
         ("Your Pace, Your Progress", "Tick off each step as you finish it. Your progress is saved in this browser only. We don't collect it."),
     ],
-    "note": "This path is for general learning and isn't medical advice. Your retina specialist and genetic counselor know your situation and are the right people to ask about your own eyes, results and family. Where we link to other websites, we chose each one because it explains something well. We don't endorse any company, treatment or trial.",
+    "note": "This course is for general learning and isn't medical advice. Your retina specialist and genetic counselor know your situation and are the right people to ask about your own eyes, results and family. Where we link to other websites, we chose each one because it explains something well. We don't endorse any company, treatment or trial.",
 }
 
 # Step types: video, reading, interactive, audio, course, paper, guide
@@ -31,7 +33,7 @@ STAGES = [
         "why": "Before the biology, it helps to have the big picture. These four steps give you the words and the outline that everything else hangs on.",
         "steps": [
             {"n": 1, "type": "guide", "title": "Start Here", "source": "PRPF31.org", "time": "10 min",
-             "url": "/learn/start-here/", "why": "PRPF31 (RP11) on one page, where the science stands and how to get the most from this path."},
+             "url": "/learn/start-here/", "why": "PRPF31 (RP11) on one page, where the science stands and how to get the most from this course."},
             {"n": 2, "type": "reading", "title": "Retinitis Pigmentosa", "source": "National Eye Institute", "time": "10 min",
              "url": "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/retinitis-pigmentosa",
              "why": "A clear overview from the US government's eye research institute: symptoms, causes, diagnosis and research."},
@@ -67,8 +69,8 @@ STAGES = [
         "title": "Biology Basics",
         "time": "About 1.25 hours",
         "summary": "Genes, inheritance and splicing: the biology behind PRPF31.",
-        "outcome": "By the end of this stage you'll understand what genes are, how they are inherited and how a cell edits a gene's message before using it. That editing step is called splicing. It is the most important idea in this path.",
-        "why": "PRPF31 (RP11) is part of the machinery that does the editing. Once splicing makes sense, the rest of the path is much easier to follow.",
+        "outcome": "By the end of this stage you'll understand what genes are, how they are inherited and how a cell edits a gene's message before using it. That editing step is called splicing. It is the most important idea in this course.",
+        "why": "PRPF31 (RP11) is part of the machinery that does the editing. Once splicing makes sense, the rest of the course is much easier to follow.",
         "steps": [
             {"n": 5, "type": "reading", "title": "What Are DNA and Genes?", "source": "Learn.Genetics, University of Utah", "time": "5 min",
              "url": "https://learn.genetics.utah.edu/content/basics/dna",
@@ -306,13 +308,13 @@ STAGES = [
     },
 ]
 
-# Our own guides. "step" ties each guide to its place in the path.
+# Our own guides. "step" ties each guide to its place in the course.
 GUIDES = [
     {
         "slug": "start-here",
         "step": 1,
         "title": "Start Here",
-        "lede": "PRPF31 (RP11) on one page, where the science stands and how to get the most from this path.",
+        "lede": "PRPF31 (RP11) on one page, where the science stands and how to get the most from this course.",
         "body": """
 ## PRPF31 RP in Brief
 
@@ -332,7 +334,7 @@ Still, there are real reasons for hope. Most PRPF31 changes lead to the same pro
 
 No one can promise a timeline. What we can do is understand the science, keep up with our eye care and be ready when research needs us.
 
-## How to Use This Path
+## How to Use This Course
 
 - **Go in order.** The five stages build on each other. The steps are numbered from 1 to 33.
 - **Take your time.** Each stage takes between 40 minutes and a few hours. Spread it over days or weeks.
@@ -340,7 +342,7 @@ No one can promise a timeline. What we can do is understand the science, keep up
 - **Make it easier on your eyes.** Turn on captions, pause videos as often as you like and use your browser's zoom to enlarge any page.
 - **Bring questions to appointments.** The Conversation Toolkit in step 33 has lists to start from.
 
-> This path is for general learning and isn't medical advice. Your retina specialist and genetic counselor know your situation and are the right people to ask about your own eyes, results and family.
+> This course is for general learning and isn't medical advice. Your retina specialist and genetic counselor know your situation and are the right people to ask about your own eyes, results and family.
 """,
         "sources": [
             ("Eriksen and colleagues. Characterising PRPF31-associated retinal dystrophy: clinical insights from baseline data in a natural history study. Acta Ophthalmologica, 2025.", "https://pubmed.ncbi.nlm.nih.gov/40977613/"),

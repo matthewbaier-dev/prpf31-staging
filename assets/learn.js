@@ -1,4 +1,4 @@
-/* PRPF31.org learning path: site menu and progress saved in this browser only. */
+/* PRPF31 Academy: site menu and progress saved in this browser only. */
 (function () {
   var nav = document.querySelector('.sitenav');
   if (!nav) { return; }
