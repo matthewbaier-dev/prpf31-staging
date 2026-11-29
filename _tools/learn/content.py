@@ -11,10 +11,10 @@ HUB = {
     "lede": "A step-by-step course on PRPF31 retinitis pigmentosa (RP11), from the basics of biology to the treatments being developed. Go at your own pace.",
     "intro": [
         "Most of us came away from our diagnosis with a genetic report full of words we'd never heard before. This course is for anyone with PRPF31 (RP11) and for the people who support them: partners, parents, grown children and friends. You don't need any science background.",
-        "It takes about 8 hours in all, spread over as many days or weeks as you like. By the last stage you'll be able to follow a conversation with your retina specialist, genetic counselor or a researcher and know which questions to ask.",
+        "It takes about 8 hours in all, spread over as many days or weeks as you like. By the last chapter you'll be able to follow a conversation with your retina specialist, genetic counselor or a researcher and know which questions to ask.",
     ],
     "how": [
-        ("Five Stages, in Order", "Each stage builds on the one before. The steps are numbered from 1 to 22, so you always know what comes next."),
+        ("Five Chapters, in Order", "Each chapter builds on the one before. The steps are numbered from 1 to 22, so you always know what comes next."),
         ("Free Sources and Our Own Guides", "Most steps are free videos, readings and interactive pages from places like the National Eye Institute, MedlinePlus and Cold Spring Harbor Laboratory. Where we couldn't find a good plain explanation, we wrote a short guide ourselves."),
         ("Track Your Progress", "Tick off each step as you finish it. Your progress is saved only in this browser (we don't collect it)."),
     ],
@@ -25,11 +25,11 @@ HUB = {
 STAGES = [
     {
         "n": 1,
-        "slug": "stage-1",
+        "slug": "chapter-1",
         "title": "Get Oriented",
         "time": "About 30 minutes",
         "summary": "What RP is, what the retina does and where PRPF31 fits in.",
-        "outcome": "By the end of this stage you'll know what retinitis pigmentosa is, what the retina does and where PRPF31 (RP11) fits in.",
+        "outcome": "By the end of this chapter you'll know what retinitis pigmentosa is, what the retina does and where PRPF31 (RP11) fits in.",
         "why": "These three steps cover what RP is and how the retina works. The rest of the course builds on them.",
         "steps": [
             {"n": 1, "type": "guide", "title": "Start Here", "source": "PRPF31.org", "time": "10 min",
@@ -66,11 +66,11 @@ STAGES = [
     },
     {
         "n": 2,
-        "slug": "stage-2",
+        "slug": "chapter-2",
         "title": "Biology Basics",
         "time": "About 45 minutes",
         "summary": "Genes, inheritance and splicing: the biology behind PRPF31.",
-        "outcome": "By the end of this stage you'll understand what genes are, how they are inherited and how a cell edits a gene's message before using it, a step called splicing that comes up throughout the rest of the course.",
+        "outcome": "By the end of this chapter you'll understand what genes are, how they are inherited and how a cell edits a gene's message before using it, a step called splicing that comes up throughout the rest of the course.",
         "why": "PRPF31 (RP11) is part of the machinery that does this editing, so the rest of the course is much easier to follow once splicing makes sense.",
         "steps": [
             {"n": 4, "type": "video", "title": "DNA, Chromosomes, Genes, and Traits: An Intro to Heredity", "source": "Amoeba Sisters", "time": "8 min",
@@ -90,7 +90,7 @@ STAGES = [
              "note": "The editing step in the middle is called splicing. PRPF31 is part of the machine that does it, so that part is worth watching twice. A full transcript is on the page."},
             {"n": 8, "type": "video", "title": "An Introduction to RNA Splicing", "source": "Cold Spring Harbor Laboratory DNA Learning Center", "time": "3 min",
              "url": "https://dnalc.cshl.edu/view/16936-An-Introduction-to-RNA-Splicing.html",
-             "why": "Rich Roberts, who shared the 1993 Nobel Prize for discovering that genes come in pieces, explains splicing by comparing it to editing a film. He also covers how one gene can make more than one protein, and how changing a single cut point changes what gets made. That idea comes back in Stage 4.",
+             "why": "Rich Roberts, who shared the 1993 Nobel Prize for discovering that genes come in pieces, explains splicing by comparing it to editing a film. He also covers how one gene can make more than one protein, and how changing a single cut point changes what gets made. That idea comes back in Chapter 4.",
              "note": "A full transcript is on the page."},
             {"n": 9, "type": "guide", "title": "Faulty Messages and Why Amounts Matter", "source": "PRPF31.org", "time": "10 min",
              "url": "/learn/messages-and-amounts/",
@@ -101,6 +101,10 @@ STAGES = [
              "url": "https://learn.genetics.utah.edu/content/basics/txtl",
              "why": "An interactive page where you copy a gene and build a protein yourself, one step at a time.",
              "note": "It covers the same ground as step 7 but depends on seeing small details on screen."},
+            {"type": "video", "title": "RNA Splicing, Step by Step", "source": "Cold Spring Harbor Laboratory DNA Learning Center", "time": "5 min",
+             "url": "https://dnalc.cshl.edu/view/16939-RNA-Splicing.html",
+             "why": "A step-by-step animation of how the splicing machine removes an intron, with each step explained in short text on screen. It goes into more detail than steps 7 and 8.",
+             "note": "There's no narration, and it depends on seeing small details on screen."},
             {"type": "course", "title": "Introduction to Genetics and Evolution", "source": "Duke University on Coursera", "time": "About 25 hours",
              "url": "https://www.coursera.org/learn/genetics-evolution",
              "why": "A university course for anyone who wants to go much further. Check the course page for free options; the certificate costs money."},
@@ -120,7 +124,7 @@ STAGES = [
         ],
         "checks": [
             ("If a parent has a PRPF31 change, what is the chance that each child inherits it?",
-             "50% for each child, sons and daughters alike. Inheriting the change doesn't always mean developing symptoms. Stage 3 explains why."),
+             "50% for each child, sons and daughters alike. Inheriting the change doesn't always mean developing symptoms. Chapter 3 explains why."),
             ("In splicing, which parts of the message are kept?",
              "The exons. The introns are cut out and the exons are joined."),
             ("What usually happens to a message that has a stop signal too early?",
@@ -129,12 +133,12 @@ STAGES = [
     },
     {
         "n": 3,
-        "slug": "stage-3",
+        "slug": "chapter-3",
         "title": "PRPF31 and Your Diagnosis",
         "time": "About 1 hour",
         "summary": "What PRPF31 does, why the retina is affected and how to read test results.",
-        "outcome": "By the end of this stage you'll know what PRPF31 (RP11) does, why it mostly affects the retina, how to read a genetic test report and what each common eye test measures.",
-        "why": "Here the biology from Stage 2 is applied to PRPF31 itself. This stage also covers genetic test reports and eye tests, which come up at most appointments.",
+        "outcome": "By the end of this chapter you'll know what PRPF31 (RP11) does, why it mostly affects the retina, how to read a genetic test report and what each common eye test measures.",
+        "why": "Here the biology from Chapter 2 is applied to PRPF31 itself. This chapter also covers genetic test reports and eye tests, which come up at most appointments.",
         "steps": [
             {"n": 10, "type": "guide", "title": "What PRPF31 Does", "source": "PRPF31.org", "time": "20 min",
              "url": "/learn/what-prpf31-does/",
@@ -186,11 +190,11 @@ STAGES = [
     },
     {
         "n": 4,
-        "slug": "stage-4",
+        "slug": "chapter-4",
         "title": "How Treatments Could Work",
         "time": "About 1.25 hours",
         "summary": "The main approaches in development, explained by type.",
-        "outcome": "By the end of this stage you'll understand the main kinds of treatment being developed for PRPF31 (RP11) and for RP in general and why the amount of PRPF31 matters.",
+        "outcome": "By the end of this chapter you'll understand the main kinds of treatment being developed for PRPF31 (RP11) and for RP in general and why the amount of PRPF31 matters.",
         "why": "There is no approved treatment for PRPF31 RP yet. Knowing how each approach works makes news stories and trial descriptions easier to follow. We describe approaches by type and don't endorse any company, treatment or trial.",
         "steps": [
             {"n": 14, "type": "reading", "title": "What Is Gene Therapy?", "source": "American Society of Gene and Cell Therapy", "time": "10 min",
@@ -238,12 +242,12 @@ STAGES = [
     },
     {
         "n": 5,
-        "slug": "stage-5",
+        "slug": "chapter-5",
         "title": "Becoming an Informed Participant",
         "time": "About 4.5 hours",
         "summary": "How research moves from the lab to the clinic and how to read the science yourself.",
-        "outcome": "By the end of this stage you'll understand how a treatment moves from the lab to the clinic, why natural history studies matter and how to read a scientific paper about PRPF31 (RP11).",
-        "why": "Rare disease research depends on patients and families taking part in natural history studies, registries and trials. This stage explains how that research works and how to read a scientific paper for yourself.",
+        "outcome": "By the end of this chapter you'll understand how a treatment moves from the lab to the clinic, why natural history studies matter and how to read a scientific paper about PRPF31 (RP11).",
+        "why": "Rare disease research depends on patients and families taking part in natural history studies, registries and trials. This chapter explains how that research works and how to read a scientific paper for yourself.",
         "steps": [
             {"n": 18, "type": "reading", "title": "NIH Clinical Research Trials and You: The Basics", "source": "National Institutes of Health", "time": "15 min",
              "url": "https://www.nih.gov/health-information/nih-clinical-research-trials-you/basics",
@@ -313,7 +317,7 @@ Retinitis pigmentosa (RP) is a group of inherited conditions in which the light-
 
 Night vision usually goes first, most often in childhood or the teenage years. Side vision then narrows over many years. Central vision tends to last longest. Some people keep good reading vision until a late stage. The pace varies a great deal, even within one family.
 
-PRPF31 RP is dominant: one changed copy of the gene is enough to put someone at risk. Each child of a person with the change has a 50% chance of inheriting it. Some people with the change never develop symptoms, which Stage 3 explains.
+PRPF31 RP is dominant: one changed copy of the gene is enough to put someone at risk. Each child of a person with the change has a 50% chance of inheriting it. Some people with the change never develop symptoms, which Chapter 3 explains.
 
 Two complications are common in PRPF31 RP: cataracts and swelling in the center of the retina, called cystoid macular edema (CME). Both can often be treated, which is one reason regular check-ups with a retina specialist matter.
 
@@ -325,8 +329,8 @@ Nobody can say yet when a treatment will be available. Until then, it helps to k
 
 ## How to Use This Course
 
-- The five stages build on each other, so it's best to go in order. The steps are numbered from 1 to 22.
-- Each stage takes between half an hour and a few hours. Spread them over days or weeks.
+- The five chapters build on each other, so it's best to go in order. The steps are numbered from 1 to 22.
+- Each chapter takes between half an hour and a few hours. Spread them over days or weeks.
 - Tick off each step as you go. Your progress is saved in this browser, so you can pick up where you left off.
 - If your eyes tire, turn on captions, pause videos whenever you like and use your browser's zoom to make any page bigger.
 - The Conversation Toolkit in step 22 has questions to take to appointments.
@@ -362,7 +366,7 @@ Cells can turn genes up or down as well as on and off, making more of some prote
 
 For most genes, one working copy makes enough protein and losing the other copy causes no harm. For some genes, though, half the usual amount isn't enough, which is called haploinsufficiency. PRPF31 is one of these genes, at least in the retina.
 
-Too much of a protein can also cause harm, which matters for how treatments are dosed (Stage 4 comes back to this).
+Too much of a protein can also cause harm, which matters for how treatments are dosed (Chapter 4 comes back to this).
 """,
         "sources": [
             ("Rio Frio and colleagues. Premature termination codons in PRPF31 cause retinitis pigmentosa via haploinsufficiency due to nonsense-mediated mRNA decay. Journal of Clinical Investigation, 2008.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2262031/"),
@@ -376,7 +380,7 @@ Too much of a protein can also cause harm, which matters for how treatments are 
         "body": """
 ## A Part of the Editing Machine
 
-In Stage 2 we met the spliceosome, the machine that edits a gene's message by cutting out introns and joining exons. The spliceosome is assembled from smaller parts each time it is used. The PRPF31 protein holds one of its main parts together, a unit built from three smaller pieces. Without enough PRPF31, fewer of these units are put together and the machine works less well.
+In Chapter 2 we met the spliceosome, the machine that edits a gene's message by cutting out introns and joining exons. The spliceosome is assembled from smaller parts each time it is used. The PRPF31 protein holds one of its main parts together, a unit built from three smaller pieces. Without enough PRPF31, fewer of these units are put together and the machine works less well.
 
 PRPF31 is needed in every cell of the body. In mice, losing both copies of the gene is fatal before birth. People with PRPF31 RP have one changed copy and one healthy copy.
 
@@ -410,7 +414,7 @@ A genetic test report names the specific change in the PRPF31 gene, often along 
 
 ## Why the Type of Change Can Matter
 
-Treatments that raise the amount of PRPF31, either by turning up the healthy copy or by adding a new working copy, should work whatever the change. Treatments that repair the changed copy itself, for example by correcting how it is spliced, fit only certain changes. Stage 4 covers both.
+Treatments that raise the amount of PRPF31, either by turning up the healthy copy or by adding a new working copy, should work whatever the change. Treatments that repair the changed copy itself, for example by correcting how it is spliced, fit only certain changes. Chapter 4 covers both.
 """,
         "sources": [
             ("Rio Frio and colleagues. Premature termination codons in PRPF31 cause retinitis pigmentosa via haploinsufficiency due to nonsense-mediated mRNA decay. Journal of Clinical Investigation, 2008.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2262031/"),
@@ -459,16 +463,16 @@ PRPF31 is needed in every cell, the disease shows up in the retina and for most 
 Most of us with RP have many of these tests over the years. Knowing what each one measures makes the results easier to follow. Several of the same tests are used in clinical trials to judge whether a treatment works.
 """,
         "tests": [
-            ("Visual Acuity",
-             "How sharp your central vision is, measured by reading letters on a chart.",
+            ("Visual Acuity (VA or BCVA)",
+             "How sharp your central vision is, measured by reading letters on a chart. Reports often give best-corrected visual acuity (BCVA), measured with your glasses or contacts on. Trials usually count the letters read on a standard chart called the ETDRS chart.",
              "Reading smaller and smaller letters, one eye at a time.",
              "It is familiar and easy to compare between clinics. In RP it often changes late and slowly, so on its own it can miss earlier changes."),
-            ("Low-Light Vision",
-             "How well you read the letter chart when the light is dimmed, usually with a dark filter in front of the eye. Doctors call this low-luminance visual acuity.",
+            ("Low-Luminance Visual Acuity (LLVA)",
+             "How well you read the letter chart when the light is dimmed, usually with a dark filter in front of the eye. It's also called low-light visual acuity. The gap between your normal score and your low-light score is called the low-luminance deficit (LLD).",
              "The same letter chart, seen through a gray filter.",
              "It is closer to the problems many of us notice first. It is also being used as a measure in clinical trials."),
-            ("Visual Fields",
-             "How far your side vision reaches and where the gaps are.",
+            ("Visual Fields (VF)",
+             "How far your side vision reaches and where the gaps are. The two common versions are Goldmann, where a light moves in from the edge until you see it, and Humphrey, where lights flash at fixed spots.",
              "You look at a central point and press a button each time you see a light appear off to the side. It takes concentration and can be tiring.",
              "Field loss affects daily life in RP a great deal, especially getting around. It can also decide legal blindness: in the US, a field no wider than 20 degrees in the better eye counts, even when central vision is still sharp."),
             ("Full-Field Stimulus Threshold (FST)",
@@ -476,18 +480,18 @@ Most of us with RP have many of these tests over the years. Knowing what each on
              "After resting in the dark, you press a button whenever you see a faint flash.",
              "It still works when vision is very limited, which makes it useful even in the late stages of RP."),
             ("Electroretinogram (ERG)",
-             "The electrical response of the retina's cells to flashes of light. Rod and cone responses can be measured separately.",
+             "The electrical response of the retina's cells to flashes of light. Rod and cone responses can be measured separately. Reports may say full-field ERG (ffERG), which measures the whole retina, or multifocal ERG (mfERG), which measures the center.",
              "Drops widen the pupils and sometimes numb the eyes. After time in the dark, a thin sensor rests on or near the eye while you watch flashes of light.",
              "It can pick up changes early, sometimes before symptoms. Once the responses become too small to record, it is less useful for tracking."),
             ("Optical Coherence Tomography (OCT)",
-             "A cross-section image of the retina, layer by layer, made with light. It also shows swelling in the center of the retina (CME).",
+             "A cross-section image of the retina, layer by layer, made with light. It also shows swelling in the center of the retina (CME). Reports may say SD-OCT, short for spectral-domain OCT, the type most clinics use now.",
              "You rest your chin and look at a target for a few seconds at a time. The whole scan takes a few minutes and nothing touches the eye.",
              "Researchers watch one bright band in the image, the ellipsoid zone (EZ), which marks healthy light-sensing cells. In RP the EZ shrinks over time, so many trials use it to see whether a treatment slows the disease."),
             ("Fundus Autofluorescence (FAF)",
              "A photograph of the back of the eye that uses the natural glow of the retina's cells. In many people with RP it shows a ring marking the edge of the healthier central area.",
              "A bright flash while you look into a camera. The afterimage fades within a minute or two.",
              "The ring tends to shrink as RP progresses, which gives another way to track change."),
-            ("Microperimetry",
+            ("Microperimetry (MP)",
              "How sensitive specific spots in your central retina are, while a camera tracks your eye.",
              "Like a visual field test, but focused on the center and longer. You press a button for each light you see.",
              "It can show small changes in a defined area. A version done in the dark tests the rods, but people with more advanced RP often can't complete it."),
@@ -502,6 +506,7 @@ The American Academy of Ophthalmology's page on [optical coherence tomography](h
             ("American Academy of Ophthalmology: What Is Optical Coherence Tomography?", "https://www.aao.org/eye-health/treatments/optical-coherence-tomography"),
             ("Aweidah and colleagues. PRPF31-retinitis pigmentosa: challenges and opportunities for clinical translation. Vision Research, 2023.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10872823/"),
             ("Eriksen and colleagues. Characterising PRPF31-associated retinal dystrophy: clinical insights from baseline data in a natural history study. Acta Ophthalmologica, 2025.", "https://pubmed.ncbi.nlm.nih.gov/40977613/"),
+            ("Wood and colleagues. Low luminance visual acuity and low luminance deficit in choroideremia and RPGR-associated retinitis pigmentosa. Translational Vision Science & Technology, 2021.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7900861/"),
             ("US Social Security Administration: Meaning of blindness as defined in the law (20 CFR 404.1581).", "https://www.ssa.gov/OP_Home/cfr20/404/404-1581.htm"),
         ],
     },
@@ -634,8 +639,10 @@ For a fuller walk-through of a whole paper, see the NIH guide in step 20.
             ("Electroretinogram (ERG)", "A test that records the retina's electrical response to flashes of light."),
             ("Ellipsoid zone (EZ)", "A band on an OCT scan that marks healthy light-sensing cells. It shrinks as RP progresses."),
             ("Endpoint", "The measurement a clinical trial uses to judge whether a treatment works."),
+            ("ETDRS chart", "The standard letter chart used to measure visual acuity in clinical trials. The name comes from the study that introduced it, the Early Treatment Diabetic Retinopathy Study."),
             ("Exon", "A part of a gene's message that is kept after splicing."),
             ("Frameshift variant", "An insertion or deletion of DNA letters that throws the rest of the recipe out of step, usually leading to an early stop signal."),
+            ("Full-field stimulus threshold (FST)", "A test of the dimmest flash of light the whole retina can detect."),
             ("Fundus autofluorescence (FAF)", "A photograph of the back of the eye that uses the natural glow of the retina's cells."),
             ("Gene", "A stretch of DNA that holds the recipe for one product, usually a protein."),
             ("Gene editing", "Changing DNA directly, for example with CRISPR."),
@@ -650,8 +657,8 @@ For a fuller walk-through of a whole paper, see the NIH guide in step 20.
             ("Intravitreal injection", "An injection into the clear gel that fills the eye."),
             ("Intron", "A part of a gene's message that is cut out during splicing."),
             ("Isogenic control", "A copy of a patient's cell line in which the gene change has been corrected, so the two differ only in that change."),
-            ("Low-luminance visual acuity", "A letter-chart test done in dim light, usually with a dark filter."),
-            ("Microperimetry", "A test of how sensitive specific spots in the central retina are."),
+            ("Low-luminance visual acuity (LLVA)", "A letter-chart test done in dim light, usually with a dark filter. Also called low-light visual acuity."),
+            ("Microperimetry (MP)", "A test of how sensitive specific spots in the central retina are."),
             ("Missense variant", "A single-letter change that swaps one building block of the protein for another."),
             ("MSR1", "A short repeated stretch of DNA next to PRPF31. A four-copy version helps the healthy copy work harder."),
             ("Mutation", "A gene change. Many reports and doctors still use this word."),
@@ -680,8 +687,8 @@ For a fuller walk-through of a whole paper, see the NIH guide in step 20.
             ("Variant", "A difference in a gene's DNA. A disease-causing change is often called a pathogenic variant on test reports."),
             ("Variant of uncertain significance (VUS)", "A gene change that can't yet be classified as harmful or harmless."),
             ("Vector", "The delivery vehicle, often a modified virus, that takes a gene into cells."),
-            ("Visual acuity", "How sharp your central vision is, measured with a letter chart."),
-            ("Visual field", "How much you can see around you while looking straight ahead."),
+            ("Visual acuity (VA)", "How sharp your central vision is, measured with a letter chart. Best-corrected visual acuity (BCVA) is measured with glasses or contacts on."),
+            ("Visual field (VF)", "How much you can see around you while looking straight ahead."),
         ],
         "sources": [],
     },

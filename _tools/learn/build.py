@@ -197,7 +197,7 @@ def progress(stage_n, steps, label="steps done"):
     ids = ",".join(str(s) for s in steps)
     total = len(steps)
     return f'''<div class="progress" data-progress data-steps="{ids}">
-      <div class="progress-bar" role="progressbar" aria-label="Progress in stage {stage_n}" aria-valuemin="0" aria-valuemax="{total}" aria-valuenow="0"><span style="width:0%"></span></div>
+      <div class="progress-bar" role="progressbar" aria-label="Progress in chapter {stage_n}" aria-valuemin="0" aria-valuemax="{total}" aria-valuenow="0"><span style="width:0%"></span></div>
       <p class="progress-text"><span data-done>0</span> of {total} {label}</p>
     </div>'''
 
@@ -218,12 +218,12 @@ def stage_done_block(st):
     n = st["n"]
     if n < len(C.STAGES):
         nx = C.STAGES[n]
-        rest = f'Next: <a href="/learn/{nx["slug"]}/">Stage {nx["n"]}, {esc(nx["title"])}</a>'
+        rest = f'Next: <a href="/learn/{nx["slug"]}/">Chapter {nx["n"]}, {esc(nx["title"])}</a>'
         last = ""
     else:
         rest = 'A few earlier steps are still open: <a href="/learn/" data-next-open>continue where you left off</a>.'
         last = " data-last"
-    return f'<div class="stage-done" data-stage-done="{ids}"{last} role="status" hidden><p>{icon("check")}<span><strong>Stage {n} done.</strong> {rest}</span></p></div>'
+    return f'<div class="stage-done" data-stage-done="{ids}"{last} role="status" hidden><p>{icon("check")}<span><strong>Chapter {n} done.</strong> {rest}</span></p></div>'
 
 def course_done_block():
     total = len(ALL_STEPS)
@@ -240,7 +240,7 @@ def stepper(current):
         ids = ",".join(str(s["n"]) for s in st["steps"])
         a = ' aria-current="step"' if cur else ""
         items.append(f'<li class="{"is-current" if cur else ""}" data-stage-steps="{ids}"><a href="/learn/{st["slug"]}/"{a}><span class="dot">{st["n"]}</span><span class="lbl">{esc(st["title"])}</span></a></li>')
-    return f'<nav class="stepper" aria-label="Stages"><ol>{"".join(items)}</ol></nav>'
+    return f'<nav class="stepper" aria-label="Chapters"><ol>{"".join(items)}</ol></nav>'
 
 def done_toggle(n, title):
     return f'''<label class="done"><input type="checkbox" data-step="{n}"><span class="done-box">{icon("check")}</span><span class="done-text">Mark as done</span><span class="vh">: step {n}, {esc(title)}</span></label>'''
@@ -303,10 +303,10 @@ STEP_STAGE = {s["n"]: st for st in C.STAGES for s in st["steps"]}
 
 def build_hub():
     total_steps = len(ALL_STEPS)
-    meta = pills([("layers", "5 stages"), ("steps", f"{total_steps} steps"), ("clock", "About 8 hours")])
+    meta = pills([("layers", "5 chapters"), ("steps", f"{total_steps} steps"), ("clock", "About 8 hours")])
     actions = f'''<div class="hero-actions">
-      <a class="btn btn-primary" href="/learn/stage-1/#step-1" data-continue>Start with step 1{icon("arrow", "ic ic-sm")}</a>
-      <a class="btn btn-secondary" href="#stages">See the five stages</a>
+      <a class="btn btn-primary" href="/learn/chapter-1/#step-1" data-continue>Start with step 1{icon("arrow", "ic ic-sm")}</a>
+      <a class="btn btn-secondary" href="#chapters">See the five chapters</a>
     </div>'''
     h = hero(None, C.EYEBROW, esc(C.TITLE), esc(C.HUB["lede"]), meta, actions)
     intro = "".join(f"<p>{inline(p)}</p>" for p in C.HUB["intro"])
@@ -319,7 +319,7 @@ def build_hub():
         road.append(f'''<li class="road-item" data-stage-steps="{ids}">
         <div class="road-dot" aria-hidden="true"><span>{st["n"]}</span></div>
         <div class="road-card">
-          <p class="road-kicker">Stage {st["n"]} &middot; Steps {first} to {last}</p>
+          <p class="road-kicker">Chapter {st["n"]} &middot; Steps {first} to {last}</p>
           <h3><a href="/learn/{st["slug"]}/">{esc(st["title"])}</a></h3>
           <p>{esc(st["summary"])}</p>
           <p class="road-meta">{icon("clock", "ic ic-sm")}{esc(st["time"])} <span class="sep" aria-hidden="true">&middot;</span> {len(st["steps"])} steps</p>
@@ -343,8 +343,8 @@ def build_hub():
     <ul class="how-grid">{how}</ul>
   </section>
 
-  <section class="lp-section" id="stages" aria-labelledby="stages-h">
-    <h2 id="stages-h">The Five Stages</h2>
+  <section class="lp-section" id="chapters" aria-labelledby="chapters-h">
+    <h2 id="chapters-h">The Five Chapters</h2>
     <ol class="roadmap">
       {"".join(road)}
     </ol>
@@ -368,7 +368,7 @@ def build_stage(st):
     n = st["n"]
     steps = [s["n"] for s in st["steps"]]
     meta = pills([("clock", st["time"]), ("steps", f'{len(steps)} steps, {steps[0]} to {steps[-1]}')])
-    h = hero([(C.SHORT, "/learn/"), (f"Stage {n}", None)], f"Stage {n} of 5", esc(st["title"]), esc(st["outcome"]), meta, progress(n, steps, "steps done in this stage"))
+    h = hero([(C.SHORT, "/learn/"), (f"Chapter {n}", None)], f"Chapter {n} of 5", esc(st["title"]), esc(st["outcome"]), meta, progress(n, steps, "steps done in this chapter"))
     cards = "\n      ".join(step_card(s, st) for s in st["steps"])
     opt = ""
     if st["optional"]:
@@ -382,13 +382,13 @@ def build_stage(st):
   </section>'''
     prev_st = C.STAGES[n - 2] if n > 1 else None
     next_st = C.STAGES[n] if n < len(C.STAGES) else None
-    pager = '<nav class="pager" aria-label="Previous and next stage">'
+    pager = '<nav class="pager" aria-label="Previous and next chapter">'
     if prev_st:
-        pager += f'<a class="pager-prev" href="/learn/{prev_st["slug"]}/"><span class="pager-dir">{icon("back", "ic ic-sm")}Previous stage</span><span class="pager-title">Stage {prev_st["n"]}: {esc(prev_st["title"])}</span></a>'
+        pager += f'<a class="pager-prev" href="/learn/{prev_st["slug"]}/"><span class="pager-dir">{icon("back", "ic ic-sm")}Previous chapter</span><span class="pager-title">Chapter {prev_st["n"]}: {esc(prev_st["title"])}</span></a>'
     else:
         pager += f'<a class="pager-prev" href="/learn/"><span class="pager-dir">{icon("back", "ic ic-sm")}Back to</span><span class="pager-title">Course overview</span></a>'
     if next_st:
-        pager += f'<a class="pager-next" href="/learn/{next_st["slug"]}/"><span class="pager-dir">Next stage{icon("arrow", "ic ic-sm")}</span><span class="pager-title">Stage {next_st["n"]}: {esc(next_st["title"])}</span></a>'
+        pager += f'<a class="pager-next" href="/learn/{next_st["slug"]}/"><span class="pager-dir">Next chapter{icon("arrow", "ic ic-sm")}</span><span class="pager-title">Chapter {next_st["n"]}: {esc(next_st["title"])}</span></a>'
     else:
         pager += f'<a class="pager-next" href="/learn/"><span class="pager-dir">Finished{icon("arrow", "ic ic-sm")}</span><span class="pager-title">Back to the overview</span></a>'
     pager += "</nav>"
@@ -396,7 +396,7 @@ def build_stage(st):
 <div class="wrap lp-main">
   {stepper(n)}
   <section class="lp-section" aria-labelledby="why-h">
-    <h2 id="why-h">Why This Stage</h2>
+    <h2 id="why-h">Why This Chapter</h2>
     <p>{inline(st["why"])}</p>
   </section>
 
@@ -421,7 +421,7 @@ def build_stage(st):
 
   {pager}
 </div>'''
-    write(f'/learn/{st["slug"]}/', page(f'Stage {n}: {st["title"]}', st["outcome"], f'/learn/{st["slug"]}/', h, body))
+    write(f'/learn/{st["slug"]}/', page(f'Chapter {n}: {st["title"]}', st["outcome"], f'/learn/{st["slug"]}/', h, body))
 
 def tests_block(tests):
     out = []
@@ -454,7 +454,7 @@ def build_guide(g):
     st = STEP_STAGE[g["step"]]
     step = next(s for s in st["steps"] if s["n"] == g["step"])
     meta = pills([("clock", step["time"] + " read"), ("guide", "Written by PRPF31.org")])
-    h = hero([(C.SHORT, "/learn/"), (f"Stage {st['n']}", f"/learn/{st['slug']}/"), (f"Step {g['step']}", None)],
+    h = hero([(C.SHORT, "/learn/"), (f"Chapter {st['n']}", f"/learn/{st['slug']}/"), (f"Step {g['step']}", None)],
              f"Our Guide &middot; Step {g['step']} of {len(ALL_STEPS)}", esc(g["title"]), esc(g["lede"]), meta)
     parts = [markup(g["body"])]
     if g.get("tests"):
@@ -475,7 +475,7 @@ def build_guide(g):
         nxt = f'<a class="pager-next" href="/learn/{nst["slug"]}/#step-{nxt_n}"><span class="pager-dir">Next step{icon("arrow", "ic ic-sm")}</span><span class="pager-title">Step {nxt_n}: {esc(nstep["title"])}</span></a>'
     else:
         nxt = f'<a class="pager-next" href="/learn/"><span class="pager-dir">Finished{icon("arrow", "ic ic-sm")}</span><span class="pager-title">Back to the overview</span></a>'
-    back = f'<a class="pager-prev" href="/learn/{st["slug"]}/#step-{g["step"]}"><span class="pager-dir">{icon("back", "ic ic-sm")}Back to</span><span class="pager-title">Stage {st["n"]}: {esc(st["title"])}</span></a>'
+    back = f'<a class="pager-prev" href="/learn/{st["slug"]}/#step-{g["step"]}"><span class="pager-dir">{icon("back", "ic ic-sm")}Back to</span><span class="pager-title">Chapter {st["n"]}: {esc(st["title"])}</span></a>'
     body = f'''
 <div class="wrap lp-main">
   <article class="guide">
@@ -487,7 +487,7 @@ def build_guide(g):
     </div>
     {stage_done_block(st)}{course_done_block() if st["n"] == len(C.STAGES) else ""}
   </article>
-  <nav class="pager" aria-label="Back to the stage and next step">{back}{nxt}</nav>
+  <nav class="pager" aria-label="Back to the chapter and next step">{back}{nxt}</nav>
 </div>'''
     write(f'/learn/{g["slug"]}/', page(g["title"], g["lede"], f'/learn/{g["slug"]}/', h, body))
 
@@ -669,6 +669,27 @@ def build_old_vision_redirect():
 </html>
 ''')
 
+def build_old_stage_redirects():
+    # Chapters were called stages when the course first went live; keep the old addresses working.
+    for st in C.STAGES:
+        old = f"/learn/stage-{st['n']}/"
+        new = f"/learn/{st['slug']}/"
+        write(old, f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Chapter {st['n']}: {esc(st['title'])} | PRPF31 Academy</title>
+<link rel="canonical" href="{BASE}{new}">
+<meta http-equiv="refresh" content="0; url={new}">
+<script>location.replace("{new}" + location.hash);</script>
+</head>
+<body>
+<p>This page has moved to <a href="{new}">Chapter {st['n']}: {esc(st['title'])}</a>.</p>
+</body>
+</html>
+''')
+
 if __name__ == "__main__":
     build_hub()
     for st in C.STAGES:
@@ -677,6 +698,7 @@ if __name__ == "__main__":
         build_guide(g)
     build_vision()
     build_old_vision_redirect()
+    build_old_stage_redirects()
     # sanity: every guide URL used in steps exists
     slugs = {"/learn/" + g["slug"] + "/" for g in C.GUIDES}
     for s in ALL_STEPS:
