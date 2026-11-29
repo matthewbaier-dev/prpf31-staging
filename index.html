@@ -636,14 +636,18 @@ html:not(.js) .site-name { display: none; }
 
 /* Hero illustration: a gene's message being edited (splicing) */
 .sa-exon { fill: #001839; }
-.sa-e2 { fill: #1F4E7A; }
-.sa-e3 { fill: #3E6F9E; }
+.sa-e2 .sa-exon { fill: #1F4E7A; }
+.sa-e3 .sa-exon { fill: #3E6F9E; }
+.sa-el { font-family: var(--font-body); font-size: 21px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+.sa-il { font-family: var(--font-body); font-size: 20px; font-weight: 600; fill: #4A5D6E; text-anchor: middle; opacity: 0; }
+.sa-cap3 { font-weight: 700; fill: #001839; opacity: 0; }
 .sa-line { fill: none; stroke: #9AABBE; stroke-width: 6; stroke-linecap: round; }
 .sa-loop { fill: none; stroke: #9AABBE; stroke-width: 6; stroke-linecap: round; opacity: 0; }
 .sa-dot { fill: var(--gold); opacity: 0; }
 .sa-glow { fill: #FFFFFF; opacity: 0; }
 .sa-cap { font-family: var(--font-body); font-size: 26px; fill: #4A5D6E; text-anchor: middle; }
 .sa-cap2 { opacity: 0; }
+.sa-il, .sa-e1, .sa-e2, .sa-e3 { transform-box: fill-box; }
 .sa-exon, .sa-loop, .sa-line, .sa-dot, .sa-glow, .sa-strand { transform-box: fill-box; }
 .sa-loop { transform-origin: 50% 100%; }
 .sa-dot { transform-origin: 50% 50%; }
@@ -656,6 +660,9 @@ html.motion .hero-art.play .sa-strand { animation: saCenter 0.9s cubic-bezier(.5
 html.motion .hero-art.play .sa-glow { animation: saGlow 1.6s ease 4.2s both; transform-box: view-box; }
 html.motion .hero-art.play .sa-cap1 { animation: saOut 0.5s ease 2.2s both; }
 html.motion .hero-art.play .sa-cap2 { animation: saIn 0.6s ease 3.6s both; }
+html.motion .hero-art.play .sa-cap3 { animation: saIn 0.6s ease 4.4s both; }
+html.motion .hero-art.play .sa-il { animation: saLabel 2.2s cubic-bezier(.45,0,.25,1) 0.6s both; }
+@keyframes saLabel { 0% { opacity: 0; } 30% { opacity: 1; transform: none; } 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-40px); } }
 @keyframes saLine { to { opacity: 0; } }
 @keyframes saLoop { 0% { opacity: 1; transform: scaleY(0.04); } 30% { opacity: 1; transform: scaleY(1); } 70% { opacity: 1; transform: translateY(0) scaleY(1); } 100% { opacity: 0; transform: translateY(-40px) scaleY(1); } }
 @keyframes saDot { 0% { opacity: 0; transform: scale(0); } 25% { opacity: 1; transform: scale(1.25); } 40% { transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: scale(0.6); } }
@@ -667,7 +674,7 @@ html.motion .hero-art.play .sa-cap2 { animation: saIn 0.6s ease 3.6s both; }
 @keyframes saIn { to { opacity: 1; } }
 /* Without motion: show the edited result */
 html:not(.motion) .sa-line, html:not(.motion) .sa-cap1 { opacity: 0; }
-html:not(.motion) .sa-cap2 { opacity: 1; }
+html:not(.motion) .sa-cap2, html:not(.motion) .sa-cap3 { opacity: 1; }
 html:not(.motion) .sa-e2 { transform: translateX(-74px); }
 html:not(.motion) .sa-e3 { transform: translateX(-148px); }
 html:not(.motion) .sa-strand { transform: translateX(74px); }
@@ -754,24 +761,27 @@ html.motion main section.rv.in { opacity: 1; transform: none; }
           <a class="btn btn-secondary" href="#what-is-prpf31">Learn about PRPF31</a>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg class="splice-art" viewBox="0 0 520 300" focusable="false">
+      <div class="hero-art">
+        <svg class="splice-art" viewBox="0 0 520 300" role="img" aria-label="Splicing, the job PRPF31 helps with. A gene's message has pieces called exons, which are kept, and introns, which are cut out. The introns loop out and are removed, and the three exons join into one message the cell can use." focusable="false">
           <g class="sa-strand">
             <path class="sa-loop sa-loop1" d="M132 150 C132 70, 206 70, 206 150"/>
             <path class="sa-loop sa-loop2" d="M318 150 C318 70, 392 70, 392 150"/>
+            <text class="sa-il sa-il1" x="169" y="58">Intron</text>
+            <text class="sa-il sa-il2" x="355" y="58">Intron</text>
             <path class="sa-line sa-line1" d="M132 150 H206"/>
             <path class="sa-line sa-line2" d="M318 150 H392"/>
-            <rect class="sa-exon sa-e1" x="20" y="128" width="112" height="44" rx="10"/>
-            <rect class="sa-exon sa-e2" x="206" y="128" width="112" height="44" rx="10"/>
-            <rect class="sa-exon sa-e3" x="392" y="128" width="112" height="44" rx="10"/>
+            <g class="sa-e1"><rect class="sa-exon" x="20" y="128" width="112" height="44" rx="10"/><text class="sa-el" x="76" y="158">Exon 1</text></g>
+            <g class="sa-e2"><rect class="sa-exon" x="206" y="128" width="112" height="44" rx="10"/><text class="sa-el" x="262" y="158">Exon 2</text></g>
+            <g class="sa-e3"><rect class="sa-exon" x="392" y="128" width="112" height="44" rx="10"/><text class="sa-el" x="448" y="158">Exon 3</text></g>
             <circle class="sa-dot sa-d1" cx="132" cy="150" r="13"/>
             <circle class="sa-dot sa-d2" cx="206" cy="150" r="13"/>
             <circle class="sa-dot sa-d3" cx="318" cy="150" r="13"/>
             <circle class="sa-dot sa-d4" cx="392" cy="150" r="13"/>
             <rect class="sa-glow" x="20" y="128" width="40" height="44" rx="10"/>
           </g>
-          <text class="sa-cap sa-cap1" x="260" y="236">A gene's message, before editing</text>
-          <text class="sa-cap sa-cap2" x="260" y="236">Edited and ready to use</text>
+          <text class="sa-cap sa-cap1" x="260" y="236">Exons are kept. Introns are cut out.</text>
+          <text class="sa-cap sa-cap2" x="260" y="236">Splicing joins the exons into one message.</text>
+          <text class="sa-cap sa-cap3" x="260" y="272">PRPF31 helps make it happen.</text>
         </svg>
       </div>
     </div>
