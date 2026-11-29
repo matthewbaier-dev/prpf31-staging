@@ -345,3 +345,22 @@ footer p { margin: 0 0 0.5rem; }
   .check .answer { display: block; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; word-break: break-all; }
 }
+
+/* Course-wide progress strip, completion messages */
+.course-progress { background: #F4F7FB; border-bottom: 1px solid #DCE5EF; color: #0E1E33; }
+.cp-inner { max-width: calc(var(--col) + 2.5rem); display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem 1rem; padding-block: 0.65rem; }
+.cp-label { margin: 0; font-weight: 700; font-size: 1.05rem; color: #0E1E33; }
+.cp-label a { color: #1F4E7A; }
+.course-progress .progress-bar { flex: 1 1 10rem; max-width: 24rem; height: 0.65rem; background: #DCE5EF; }
+.course-progress .progress-text { margin: 0; font-size: 1.05rem; font-weight: 600; color: #4A5D6E; }
+.course-progress .is-complete .progress-text { color: #1F4E7A; }
+.course-progress :focus-visible { outline-color: #1F4E7A; }
+.stage-done[hidden], .course-done[hidden] { display: none !important; }
+.stage-done { margin-top: 1.25rem; padding: 1rem 1.25rem; border-radius: 16px; background: var(--tint-gold); border-left: 5px solid var(--gold); font-size: 1.2rem; line-height: 1.5; }
+.stage-done p { margin: 0; display: flex; gap: 0.7rem; align-items: flex-start; }
+.stage-done .ic { color: var(--gold-ink); stroke-width: 3; margin-top: 0.15rem; }
+.course-done { max-width: var(--col); margin: 1.75rem auto 0; padding: 1.4rem 1.5rem 0.6rem; border-radius: 18px; background: var(--tint-gold); border: 2px solid var(--gold); }
+.course-done h2 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem); line-height: 1.2; margin: 0 0 0.6rem; }
+.course-done h2::after { display: none !important; }
+@media (max-width: 30rem) { .cp-inner { gap: 0.25rem 0.75rem; } .course-progress .progress-bar { flex-basis: 100%; max-width: none; order: 3; } }
+@media print { .course-progress, .stage-done, .course-done { display: none !important; } }

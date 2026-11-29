@@ -147,7 +147,7 @@ def page(title, desc, path, hero, body, extra_head="", full_title=None):
     </nav>
   </div>
 </div>
-
+{course_strip(path)}
 {hero}
 
 <main id="main" tabindex="-1">
@@ -197,6 +197,38 @@ def progress(stage_n, steps, label="steps done"):
       <div class="progress-bar" role="progressbar" aria-label="Progress in stage {stage_n}" aria-valuemin="0" aria-valuemax="{total}" aria-valuenow="0"><span style="width:0%"></span></div>
       <p class="progress-text"><span data-done>0</span> of {total} {label}</p>
     </div>'''
+
+def course_strip(path):
+    ids = ",".join(str(s["n"]) for s in ALL_STEPS)
+    total = len(ALL_STEPS)
+    label = "Your progress" if path == "/learn/" else '<a href="/learn/">PRPF31 Academy</a>'
+    return f'''<div class="course-progress">
+  <div class="wrap cp-inner" data-progress data-steps="{ids}">
+    <p class="cp-label">{label}</p>
+    <div class="progress-bar" role="progressbar" aria-label="Progress through the whole course" aria-valuemin="0" aria-valuemax="{total}" aria-valuenow="0"><span style="width:0%"></span></div>
+    <p class="progress-text"><span data-done>0</span> of {total} steps done</p>
+  </div>
+</div>'''
+
+def stage_done_block(st):
+    ids = ",".join(str(s["n"]) for s in st["steps"])
+    n = st["n"]
+    if n < len(C.STAGES):
+        nx = C.STAGES[n]
+        rest = f'Next: <a href="/learn/{nx["slug"]}/">Stage {nx["n"]}, {esc(nx["title"])}</a>'
+        last = ""
+    else:
+        rest = 'A few earlier steps are still open: <a href="/learn/" data-next-open>continue where you left off</a>.'
+        last = " data-last"
+    return f'<div class="stage-done" data-stage-done="{ids}"{last} role="status" hidden><p>{icon("check")}<span><strong>Stage {n} done.</strong> {rest}</span></p></div>'
+
+def course_done_block():
+    total = len(ALL_STEPS)
+    return f'''<div class="course-done" data-course-done role="status" hidden>
+    <h2>You've Finished PRPF31 Academy</h2>
+    <p>You've ticked off all {total} steps. Keep the Conversation Toolkit handy for appointments and come back to the Going Deeper sections whenever you want more.</p>
+    <p>If anything was unclear or missing, please tell us at <a href="mailto:hello@prpf31.org">hello@prpf31.org</a>.</p>
+  </div>'''
 
 def stepper(current):
     items = []
@@ -297,6 +329,7 @@ def build_hub():
         guides.append(f'<li><a href="/learn/{g["slug"]}/"><span class="g-step">Step {g["step"]}</span><span class="g-title">{esc(g["title"])}</span><span class="g-lede">{esc(g["lede"])}</span></a></li>')
     body = f'''
 <div class="wrap lp-main">
+  {course_done_block()}
   <section class="lp-section intro" aria-labelledby="who-h">
     <h2 id="who-h">Who This Is For</h2>
     {intro}
@@ -332,7 +365,7 @@ def build_stage(st):
     n = st["n"]
     steps = [s["n"] for s in st["steps"]]
     meta = pills([("clock", st["time"]), ("steps", f'{len(steps)} steps, {steps[0]} to {steps[-1]}')])
-    h = hero([(C.SHORT, "/learn/"), (f"Stage {n}", None)], f"Stage {n} of 5", esc(st["title"]), esc(st["outcome"]), meta, progress(n, steps))
+    h = hero([(C.SHORT, "/learn/"), (f"Stage {n}", None)], f"Stage {n} of 5", esc(st["title"]), esc(st["outcome"]), meta, progress(n, steps, "steps done in this stage"))
     cards = "\n      ".join(step_card(s, st) for s in st["steps"])
     opt = ""
     if st["optional"]:
@@ -369,6 +402,7 @@ def build_stage(st):
     <ol class="steps-list">
       {cards}
     </ol>
+    {stage_done_block(st)}{course_done_block() if n == len(C.STAGES) else ""}
   </section>
 {opt}
   <section class="lp-section" aria-labelledby="terms-h">
@@ -448,6 +482,7 @@ def build_guide(g):
       <p>Finished this guide?</p>
       {done_toggle(g["step"], g["title"])}
     </div>
+    {stage_done_block(st)}{course_done_block() if st["n"] == len(C.STAGES) else ""}
   </article>
   <nav class="pager" aria-label="Back to the stage and next step">{back}{nxt}</nav>
 </div>'''

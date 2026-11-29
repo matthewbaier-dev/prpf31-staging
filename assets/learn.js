@@ -70,6 +70,10 @@
   }
 
   function render() {
+    var all = true, next = null;
+    for (var k = 1; k <= TOTAL; k++) {
+      if (!done[k]) { all = false; if (next === null) { next = k; } }
+    }
     document.querySelectorAll('input[data-step]').forEach(function (box) {
       var n = Number(box.getAttribute('data-step'));
       box.checked = !!done[n];
@@ -93,6 +97,18 @@
       var all = list.length && list.every(function (n) { return done[n]; });
       el.classList.toggle('is-complete', !!all);
     });
+    document.querySelectorAll('[data-stage-done]').forEach(function (el) {
+      var list = ids(el, 'data-stage-done');
+      var complete = list.length > 0 && list.every(function (n) { return done[n]; });
+      var replaced = all && el.hasAttribute('data-last') && document.querySelector('[data-course-done]');
+      el.hidden = !(complete && !replaced);
+      var open = el.querySelector('[data-next-open]');
+      if (open && next !== null) {
+        open.textContent = 'continue with step ' + next;
+        open.setAttribute('href', '/learn/stage-' + stageOf(next) + '/#step-' + next);
+      }
+    });
+    document.querySelectorAll('[data-course-done]').forEach(function (el) { el.hidden = !all; });
     var cont = document.querySelector('[data-continue]');
     if (cont) {
       var any = false, next = null;
