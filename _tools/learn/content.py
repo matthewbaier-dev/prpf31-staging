@@ -71,7 +71,8 @@ STAGES = [
         "steps": [
             {"n": 4, "type": "video", "title": "DNA, Chromosomes, Genes, and Traits: An Intro to Heredity", "source": "Amoeba Sisters", "time": "8 min",
              "url": "https://www.youtube.com/watch?v=8m6hHRlKwxY",
-             "why": "A cartoon video on how DNA, chromosomes and genes relate to each other."},
+             "why": "A cartoon video on how DNA, chromosomes and genes relate to each other.",
+             "note": "If you'd rather read than watch, Learn.Genetics covers the same basics on its page [What Are DNA and Genes?](https://learn.genetics.utah.edu/content/basics/dna)."},
             {"n": 5, "type": "reading", "title": "What Are Dominant and Recessive?", "source": "Learn.Genetics, University of Utah", "time": "10 min",
              "url": "https://learn.genetics.utah.edu/content/basics/patterns",
              "why": "Why we each have two copies of every gene and what makes a trait dominant."},
@@ -395,13 +396,13 @@ Another gene, CNOT3, can act as a brake on PRPF31 and how much of it a person ma
 
 ## Kinds of PRPF31 Changes
 
-A genetic test report names the specific change in the PRPF31 gene. Many different changes have been found. They include:
+A genetic test report names the specific change in the PRPF31 gene, often along with its type. These are the main types found in PRPF31, with the names reports use in brackets:
 
-- Single-letter changes that put a stop signal in the wrong place.
-- Small insertions or deletions that throw the recipe out of step from that point on.
-- Changes in or near introns that confuse the editing machine's cutting signals, so the message is cut in the wrong place.
-- Large deletions that remove part or all of the gene. Not every test looks for these.
-- Changes that swap one building block of the protein for another.
+- Single-letter changes that put a stop signal in the wrong place (nonsense variants).
+- Small insertions or deletions that throw the recipe out of step from that point on (frameshift variants).
+- Changes in or near introns that confuse the editing machine's cutting signals, so the message is cut in the wrong place (splicing or splice-site variants).
+- Large deletions that remove part or all of the gene (copy number variants). Not every test looks for these.
+- Changes that swap one building block of the protein for another (missense variants).
 
 ## Why the Type of Change Can Matter
 
@@ -622,6 +623,7 @@ For a fuller walk-through of a whole paper, see the NIH guide in step 20.
             ("ClinVar", "A free public database where labs share how they classify gene changes."),
             ("CNOT3", "A gene whose product can act as a brake on PRPF31."),
             ("Cones", "Light-sensing cells that work in bright light and give sharp central vision and color."),
+            ("Copy number variant (CNV)", "A change in which a larger piece of DNA, such as part or all of a gene, is missing or repeated."),
             ("Cystoid macular edema (CME)", "Swelling in the center of the retina. Common in PRPF31 RP and often treatable."),
             ("DNA", "The molecule that carries our genetic instructions."),
             ("Dominant", "A pattern in which one changed copy of a gene is enough to cause a condition."),
@@ -629,6 +631,7 @@ For a fuller walk-through of a whole paper, see the NIH guide in step 20.
             ("Ellipsoid zone (EZ)", "A band on an OCT scan that marks healthy light-sensing cells. It shrinks as RP progresses."),
             ("Endpoint", "The measurement a clinical trial uses to judge whether a treatment works."),
             ("Exon", "A part of a gene's message that is kept after splicing."),
+            ("Frameshift variant", "An insertion or deletion of DNA letters that throws the rest of the recipe out of step, usually leading to an early stop signal."),
             ("Fundus autofluorescence (FAF)", "A photograph of the back of the eye that uses the natural glow of the retina's cells."),
             ("Gene", "A stretch of DNA that holds the recipe for one product, usually a protein."),
             ("Gene editing", "Changing DNA directly, for example with CRISPR."),
@@ -645,9 +648,11 @@ For a fuller walk-through of a whole paper, see the NIH guide in step 20.
             ("Isogenic control", "A copy of a patient's cell line in which the gene change has been corrected, so the two differ only in that change."),
             ("Low-luminance visual acuity", "A letter-chart test done in dim light, usually with a dark filter."),
             ("Microperimetry", "A test of how sensitive specific spots in the central retina are."),
+            ("Missense variant", "A single-letter change that swaps one building block of the protein for another."),
             ("MSR1", "A short repeated stretch of DNA next to PRPF31. A four-copy version helps the healthy copy work harder."),
             ("Mutation", "A gene change. Many reports and doctors still use this word."),
             ("Natural history study", "A study that follows people over time, without treatment, to see how a condition changes."),
+            ("Nonsense variant", "A single-letter change that creates a stop signal too early in the recipe."),
             ("Nonsense-mediated decay", "A quality check in which cells destroy messages that have a stop signal too early."),
             ("Optical coherence tomography (OCT)", "A scan that uses light to make a cross-section picture of the retina."),
             ("Optogenetics", "A gene-agnostic approach that makes surviving cells in the retina sensitive to light."),
@@ -664,6 +669,7 @@ For a fuller walk-through of a whole paper, see the NIH guide in step 20.
             ("RNA", "A working copy of a gene that the cell reads to build a protein."),
             ("Rods", "Light-sensing cells that work in dim light and cover most of our side vision."),
             ("RP11", "The older name for RP caused by changes in PRPF31."),
+            ("Splicing variant", "A change that disrupts how a gene's message is cut and joined. Reports often call those at or near the edge of an intron splice-site variants."),
             ("Spliceosome", "The cell's editing machine for splicing."),
             ("Splicing", "The editing step that cuts the introns out of a gene's message and joins the exons."),
             ("Subretinal injection", "An injection under the retina, given during eye surgery."),
