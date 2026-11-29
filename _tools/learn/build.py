@@ -87,13 +87,13 @@ def markup(text):
 # ---------- shared chrome ----------
 
 NAV_GROUPS = [
-    ("about", "About PRPF31", [("/#what-is-prpf31", "PRPF31 Explained"), ("/#symptoms", "Symptoms"), ("/#inheritance", "Inheritance")]),
+    ("about", "About PRPF31", [("/#what-is-prpf31", "PRPF31 Explained"), ("/#symptoms", "Symptoms"), ("/what-rp-can-look-like/", "What RP Can Look Like"), ("/#inheritance", "Inheritance")]),
     ("care", "Testing &amp; Care", [("/#genetic-testing", "Genetic Testing"), ("/#next-steps", "Next Steps")]),
     ("research", "Research &amp; Trials", [("/#advantage", "Our Advantage"), ("/#treatment-research", "Research"), ("/#which-trials", "Which Trials Fit You")]),
     ("community", "Community", [("/#why-organize", "Why We Organize"), ("/#community", "Our Private Group"), ("/#about", "About Us")]),
 ]
 
-def nav():
+def nav(current="learn"):
     g = []
     for gid, label, items in NAV_GROUPS:
         lis = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items)
@@ -102,11 +102,14 @@ def nav():
           <p class="group-label" id="menu-{gid}-label">{label}</p>
           <ul class="group-list" id="menu-{gid}" aria-labelledby="menu-{gid}-label">{lis}</ul>
         </div>''')
-    g.append('        <div class="menu-group menu-single"><a class="group-link is-current" href="/learn/" aria-current="true">Learn</a></div>')
+    if current == "learn":
+        g.append('        <div class="menu-group menu-single"><a class="group-link is-current" href="/learn/" aria-current="true">Learn</a></div>')
+    else:
+        g.append('        <div class="menu-group menu-single"><a class="group-link" href="/learn/">Learn</a></div>')
     g.append('        <div class="menu-group menu-single"><a class="group-link" href="/#faq">Questions</a></div>')
     return "\n".join(g)
 
-def page(title, desc, path, hero, body, extra_head="", full_title=None):
+def page(title, desc, path, hero, body, extra_head="", full_title=None, strip=True, current="learn", title_suffix=" | PRPF31 Academy", extra_script=""):
     canonical = BASE + path
     return f'''<!doctype html>
 <html lang="en" data-total="{len(ALL_STEPS)}" data-stage-starts="{",".join(str(st["steps"][0]["n"]) for st in C.STAGES)}">
@@ -114,7 +117,7 @@ def page(title, desc, path, hero, body, extra_head="", full_title=None):
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{esc(full_title or (title + " | PRPF31 Academy"))}</title>
+<title>{esc(full_title or (title + title_suffix))}</title>
 <meta name="description" content="{attr(desc)}">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website">
@@ -142,12 +145,12 @@ def page(title, desc, path, hero, body, extra_head="", full_title=None):
     <nav class="sitenav" aria-label="Site">
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
       <div class="menu-panel" id="menu-panel">
-{nav()}
+{nav(current)}
       </div>
     </nav>
   </div>
 </div>
-{course_strip(path)}
+{course_strip(path) if strip else ""}
 {hero}
 
 <main id="main" tabindex="-1">
@@ -162,7 +165,7 @@ def page(title, desc, path, hero, body, extra_head="", full_title=None):
   </div>
 </footer>
 <script src="/assets/learn.js" defer></script>
-</body>
+{extra_script}</body>
 </html>
 '''
 
@@ -488,16 +491,78 @@ def build_guide(g):
 </div>'''
     write(f'/learn/{g["slug"]}/', page(g["title"], g["lede"], f'/learn/{g["slug"]}/', h, body))
 
+def build_vision():
+    path = "/what-rp-can-look-like/"
+    title = "What RP Can Look Like"
+    lede = "Simulations of how retinitis pigmentosa (RP) can change what someone sees in everyday places. Use the controls under each picture to change what it shows."
+    h = hero([("Home", "/"), (title, None)], "Simulations", esc(title), esc(lede))
+    full_alt = "A street crossing seen from the curb. A zebra crosswalk leads to a shop front. A cyclist and a car approach from the left and a blue tram approaches from the right."
+    rp_alt = "The same crossing with narrowed side vision. The edges are dark, so the cyclist, the car and the tram are hard or impossible to see. The controls below change the simulation."
+    img = "/assets/img/crossing-full"
+    street = f'''<figure class="sim-scene" id="scene-street">
+      <div class="sim-pair">
+        <div>
+          <p class="sim-label">Typical Vision</p>
+          <picture><source type="image/webp" srcset="{img}.webp"><img class="sim-photo" src="{img}.jpg" width="1200" height="800" decoding="async" alt="{attr(full_alt)}"></picture>
+        </div>
+        <div>
+          <p class="sim-label">Vision With RP</p>
+          <div class="sim-view">
+            <picture><source type="image/webp" srcset="{img}.webp"><img class="sim-photo sim-base" src="{img}.jpg" width="1200" height="800" decoding="async" alt="{attr(rp_alt)}"></picture>
+            <img class="sim-layer sim-glare" src="{img}.jpg" alt="" aria-hidden="true">
+            <div class="sim-layer sim-veil" aria-hidden="true"></div>
+            <div class="sim-layer sim-blur" aria-hidden="true"></div>
+            <div class="sim-layer sim-dark" aria-hidden="true"></div>
+          </div>
+          <div class="sim-control">
+            <label class="sim-control-label" for="street-range">Side vision loss</label>
+            <div class="sim-range-row"><span aria-hidden="true">Less</span><input class="sim-range" type="range" id="street-range" min="0" max="100" step="1" value="50"><span aria-hidden="true">More</span></div>
+            <p class="sim-level" aria-hidden="true">Moderate loss</p>
+            <div class="sim-checks">
+              <label class="sim-check"><input type="checkbox" data-sim-toggle="cataract">Add a cataract</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </figure>'''
+    sources = [
+        ("American Academy of Ophthalmology, EyeNet: Use straylight to plan cataract surgery in retinal dystrophy patients.", "https://www.aao.org/eyenet/article/use-straylight-to-plan-cataract-surgery"),
+        ("MSD Manual Professional Version: Cataract.", "https://msdmanuals.com/professional/eye-disorders/cataract/cataract"),
+    ]
+    lis = "".join(f'<li>{link(esc(t), u)}</li>' for t, u in sources)
+    body = f'''
+<div class="wrap lp-main">
+  <section class="lp-section" aria-labelledby="street-h">
+    <h2 id="street-h">Crossing a Street</h2>
+    <p>As side vision narrows, the way ahead can look clear while a tram, a car and a cyclist approach unseen from the sides.</p>
+    {street}
+    <p>Cataracts are common in RP. The type seen most often in RP blurs vision and causes glare, especially in bright light. Cataracts can be treated with surgery, so they're worth asking about at check-ups.</p>
+  </section>
+
+  <section class="lp-section" aria-labelledby="about-h">
+    <h2 id="about-h">About These Simulations</h2>
+    <p>These pictures are a simplified view. Real vision with RP varies a great deal from person to person. Your retina specialist can explain what your own test results show.</p>
+    <p>To learn more about RP and PRPF31, start with <a href="/learn/">PRPF31 Academy</a>, our free course.</p>
+  </section>
+
+  <section class="lp-section sources" aria-labelledby="src-h">
+    <h2 id="src-h">Sources</h2>
+    <ol>{lis}</ol>
+  </section>
+</div>'''
+    write(path, page(title, lede, path, h, body, extra_head='<link rel="stylesheet" href="/assets/sim.css">\n', strip=False, current="about", title_suffix=" | PRPF31.org", extra_script='<script src="/assets/sim.js" defer></script>\n'))
+
 if __name__ == "__main__":
     build_hub()
     for st in C.STAGES:
         build_stage(st)
     for g in C.GUIDES:
         build_guide(g)
+    build_vision()
     # sanity: every guide URL used in steps exists
     slugs = {"/learn/" + g["slug"] + "/" for g in C.GUIDES}
     for s in ALL_STEPS:
         if s["type"] == "guide":
             assert s["url"] in slugs, s["url"]
     assert [s["n"] for s in ALL_STEPS] == list(range(1, len(ALL_STEPS) + 1))
-    print("built", 1 + len(C.STAGES) + len(C.GUIDES), "pages into", OUT)
+    print("built", 2 + len(C.STAGES) + len(C.GUIDES), "pages into", OUT)
