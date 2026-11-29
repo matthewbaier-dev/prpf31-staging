@@ -200,7 +200,7 @@ STAGES = [
             {"n": 14, "type": "reading", "title": "What Is Gene Therapy?", "source": "American Society of Gene and Cell Therapy", "time": "10 min",
              "url": "https://patienteducation.asgct.org/understanding-cell-gene-therapy/what-is-gene-therapy",
              "why": "An introduction for patients from the main professional society for gene therapy."},
-            {"n": 15, "type": "video", "title": "Fixing Genes with ASOs", "source": "Harvard Medical School", "time": "5 min",
+            {"n": 15, "type": "video", "title": "Fixing Genes with ASOs", "source": "Harvard Medical School", "time": "2 min",
              "url": "https://hms.harvard.edu/news-events/multimedia/fixing-genes-asos",
              "why": "An animated overview of antisense oligonucleotides (ASOs), short made-to-order strands of genetic material, and how they're used to treat some genetic conditions.",
              "note": "The page also links to an audio-described version."},
