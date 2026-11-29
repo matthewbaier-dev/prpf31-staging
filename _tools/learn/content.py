@@ -10,13 +10,13 @@ EYEBROW = "Free Online Course"
 HUB = {
     "lede": "A step-by-step course on PRPF31 retinitis pigmentosa (RP11), from the basics of biology to the treatments being developed. Go at your own pace.",
     "intro": [
-        "Most of us start with a diagnosis and a page of unfamiliar words. This course is for anyone with PRPF31 (RP11) and for the people who support them: partners, parents, grown children and friends. No science background is needed.",
+        "Most of us came away from our diagnosis with a genetic report full of words we'd never heard before. This course is for anyone with PRPF31 (RP11) and for the people who support them: partners, parents, grown children and friends. You don't need any science background.",
         "It takes about 8 hours in all, spread over as many days or weeks as you like. By the last stage you'll be able to follow a conversation with your retina specialist, genetic counselor or a researcher and know which questions to ask.",
     ],
     "how": [
         ("Five Stages, in Order", "Each stage builds on the one before. The steps are numbered from 1 to 22, so you always know what comes next."),
-        ("Trusted Sources and Our Own Guides", "Most steps are free videos, readings and interactive pages from places like the National Eye Institute, MedlinePlus and Cold Spring Harbor Laboratory. Where we couldn't find a good plain explanation, we wrote a short guide ourselves."),
-        ("Your Pace, Your Progress", "Tick off each step as you finish it. Your progress is saved in this browser only. We don't collect it."),
+        ("Free Sources and Our Own Guides", "Most steps are free videos, readings and interactive pages from places like the National Eye Institute, MedlinePlus and Cold Spring Harbor Laboratory. Where we couldn't find a good plain explanation, we wrote a short guide ourselves."),
+        ("Track Your Progress", "Tick off each step as you finish it. Your progress is saved only in this browser (we don't collect it)."),
     ],
     "note": "This course is for general learning and isn't medical advice. Your retina specialist and genetic counselor know your situation and are the right people to ask about your own eyes, results and family. Where we link to other websites, we chose each one because it explains something well. We don't endorse any company, treatment or trial.",
 }
@@ -30,13 +30,13 @@ STAGES = [
         "time": "About 25 minutes",
         "summary": "What RP is, what the retina does and where PRPF31 fits in.",
         "outcome": "By the end of this stage you'll know what retinitis pigmentosa is, what the retina does and where PRPF31 (RP11) fits in.",
-        "why": "Before the biology, it helps to have the big picture. These three steps give you the words and the outline that everything else hangs on.",
+        "why": "These three steps cover what RP is and how the retina works. The rest of the course builds on them.",
         "steps": [
             {"n": 1, "type": "guide", "title": "Start Here", "source": "PRPF31.org", "time": "10 min",
-             "url": "/learn/start-here/", "why": "PRPF31 (RP11) on one page, where the science stands and how to get the most from this course."},
+             "url": "/learn/start-here/", "why": "A one-page summary of PRPF31 (RP11), where the science stands and how this course works."},
             {"n": 2, "type": "reading", "title": "Retinitis Pigmentosa", "source": "National Eye Institute", "time": "10 min",
              "url": "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/retinitis-pigmentosa",
-             "why": "A clear overview from the US government's eye research institute: symptoms, causes, diagnosis and research."},
+             "why": "The US National Eye Institute's overview of RP, covering symptoms, causes, diagnosis and current research."},
             {"n": 3, "type": "video", "title": "Retina", "source": "MedlinePlus", "time": "5 min",
              "url": "https://medlineplus.gov/ency/anatomyvideos/000106.htm",
              "why": "A short animation of the retina and its light-sensing cells, the rods and cones.",
@@ -66,12 +66,12 @@ STAGES = [
         "title": "Biology Basics",
         "time": "About 50 minutes",
         "summary": "Genes, inheritance and splicing: the biology behind PRPF31.",
-        "outcome": "By the end of this stage you'll understand what genes are, how they are inherited and how a cell edits a gene's message before using it. That editing step is called splicing. It is the most important idea in this course.",
-        "why": "PRPF31 (RP11) is part of the machinery that does the editing. Once splicing makes sense, the rest of the course is much easier to follow.",
+        "outcome": "By the end of this stage you'll understand what genes are, how they are inherited and how a cell edits a gene's message before using it, a step called splicing that comes up throughout the rest of the course.",
+        "why": "PRPF31 (RP11) is part of the machinery that does this editing, so the rest of the course is much easier to follow once splicing makes sense.",
         "steps": [
             {"n": 4, "type": "video", "title": "DNA, Chromosomes, Genes, and Traits: An Intro to Heredity", "source": "Amoeba Sisters", "time": "8 min",
              "url": "https://www.youtube.com/watch?v=8m6hHRlKwxY",
-             "why": "A clear cartoon explainer that ties DNA, chromosomes and genes together."},
+             "why": "A cartoon video on how DNA, chromosomes and genes relate to each other."},
             {"n": 5, "type": "reading", "title": "What Are Dominant and Recessive?", "source": "Learn.Genetics, University of Utah", "time": "10 min",
              "url": "https://learn.genetics.utah.edu/content/basics/patterns",
              "why": "Why we each have two copies of every gene and what makes a trait dominant."},
@@ -85,20 +85,20 @@ STAGES = [
              "note": "A full transcript is on the page."},
             {"n": 8, "type": "video", "title": "RNA Splicing", "source": "Cold Spring Harbor Laboratory DNA Learning Center", "time": "5 min",
              "url": "https://dnalc.cshl.edu/resources/3d/rna-splicing.html",
-             "why": "The key step. A short 3D animation of the cell's editing machine cutting out the parts of the message it doesn't need (introns) and joining the parts it keeps (exons). PRPF31 is one of the parts of this machine. Watch it twice.",
+             "why": "A short 3D animation of the cell's editing machine cutting out the parts of the message it doesn't need (introns) and joining the parts it keeps (exons). PRPF31 is part of this machine, so it's worth watching twice.",
              "note": "A full transcript is on the page."},
             {"n": 9, "type": "guide", "title": "Faulty Messages and Why Amounts Matter", "source": "PRPF31.org", "time": "10 min",
              "url": "/learn/messages-and-amounts/",
-             "why": "How cells deal with flawed messages and why the amount of a protein can matter as much as the protein itself."},
+             "why": "How cells deal with faulty messages and why having too little of a protein can cause disease."},
         ],
         "optional": [
             {"type": "interactive", "title": "Transcribe and Translate a Gene", "source": "Learn.Genetics, University of Utah", "time": "15 min",
              "url": "https://learn.genetics.utah.edu/content/basics/txtl",
-             "why": "Try it yourself: copy a gene and build a protein, one step at a time.",
-             "note": "A hands-on version of the animation in step 7. Very visual."},
+             "why": "An interactive page where you copy a gene and build a protein yourself, one step at a time.",
+             "note": "It covers the same ground as step 7 but depends on seeing small details on screen."},
             {"type": "course", "title": "Introduction to Genetics and Evolution", "source": "Duke University on Coursera", "time": "About 25 hours",
              "url": "https://www.coursera.org/learn/genetics-evolution",
-             "why": "A full college-level course for anyone who wants more. Check the course page for free options; the certificate costs money."},
+             "why": "A university course for anyone who wants to go much further. Check the course page for free options; the certificate costs money."},
         ],
         "terms": [
             ("DNA", "The molecule that carries our genetic instructions, written in four chemical letters."),
@@ -129,14 +129,14 @@ STAGES = [
         "time": "About 1 hour",
         "summary": "What PRPF31 does, why the retina is affected and how to read test results.",
         "outcome": "By the end of this stage you'll know what PRPF31 (RP11) does, why it mostly affects the retina, how to read a genetic test report and what each common eye test measures.",
-        "why": "This is where the general biology becomes our story. It is also the stage that helps most at appointments.",
+        "why": "Here the biology from Stage 2 is applied to PRPF31 itself. This stage also covers genetic test reports and eye tests, which come up at most appointments.",
         "steps": [
             {"n": 10, "type": "guide", "title": "What PRPF31 Does", "source": "PRPF31.org", "time": "20 min",
              "url": "/learn/what-prpf31-does/",
              "why": "PRPF31's job in the cell, why half isn't enough, why some people with a change keep their sight and why the type of change can matter."},
             {"n": 11, "type": "guide", "title": "Why Mostly the Retina", "source": "PRPF31.org", "time": "10 min",
              "url": "/learn/why-the-retina/",
-             "why": "PRPF31 is needed in every cell, yet the disease shows up mainly in the retina. These are the leading explanations."},
+             "why": "PRPF31 is needed in every cell, yet the disease shows up mainly in the retina. This guide covers the main explanations researchers have put forward."},
             {"n": 12, "type": "reading", "title": "What Do the Results of Genetic Tests Mean?", "source": "MedlinePlus", "time": "10 min",
              "url": "https://medlineplus.gov/genetics/understanding/testing/interpretingresults/",
              "why": "Explains positive, negative and uncertain results, including a variant of uncertain significance (VUS)."},
@@ -185,12 +185,12 @@ STAGES = [
         "title": "How Treatments Could Work",
         "time": "About 1.25 hours",
         "summary": "The main approaches in development, explained by type.",
-        "outcome": "By the end of this stage you'll understand the main kinds of treatment being developed for PRPF31 (RP11) and for RP in general and why the amount of PRPF31 matters so much.",
-        "why": "There is no approved treatment for PRPF31 RP yet. Knowing how each approach works will help you follow the news and make sense of trial descriptions. We describe approaches by type and don't endorse any company, treatment or trial.",
+        "outcome": "By the end of this stage you'll understand the main kinds of treatment being developed for PRPF31 (RP11) and for RP in general and why the amount of PRPF31 matters.",
+        "why": "There is no approved treatment for PRPF31 RP yet. Knowing how each approach works makes news stories and trial descriptions easier to follow. We describe approaches by type and don't endorse any company, treatment or trial.",
         "steps": [
             {"n": 14, "type": "reading", "title": "What Is Gene Therapy?", "source": "American Society of Gene and Cell Therapy", "time": "10 min",
              "url": "https://patienteducation.asgct.org/understanding-cell-gene-therapy/what-is-gene-therapy",
-             "why": "A clear patient page from the main professional society for gene therapy."},
+             "why": "An introduction for patients from the main professional society for gene therapy."},
             {"n": 15, "type": "video", "title": "Antisense Oligonucleotide Therapy for SMA", "source": "Cold Spring Harbor Laboratory DNA Learning Center", "time": "5 min",
              "url": "https://dnalc.cshl.edu/view/16950-2D-Animation-of-Antisense-Oligonucleotide-Therapy-for-SMA.html",
              "why": "An animation of how a short strand of genetic material, called an antisense oligonucleotide, changes the way a gene is spliced. It uses spinal muscular atrophy (SMA), a different disease, as its example, but the idea carries over.",
@@ -209,7 +209,7 @@ STAGES = [
              "why": "How modified viruses are used to deliver a gene into cells, including AAV (adeno-associated virus), the type most often used in the eye."},
             {"type": "reading", "title": "What Is Genome Editing?", "source": "National Human Genome Research Institute", "time": "10 min",
              "url": "https://www.genome.gov/about-genomics/policy-issues/what-is-Genome-Editing",
-             "why": "A plain introduction to gene editing tools such as CRISPR."},
+             "why": "How gene editing tools such as CRISPR cut DNA at a chosen spot, with a short look at the questions that remain."},
         ],
         "terms": [
             ("Gene therapy", "A treatment that adds, replaces or changes genetic material in cells."),
@@ -238,7 +238,7 @@ STAGES = [
         "time": "About 4.5 hours",
         "summary": "How research moves from the lab to the clinic and how to read the science yourself.",
         "outcome": "By the end of this stage you'll understand how a treatment moves from the lab to the clinic, why natural history studies matter and how to read a scientific paper about PRPF31 (RP11).",
-        "why": "Research on a rare condition moves faster when patients and families understand it and take part. This stage takes you from following headlines to weighing the evidence yourself.",
+        "why": "Rare disease research depends on patients and families taking part in natural history studies, registries and trials. This stage explains how that research works and how to read a scientific paper for yourself.",
         "steps": [
             {"n": 18, "type": "reading", "title": "NIH Clinical Research Trials and You: The Basics", "source": "National Institutes of Health", "time": "15 min",
              "url": "https://www.nih.gov/health-information/nih-clinical-research-trials-you/basics",
@@ -261,7 +261,7 @@ STAGES = [
         "optional": [
             {"type": "paper", "title": "Disrupted Alternative Splicing for Genes Implicated in Splicing and Ciliogenesis Causes PRPF31 Retinitis Pigmentosa", "source": "Buskin and colleagues, Nature Communications, 2018", "time": "About 1 hour",
              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6185938/",
-             "why": "A key study that grew retinal cells and mini-retinas from patients' own cells and showed how splicing goes wrong in them.",
+             "why": "A 2018 study that grew retinal cells and mini-retinas from patients' own cells and showed how splicing goes wrong in them.",
              "note": "As with any paper, check the authors' disclosures."},
             {"type": "paper", "title": "Cell-Autonomous Restoration of Splicing Homeostasis and RP11 Phenotype in Patient-Derived RPE and Retinal Organoids by PRPF31.AAV Gene Therapy", "source": "Elia and colleagues, Nature Communications, 2026", "time": "About 1 hour",
              "url": "https://doi.org/10.1038/s41467-026-78065-z",
@@ -300,7 +300,7 @@ GUIDES = [
         "slug": "start-here",
         "step": 1,
         "title": "Start Here",
-        "lede": "PRPF31 (RP11) on one page, where the science stands and how to get the most from this course.",
+        "lede": "A one-page summary of PRPF31 (RP11), where the science stands and how this course works.",
         "body": """
 ## PRPF31 RP in Brief
 
@@ -308,25 +308,23 @@ Retinitis pigmentosa (RP) is a group of inherited conditions in which the light-
 
 Night vision usually goes first, most often in childhood or the teenage years. Side vision then narrows over many years. Central vision tends to last longest. Some people keep good reading vision until a late stage. The pace varies a great deal, even within one family.
 
-PRPF31 RP is dominant: one changed copy of the gene is enough to put someone at risk. Each child of a person with the change has a 50% chance of inheriting it. What makes PRPF31 unusual is that some people with the change never develop symptoms. Stage 3 explains why.
+PRPF31 RP is dominant: one changed copy of the gene is enough to put someone at risk. Each child of a person with the change has a 50% chance of inheriting it. Some people with the change never develop symptoms, which Stage 3 explains.
 
 Two complications are common in PRPF31 RP: cataracts and swelling in the center of the retina, called cystoid macular edema (CME). Both can often be treated, which is one reason regular check-ups with a retina specialist matter.
 
 ## Where the Science Stands
 
-There is no approved treatment for PRPF31 RP yet.
+There is no approved treatment for PRPF31 RP yet. Several approaches are being studied, though, with one already in clinical trials. Because most PRPF31 changes lead to the same problem (too little of one protein), a single approach could help most of us. Researchers can also grow retinal cells from patients' own cells and test treatments on them.
 
-Still, there are real reasons for hope. Most PRPF31 changes lead to the same problem, too little of one protein, so a single approach could help most of us. Researchers can now grow retinal cells from patients' own cells and test treatments on them. Several approaches are being studied. One is already in clinical trials.
-
-No one can promise a timeline. What we can do is understand the science, keep up with our eye care and be ready when research needs us.
+Nobody can say yet when a treatment will be available. Until then, it helps to keep up with regular check-ups and to take part in research studies that follow people with PRPF31 RP over time, since researchers use them to plan trials.
 
 ## How to Use This Course
 
-- **Go in order.** The five stages build on each other. The steps are numbered from 1 to 22.
-- **Take your time.** Each stage takes between half an hour and a few hours. Spread it over days or weeks.
-- **Tick off each step.** Your progress is saved in this browser only, so you can pick up where you left off.
-- **Make it easier on your eyes.** Turn on captions, pause videos as often as you like and use your browser's zoom to enlarge any page.
-- **Bring questions to appointments.** The Conversation Toolkit in step 22 has lists to start from.
+- The five stages build on each other, so it's best to go in order. The steps are numbered from 1 to 22.
+- Each stage takes between half an hour and a few hours. Spread them over days or weeks.
+- Tick off each step as you go. Your progress is saved in this browser, so you can pick up where you left off.
+- If your eyes tire, turn on captions, pause videos whenever you like and use your browser's zoom to make any page bigger.
+- The Conversation Toolkit in step 22 has questions to take to appointments.
 
 > This course is for general learning and isn't medical advice. Your retina specialist and genetic counselor know your situation and are the right people to ask about your own eyes, results and family.
 """,
@@ -339,7 +337,7 @@ No one can promise a timeline. What we can do is understand the science, keep up
         "slug": "messages-and-amounts",
         "step": 9,
         "title": "Faulty Messages and Why Amounts Matter",
-        "lede": "How cells deal with flawed messages and why the amount of a protein can matter as much as the protein itself.",
+        "lede": "How cells deal with faulty messages and why having too little of a protein can cause disease.",
         "body": """
 ## Cells Check Their Messages
 
@@ -349,17 +347,17 @@ One check looks for a stop signal in the wrong place. Every protein recipe ends 
 
 ## What This Means for PRPF31 (RP11)
 
-Many PRPF31 changes create an early stop signal, either directly or by throwing off the splicing. In a study of people with six different PRPF31 changes, most of the messages from the changed copy were destroyed this way. No shortened protein could be found. The changed copy wasn't making a harmful protein. It was making almost none at all.
+Many PRPF31 changes create an early stop signal, either directly or by throwing off the splicing. In a study of people with six different PRPF31 changes, most of the messages from the changed copy were destroyed this way. The researchers found no shortened protein either, so the changed copy was making very little protein of any kind rather than a harmful one.
 
-So the problem in PRPF31 RP is not a toxic protein but a shortage of a normal one. That single fact shapes how treatments are designed.
+This is why most treatment research for PRPF31 RP aims to raise the amount of the normal protein.
 
 ## Why Amounts Matter
 
-Cells don't just switch genes on or off. They turn them up and down, making more of some proteins and less of others, depending on the type of cell and what it needs at the time. How much a gene is used is called gene expression.
+Cells can turn genes up or down as well as on and off, making more of some proteins and less of others depending on the type of cell and what it needs at the time. How much a gene is used is called gene expression.
 
-For most genes, one working copy makes enough protein and losing the other copy causes no harm. For some genes, half the usual amount isn't enough. This is called haploinsufficiency. PRPF31 is one of these genes, at least in the retina.
+For most genes, one working copy makes enough protein and losing the other copy causes no harm. For some genes, though, half the usual amount isn't enough, which is called haploinsufficiency. PRPF31 is one of these genes, at least in the retina.
 
-Amounts can matter in the other direction too. Some proteins cause harm when there is too much of them. We come back to this in Stage 4, because it affects how treatments are dosed.
+Too much of a protein can also cause harm, which matters for how treatments are dosed (Stage 4 comes back to this).
 """,
         "sources": [
             ("Rio Frio and colleagues. Premature termination codons in PRPF31 cause retinitis pigmentosa via haploinsufficiency due to nonsense-mediated mRNA decay. Journal of Clinical Investigation, 2008.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2262031/"),
@@ -375,27 +373,25 @@ Amounts can matter in the other direction too. Some proteins cause harm when the
 
 In Stage 2 we met the spliceosome, the machine that edits a gene's message by cutting out introns and joining exons. The spliceosome is assembled from smaller parts each time it is used. The PRPF31 protein holds one of its main parts together, a unit built from three smaller pieces. Without enough PRPF31, fewer of these units are put together and the machine works less well.
 
-PRPF31 is needed in every cell of the body, not just in the eye. In mice, losing both copies of the gene is fatal before birth. People with PRPF31 RP have one changed copy and one healthy copy.
+PRPF31 is needed in every cell of the body. In mice, losing both copies of the gene is fatal before birth. People with PRPF31 RP have one changed copy and one healthy copy.
 
 ## Why Half Isn't Enough
 
 Most PRPF31 changes stop the changed copy from making working protein. The healthy copy keeps working, but on its own it can't make enough for the retina. This is haploinsufficiency: half the usual dose isn't enough.
 
-The rest of the body seems to manage with less. The retina doesn't. The next guide looks at why.
+The rest of the body seems to manage with less, but the retina doesn't (the next guide looks at why).
 
 A few changes, mostly ones that swap a single building block of the protein, may behave differently. Researchers still debate whether some of them also interfere with the protein made by the healthy copy.
 
 ## Why Some People With a Change Keep Their Sight
 
-Some people with a PRPF31 change never notice any loss of sight. This is called incomplete penetrance. It is one of the most unusual things about our gene.
+Some people with a PRPF31 change never notice any loss of sight. Doctors call this incomplete penetrance. It's why PRPF31 RP can seem to skip a generation: a parent with normal sight can still pass the change on.
 
 The main reason seems to be how hard the healthy copy works. People whose healthy copy makes more protein are more likely to stay free of symptoms. Inherited differences in our DNA, some right next to the gene and some in other genes, act like a dimmer on the healthy copy.
 
-The best studied is a short stretch of repeated DNA next to the gene, called MSR1. It comes in a three-copy or a four-copy version. The four-copy version drives the gene harder. In one study, none of the 42 people with symptoms had the four-copy version, while 8 of the 29 people without symptoms did.
+The best studied is a short stretch of repeated DNA next to the gene, called MSR1, which comes in a three-copy or a four-copy version. The four-copy version drives the gene harder: in one study, none of the 42 people with symptoms had it, while 8 of the 29 people without symptoms did.
 
-Another gene, CNOT3, can act as a brake on PRPF31. How much of it a person makes may also play a part. The evidence for CNOT3 comes from fewer and smaller studies. Neither explains every family. Researchers are still looking for the other pieces.
-
-This is also why PRPF31 RP can seem to skip a generation. A parent with normal sight can still pass the change on.
+Another gene, CNOT3, can act as a brake on PRPF31 and how much of it a person makes may also play a part. The evidence for CNOT3 comes from fewer and smaller studies, though. Neither MSR1 nor CNOT3 explains every family and researchers are still looking for other factors.
 
 ## Kinds of PRPF31 Changes
 
@@ -422,9 +418,9 @@ Treatments that raise the amount of PRPF31, either by turning up the healthy cop
         "slug": "why-the-retina",
         "step": 11,
         "title": "Why Mostly the Retina",
-        "lede": "PRPF31 (RP11) is needed in every cell, yet the disease shows up mainly in the retina. Nobody knows for certain why. These are the leading explanations.",
+        "lede": "PRPF31 (RP11) is needed in every cell, yet the disease shows up mainly in the retina. Nobody knows for certain why, but researchers have several explanations.",
         "body": """
-This is one of the biggest open questions about PRPF31. Several explanations have been put forward. They don't rule each other out. More than one may be true.
+The explanations below don't rule each other out and more than one may turn out to be true.
 
 ## A Very Busy Tissue
 
@@ -432,13 +428,13 @@ The retina may need more splicing than most tissues. Rods renew the light-catchi
 
 ## Some Genes Are Hit Harder
 
-Splicing may not fail evenly across all genes. In retinal cells grown from patients' own cells, many of the genes most affected were ones needed for cilia. These are slender structures on the surface of cells. In rods and cones, a cilium forms the light-catching part of the cell. The support cells beneath them have cilia too. A major study found this in cells from four people with PRPF31 RP.
+Splicing may not fail evenly across all genes. In retinal cells grown from patients' own cells, many of the genes most affected were ones needed for cilia. These are slender structures on the surface of cells. In rods and cones, a cilium forms the light-catching part of the cell. The support cells beneath them have cilia too. A 2018 study found this in cells from four people with PRPF31 RP.
 
 ## The Support Layer May Struggle First
 
 The RPE, the layer of support cells beneath the rods and cones, has a demanding daily job: it clears away the tips the rods and cones shed. In mice with changes in PRPF31 and related splicing genes, the damage that appears late in life is mainly in the RPE, while the rods and cones are largely spared. In people, rods and cones are clearly lost, so whether the RPE or the light-sensing cells fail first is still debated.
 
-## What Is Settled
+## What We Know and What We Don't
 
 PRPF31 is needed in every cell, the disease shows up in the retina and for most changes the problem comes down to too little PRPF31 protein. Why the retina is where that shortage shows is not settled. It matters for treatment, because it decides which cells a treatment needs to reach.
 """,
@@ -494,7 +490,7 @@ Most of us with RP have many of these tests over the years. Knowing what each on
         "after": """
 The American Academy of Ophthalmology's page on [optical coherence tomography](https://www.aao.org/eye-health/treatments/optical-coherence-tomography) includes a short video of the scan.
 
-> Ask for copies of your results and keep them in one place. Over the years they become a record of your own eyes. They can help if you're considered for a clinical trial.
+> Ask for copies of your results and keep them together. Over the years they build into a record of your own eyes, which can help if you're ever considered for a clinical trial.
 """,
         "sources": [
             ("National Eye Institute: Retinitis Pigmentosa.", "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/retinitis-pigmentosa"),
@@ -510,11 +506,11 @@ The American Academy of Ophthalmology's page on [optical coherence tomography](h
         "title": "How Treatments Could Raise PRPF31",
         "lede": "The main approaches being studied for PRPF31 (RP11) and for RP in general, described by type.",
         "body": """
-There is no approved treatment for PRPF31 RP yet. Everything on this page is still being researched. None of it has been proven safe and effective for PRPF31 RP. We don't endorse any company, treatment or trial.
+There is no approved treatment for PRPF31 RP yet. Everything on this page is still being researched and none of it has been proven safe and effective for PRPF31 RP. We don't endorse any company, treatment or trial.
 
-## The Common Thread
+## Raising the Amount of PRPF31
 
-Most PRPF31 changes lead to the same problem: too little PRPF31 protein. So most approaches built for PRPF31 aim to raise the amount. They differ in how.
+Because most PRPF31 changes lead to the same problem (too little PRPF31 protein), most approaches built for PRPF31 aim to raise the amount. The sections below describe the different ways of doing that.
 
 ## Add a Working Copy
 
@@ -524,7 +520,7 @@ Most gene therapies for inherited retinal diseases are injected under the retina
 
 In the lab, adding a working copy has restored normal splicing in retinal cells and mini-retinas grown from patients' own cells and has protected the retina in a mouse model. It has not yet been tested in people with PRPF31 RP.
 
-As of late 2026, the only approved gene therapy for an inherited retinal disease treats changes in a different gene called RPE65. It is injected under the retina. It shows that the approach can work in the eye.
+As of late 2026, the only approved gene therapy for an inherited retinal disease treats changes in a different gene called RPE65. It is also injected under the retina and shows that the approach can work in the eye.
 
 ## Turn Up the Healthy Copy
 
@@ -534,7 +530,7 @@ Researchers hope that working through the healthy copy will keep PRPF31 near a n
 
 ## Repair the Changed Copy
 
-Some changes disrupt how the changed copy is spliced. For these, an ASO can be designed to steer the editing machine back to the right place, so the changed copy makes working protein again. Researchers have shown this partly correcting one such change in patient cells. Each design fits only certain changes.
+Some changes disrupt how the changed copy is spliced. For these, an ASO can be designed to steer the editing machine back to the right place, so the changed copy makes working protein again. Researchers have shown this partly correcting one such change in patient cells, though each design fits only certain changes.
 
 ## Edit the Gene
 
@@ -544,19 +540,19 @@ Gene editing tools such as CRISPR change DNA directly. For a condition caused by
 
 Some approaches don't depend on the gene at all, so they could help people with PRPF31 RP along with many others.
 
-- **Protecting the cells.** Antioxidants and other treatments aim to help light-sensing cells survive longer. Antioxidants are being tested in large trials in RP.
-- **Optogenetics.** This makes surviving cells in the retina sensitive to light, aiming to restore some sight after most rods and cones are gone. Trials so far have enrolled people with severe vision loss.
-- **Cell therapies and retinal implants.** Cell therapies add new cells to the eye. Retinal implants are tiny electronic devices that stand in for lost cells. Both are mostly aimed at later stages of the disease.
+- Treatments that protect the cells, such as antioxidants, aim to help light-sensing cells survive longer. Antioxidants are being tested in large trials in RP.
+- Optogenetics makes surviving cells in the retina sensitive to light, with the aim of restoring some sight after most rods and cones are gone. Trials so far have enrolled people with severe vision loss.
+- Cell therapies add new cells to the eye, while retinal implants are tiny electronic devices that stand in for lost cells. Both are mostly aimed at later stages of the disease.
 
-Which approaches fit depends on how much vision someone still has. Approaches that slow vision loss need living light-sensing cells. Approaches that restore some sight are aimed at later stages.
+Which approach fits depends on how much vision someone still has: treatments that slow vision loss need living light-sensing cells, while those that restore some sight are aimed at later stages.
 
 ## How Much Is Enough and How Much Is Too Much
 
-If raising PRPF31 is the goal, the obvious question is by how much. Nobody knows yet. No published study has tested how much PRPF31 is too much.
+Nobody knows yet how much extra PRPF31 is too much, because no published study has tested it.
 
-There is reason to be careful. In mice, making about a quarter more rhodopsin, a different retinal protein, than normal caused the retina to degenerate. So researchers aim to bring PRPF31 back to a healthy level, not as high as possible.
+There is reason for caution: in mice, making about a quarter more rhodopsin (a different retinal protein) than normal caused the retina to degenerate. That's why researchers aim to bring PRPF31 back to a healthy level rather than as high as possible.
 
-Studies that added PRPF31 to cells and mice have not reported harm, but none was designed to find the upper limit. Finding it is one of the open questions in the field.
+Studies that added PRPF31 to cells and mice have not reported harm, but none was designed to find the upper limit, so it remains an open question.
 """,
         "sources": [
             ("Aweidah and colleagues. PRPF31-retinitis pigmentosa: challenges and opportunities for clinical translation. Vision Research, 2023.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10872823/"),
@@ -605,7 +601,7 @@ Studies that added PRPF31 to cells and mice have not reported harm, but none was
 ## Reading an Abstract in Five Minutes
 
 1. Read the title and the last sentence first. Together they usually give you the question and the answer.
-2. Find out who or what was studied. Patients, animals or cells? How many?
+2. Find out who or what was studied (patients, animals or cells) and how many.
 3. Look for the main result in numbers. A change in what, by how much and compared with what?
 4. Check how sure the authors are. Words like "may", "suggests" and "preliminary" mean the finding isn't settled.
 5. Note the date and the journal. Then look for whether other groups have found the same thing.

@@ -339,7 +339,7 @@ def build_stage(st):
         opt = f'''
   <section class="lp-section" aria-labelledby="opt-h">
     <h2 id="opt-h">Going Deeper</h2>
-    <p>Optional. For anyone who wants more before moving on.</p>
+    <p>These are optional, for anyone who wants to go further before moving on.</p>
     <ul class="opt-list">
       {"".join(optional_card(o) for o in st["optional"])}
     </ul>
