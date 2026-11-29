@@ -89,7 +89,7 @@ def markup(text):
 NAV_GROUPS = [
     ("about", "About PRPF31", [("/#what-is-prpf31", "PRPF31 Explained"), ("/#symptoms", "Symptoms"), ("/what-rp-can-look-like/", "What RP Can Look Like"), ("/#inheritance", "Inheritance")]),
     ("care", "Testing &amp; Care", [("/#genetic-testing", "Genetic Testing"), ("/#next-steps", "Next Steps")]),
-    ("research", "Research &amp; Trials", [("/#advantage", "Our Advantage"), ("/#treatment-research", "Research"), ("/#which-trials", "Which Trials Fit You")]),
+    ("research", "Research &amp; Trials", [("/#why-prpf31-is-different", "Why PRPF31 Is Different"), ("/#treatment-research", "Research"), ("/#which-trials", "Which Trials Fit You")]),
     ("community", "Community", [("/#why-organize", "Why We Organize"), ("/#community", "Our Private Group"), ("/#about", "About Us")]),
 ]
 
