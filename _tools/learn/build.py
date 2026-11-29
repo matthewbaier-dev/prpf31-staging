@@ -1,0 +1,468 @@
+#!/usr/bin/env python3
+"""Builds the PRPF31.org learning path pages into the staging repo."""
+import html, os, re, sys
+sys.path.insert(0, os.path.dirname(__file__))
+import content as C
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/prpf31-staging"
+BASE = "https://prpf31.org"
+
+TYPE = {
+    "video": ("Video", "Watch"),
+    "reading": ("Reading", "Read"),
+    "interactive": ("Interactive", "Try it"),
+    "audio": ("Audio", "Listen"),
+    "course": ("Course", "Open the course"),
+    "paper": ("Research paper", "Read the paper"),
+    "guide": ("Our guide", "Read our guide"),
+}
+
+ICON = {
+    "video": '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.2l4.6 2.8-4.6 2.8z" fill="currentColor" stroke="none"/>',
+    "reading": '<path d="M3.5 5.5h5.5a3 3 0 0 1 3 3v11a2.5 2.5 0 0 0-2.5-2.5h-6z"/><path d="M20.5 5.5h-5.5a3 3 0 0 0-3 3v11a2.5 2.5 0 0 1 2.5-2.5h6z"/>',
+    "interactive": '<path d="M6 3.5l12.5 6.2-5.6 1.6-2.4 5.5z"/><path d="M13.2 11.5l5 5"/>',
+    "audio": '<path d="M4 15.5V12a8 8 0 0 1 16 0v3.5"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/>',
+    "course": '<path d="M2 9.5l10-5 10 5-10 5z"/><path d="M6 11.5v4.8c3.4 2.3 8.6 2.3 12 0v-4.8"/><path d="M21 10v5"/>',
+    "paper": '<path d="M6 2.5h8.5l4 4v15H6z"/><path d="M14 2.5v4.5h4.5"/><path d="M9 12h6.5M9 15.5h6.5"/>',
+    "guide": '<path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    "ext": '<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.2 2"/>',
+    "steps": '<path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10"/>',
+    "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    "back": '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    "layers": '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    "path": '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3.5 3.5 0 0 1 0 7H9a3.5 3.5 0 0 0 0 7h6.5"/>',
+    "people": '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.6 14.3c3 .1 5.4 2.4 5.4 5.7"/>',
+}
+
+def icon(name, cls="ic"):
+    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{ICON[name]}</svg>'
+
+def esc(s):
+    return html.escape(s, quote=False)
+
+def attr(s):
+    return html.escape(s, quote=True)
+
+def is_ext(url):
+    return url.startswith("http")
+
+NEWTAB = '<span class="vh"> (opens in a new tab)</span>'
+
+def link(text, url, cls=""):
+    c = f' class="{cls}"' if cls else ""
+    if is_ext(url):
+        return f'<a{c} href="{attr(url)}" target="_blank" rel="noopener">{text}{NEWTAB}</a>'
+    return f'<a{c} href="{attr(url)}">{text}</a>'
+
+def inline(s):
+    s = esc(s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    def rep(m):
+        return link(m.group(1), html.unescape(m.group(2)))
+    s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", rep, s)
+    return s
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+def markup(text):
+    out = []
+    for block in [b.strip("\n") for b in text.strip().split("\n\n") if b.strip()]:
+        lines = block.split("\n")
+        if block.startswith("## "):
+            h = block[3:].strip()
+            out.append(f'<h2 id="{slugify(h)}">{esc(h)}</h2>')
+        elif all(l.startswith("- ") for l in lines):
+            out.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lines) + "</ul>")
+        elif all(re.match(r"\d+\. ", l) for l in lines):
+            out.append('<ol class="num">' + "".join(f"<li>{inline(re.sub(r'^\d+\. ', '', l))}</li>" for l in lines) + "</ol>")
+        elif block.startswith("> "):
+            out.append(f'<p class="callout">{inline(" ".join(l[2:] if l.startswith("> ") else l for l in lines))}</p>')
+        else:
+            out.append(f"<p>{inline(' '.join(lines))}</p>")
+    return "\n".join(out)
+
+# ---------- shared chrome ----------
+
+NAV_GROUPS = [
+    ("about", "About PRPF31", [("/#what-is-prpf31", "PRPF31 Explained"), ("/#symptoms", "Symptoms"), ("/#inheritance", "Inheritance")]),
+    ("care", "Testing &amp; Care", [("/#genetic-testing", "Genetic Testing"), ("/#next-steps", "Next Steps")]),
+    ("research", "Research &amp; Trials", [("/#advantage", "Our Advantage"), ("/#treatment-research", "Research"), ("/#which-trials", "Which Trials Fit You")]),
+    ("community", "Community", [("/#why-organize", "Why We Organize"), ("/#community", "Our Private Group"), ("/#about", "About Us")]),
+]
+
+def nav():
+    g = []
+    for gid, label, items in NAV_GROUPS:
+        lis = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items)
+        g.append(f'''        <div class="menu-group">
+          <button type="button" class="group-toggle" aria-expanded="false" aria-controls="menu-{gid}">{label}</button>
+          <p class="group-label" id="menu-{gid}-label">{label}</p>
+          <ul class="group-list" id="menu-{gid}" aria-labelledby="menu-{gid}-label">{lis}</ul>
+        </div>''')
+    g.append('        <div class="menu-group menu-single"><a class="group-link is-current" href="/learn/" aria-current="true">Learn</a></div>')
+    g.append('        <div class="menu-group menu-single"><a class="group-link" href="/#faq">Questions</a></div>')
+    return "\n".join(g)
+
+def page(title, desc, path, hero, body, extra_head=""):
+    canonical = BASE + path
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{esc(title)} | PRPF31.org</title>
+<meta name="description" content="{attr(desc)}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PRPF31.org">
+<meta property="og:url" content="{canonical}">
+<meta property="og:title" content="{attr(title)}">
+<meta property="og:description" content="{attr(desc)}">
+<meta property="og:image" content="https://prpf31.org/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/learn.css">
+<script>document.documentElement.classList.add('js');</script>
+{extra_head}</head>
+<body>
+<div class="staging-banner">Staging preview of unpublished changes. The live site is <a href="https://prpf31.org">prpf31.org</a>.</div>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="sitebar">
+  <div class="wrap sitebar-inner">
+    <a class="site-name" href="/"><img class="site-icon" src="/assets/logo-icon.svg" width="32" height="32" alt="">PRPF31<span>.org</span><span class="vh"> home</span></a>
+    <nav class="sitenav" aria-label="Site">
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
+      <div class="menu-panel" id="menu-panel">
+{nav()}
+      </div>
+    </nav>
+  </div>
+</div>
+
+{hero}
+
+<main id="main" tabindex="-1">
+{body}
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>This site is for general information and is not medical advice. Please talk with a retina specialist or genetic counselor about your own situation.</p>
+    <p>We don't endorse any company, treatment or trial. Links to other websites open in a new tab.</p>
+    <p>&copy; 2026 PRPF31.org &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="mailto:hello@prpf31.org">hello@prpf31.org</a></p>
+  </div>
+</footer>
+<script src="/assets/learn.js" defer></script>
+</body>
+</html>
+'''
+
+def hero(crumbs, eyebrow, h1, lede, meta="", extra=""):
+    cr = ""
+    if crumbs:
+        parts = []
+        for i, (t, u) in enumerate(crumbs):
+            if u:
+                parts.append(f'<li><a href="{u}">{t}</a></li>')
+            else:
+                parts.append(f'<li aria-current="page">{t}</li>')
+        cr = f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{"".join(parts)}</ol></nav>'
+    return f'''<header class="lp-hero">
+  <div class="wrap lp-hero-inner">
+    {cr}
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{h1}</h1>
+    <p class="lede">{lede}</p>
+    {meta}
+    {extra}
+  </div>
+</header>'''
+
+def pills(items):
+    return '<ul class="pills">' + "".join(f'<li>{icon(i)}<span>{t}</span></li>' for i, t in items) + "</ul>"
+
+def progress(stage_n, steps, label="steps done"):
+    ids = ",".join(str(s) for s in steps)
+    total = len(steps)
+    return f'''<div class="progress" data-progress data-steps="{ids}">
+      <div class="progress-bar" role="progressbar" aria-label="Progress in stage {stage_n}" aria-valuemin="0" aria-valuemax="{total}" aria-valuenow="0"><span style="width:0%"></span></div>
+      <p class="progress-text"><span data-done>0</span> of {total} {label}</p>
+    </div>'''
+
+def stepper(current):
+    items = []
+    for st in C.STAGES:
+        cur = st["n"] == current
+        ids = ",".join(str(s["n"]) for s in st["steps"])
+        a = ' aria-current="step"' if cur else ""
+        items.append(f'<li class="{"is-current" if cur else ""}" data-stage-steps="{ids}"><a href="/learn/{st["slug"]}/"{a}><span class="dot">{st["n"]}</span><span class="lbl">{esc(st["title"])}</span></a></li>')
+    return f'<nav class="stepper" aria-label="Stages"><ol>{"".join(items)}</ol></nav>'
+
+def done_toggle(n, title):
+    return f'''<label class="done"><input type="checkbox" data-step="{n}"><span class="done-box">{icon("check")}</span><span class="done-text">Mark as done</span><span class="vh">: step {n}, {esc(title)}</span></label>'''
+
+def step_card(s, stage):
+    kind, verb = TYPE[s["type"]]
+    note = f'<p class="step-note">{inline(s["note"])}</p>' if s.get("note") else ""
+    ext = icon("ext", "ic ic-sm") if is_ext(s["url"]) else icon("arrow", "ic ic-sm")
+    btn = link(f'{verb}{ext}<span class="vh">: {esc(s["title"])}</span>', s["url"], "btn-step")
+    return f'''<li class="step t-{s["type"]}" id="step-{s["n"]}">
+        <div class="step-num" aria-hidden="true">{s["n"]}</div>
+        <div class="step-body">
+          <p class="step-meta"><span class="badge b-{s["type"]}">{icon(s["type"])}{kind}</span><span class="src">{esc(s["source"])}</span><span class="time">{icon("clock", "ic ic-sm")}{esc(s["time"])}</span></p>
+          <h3><span class="vh">Step {s["n"]}: </span>{esc(s["title"])}</h3>
+          <p class="step-why">{inline(s["why"])}</p>
+          {note}
+          <div class="step-actions">{btn}{done_toggle(s["n"], s["title"])}</div>
+        </div>
+      </li>'''
+
+def optional_card(o):
+    kind, verb = TYPE[o["type"]]
+    note = f'<p class="step-note">{inline(o["note"])}</p>' if o.get("note") else ""
+    if o["url"]:
+        ext = icon("ext", "ic ic-sm") if is_ext(o["url"]) else icon("arrow", "ic ic-sm")
+        act = '<div class="step-actions">' + link(f'{verb}{ext}<span class="vh">: {esc(o["title"])}</span>', o["url"], "btn-step btn-ghost") + "</div>"
+    else:
+        act = '<p class="soon">Coming soon</p>'
+    return f'''<li class="opt">
+        <p class="step-meta"><span class="badge b-{o["type"]}">{icon(o["type"])}{kind}</span><span class="src">{esc(o["source"])}</span><span class="time">{icon("clock", "ic ic-sm")}{esc(o["time"])}</span></p>
+        <h3>{esc(o["title"])}</h3>
+        <p class="step-why">{inline(o["why"])}</p>
+        {note}
+        {act}
+      </li>'''
+
+def terms_block(terms):
+    rows = "".join(f'<div class="term"><dt>{esc(t)}</dt><dd>{inline(d)}</dd></div>' for t, d in terms)
+    return f'<dl class="terms">{rows}</dl>'
+
+def checks_block(checks):
+    out = []
+    for i, (q, a) in enumerate(checks, 1):
+        out.append(f'<details class="check"><summary><span class="q-num">{i}</span><span class="q">{esc(q)}</span><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p><strong>Answer.</strong> {inline(a)}</p></div></details>')
+    return '<div class="checks">' + "".join(out) + "</div>"
+
+def write(path, text):
+    full = os.path.join(OUT, path.lstrip("/"))
+    if full.endswith("/"):
+        full += "index.html"
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w") as f:
+        f.write(text)
+    return full
+
+# ---------- pages ----------
+
+ALL_STEPS = [s for st in C.STAGES for s in st["steps"]]
+STEP_STAGE = {s["n"]: st for st in C.STAGES for s in st["steps"]}
+
+def build_hub():
+    total_steps = len(ALL_STEPS)
+    meta = pills([("layers", "5 stages"), ("steps", f"{total_steps} steps"), ("clock", "About 8 hours, plus papers")])
+    actions = f'''<div class="hero-actions">
+      <a class="btn btn-primary" href="/learn/stage-1/#step-1" data-continue>Start with step 1{icon("arrow", "ic ic-sm")}</a>
+      <a class="btn btn-secondary" href="#stages">See the five stages</a>
+    </div>'''
+    h = hero(None, C.SHORT, esc(C.TITLE), esc(C.HUB["lede"]), meta, actions)
+    intro = "".join(f"<p>{inline(p)}</p>" for p in C.HUB["intro"])
+    how_icons = ["path", "layers", "check"]
+    how = "".join(f'<li class="how-card">{icon(how_icons[i], "ic ic-lg")}<h3>{esc(t)}</h3><p>{inline(d)}</p></li>' for i, (t, d) in enumerate(C.HUB["how"]))
+    road = []
+    for st in C.STAGES:
+        first, last = st["steps"][0]["n"], st["steps"][-1]["n"]
+        ids = ",".join(str(s["n"]) for s in st["steps"])
+        road.append(f'''<li class="road-item" data-stage-steps="{ids}">
+        <div class="road-dot" aria-hidden="true"><span>{st["n"]}</span></div>
+        <div class="road-card">
+          <p class="road-kicker">Stage {st["n"]} &middot; Steps {first} to {last}</p>
+          <h3><a href="/learn/{st["slug"]}/">{esc(st["title"])}</a></h3>
+          <p>{esc(st["summary"])}</p>
+          <p class="road-meta">{icon("clock", "ic ic-sm")}{esc(st["time"])} <span class="sep" aria-hidden="true">&middot;</span> {len(st["steps"])} steps</p>
+          {progress(st["n"], [s["n"] for s in st["steps"]])}
+        </div>
+      </li>''')
+    guides = []
+    for g in C.GUIDES:
+        st = STEP_STAGE[g["step"]]
+        guides.append(f'<li><a href="/learn/{g["slug"]}/"><span class="g-step">Step {g["step"]}</span><span class="g-title">{esc(g["title"])}</span><span class="g-lede">{esc(g["lede"])}</span></a></li>')
+    body = f'''
+<div class="wrap lp-main">
+  <section class="lp-section intro" aria-labelledby="who-h">
+    <h2 id="who-h">Who This Is For</h2>
+    {intro}
+  </section>
+
+  <section class="lp-section" aria-labelledby="how-h">
+    <h2 id="how-h">How It Works</h2>
+    <ul class="how-grid">{how}</ul>
+  </section>
+
+  <section class="lp-section" id="stages" aria-labelledby="stages-h">
+    <h2 id="stages-h">The Five Stages</h2>
+    <ol class="roadmap">
+      {"".join(road)}
+    </ol>
+  </section>
+
+  <section class="lp-section" aria-labelledby="guides-h">
+    <h2 id="guides-h">Our Short Guides</h2>
+    <p>Seven of the steps are short guides we wrote ourselves, for topics where we couldn't find a good plain explanation elsewhere. You'll meet each one in its place along the path.</p>
+    <ul class="guide-list">{"".join(guides)}</ul>
+  </section>
+
+  <section class="lp-section" aria-labelledby="note-h">
+    <h2 id="note-h">Before You Start</h2>
+    <p class="callout">{esc(C.HUB["note"])}</p>
+    <p class="reset-row"><button type="button" class="btn-text" data-reset>Clear my progress on this device</button></p>
+  </section>
+</div>'''
+    write("/learn/", page(C.TITLE, C.HUB["lede"], "/learn/", h, body))
+
+def build_stage(st):
+    n = st["n"]
+    steps = [s["n"] for s in st["steps"]]
+    meta = pills([("clock", st["time"]), ("steps", f'{len(steps)} steps, {steps[0]} to {steps[-1]}')])
+    h = hero([("Learning Path", "/learn/"), (f"Stage {n}", None)], f"Stage {n} of 5", esc(st["title"]), esc(st["outcome"]), meta, progress(n, steps))
+    cards = "\n      ".join(step_card(s, st) for s in st["steps"])
+    opt = ""
+    if st["optional"]:
+        opt = f'''
+  <section class="lp-section" aria-labelledby="opt-h">
+    <h2 id="opt-h">Going Deeper</h2>
+    <p>Optional. For anyone who wants more before moving on.</p>
+    <ul class="opt-list">
+      {"".join(optional_card(o) for o in st["optional"])}
+    </ul>
+  </section>'''
+    prev_st = C.STAGES[n - 2] if n > 1 else None
+    next_st = C.STAGES[n] if n < len(C.STAGES) else None
+    pager = '<nav class="pager" aria-label="Previous and next stage">'
+    if prev_st:
+        pager += f'<a class="pager-prev" href="/learn/{prev_st["slug"]}/"><span class="pager-dir">{icon("back", "ic ic-sm")}Previous stage</span><span class="pager-title">Stage {prev_st["n"]}: {esc(prev_st["title"])}</span></a>'
+    else:
+        pager += f'<a class="pager-prev" href="/learn/"><span class="pager-dir">{icon("back", "ic ic-sm")}Back to</span><span class="pager-title">Learning Path overview</span></a>'
+    if next_st:
+        pager += f'<a class="pager-next" href="/learn/{next_st["slug"]}/"><span class="pager-dir">Next stage{icon("arrow", "ic ic-sm")}</span><span class="pager-title">Stage {next_st["n"]}: {esc(next_st["title"])}</span></a>'
+    else:
+        pager += f'<a class="pager-next" href="/learn/"><span class="pager-dir">Finished{icon("arrow", "ic ic-sm")}</span><span class="pager-title">Back to the overview</span></a>'
+    pager += "</nav>"
+    body = f'''
+<div class="wrap lp-main">
+  {stepper(n)}
+  <section class="lp-section" aria-labelledby="why-h">
+    <h2 id="why-h">Why This Stage</h2>
+    <p>{inline(st["why"])}</p>
+  </section>
+
+  <section class="lp-section" aria-labelledby="steps-h">
+    <h2 id="steps-h">The Steps</h2>
+    <ol class="steps-list">
+      {cards}
+    </ol>
+  </section>
+{opt}
+  <section class="lp-section" aria-labelledby="terms-h">
+    <h2 id="terms-h">Words to Know</h2>
+    {terms_block(st["terms"])}
+  </section>
+
+  <section class="lp-section" aria-labelledby="check-h">
+    <h2 id="check-h">Check Yourself</h2>
+    <p>Think of your answer first, then open each question to compare.</p>
+    {checks_block(st["checks"])}
+  </section>
+
+  {pager}
+</div>'''
+    write(f'/learn/{st["slug"]}/', page(f'Stage {n}: {st["title"]}', st["outcome"], f'/learn/{st["slug"]}/', h, body))
+
+def tests_block(tests):
+    out = []
+    for name, shows, like, why in tests:
+        out.append(f'''<li class="test">
+        <h3 id="{slugify(name)}">{esc(name)}</h3>
+        <dl>
+          <div><dt>What it shows</dt><dd>{inline(shows)}</dd></div>
+          <div><dt>What it's like</dt><dd>{inline(like)}</dd></div>
+          <div><dt>Why researchers care</dt><dd>{inline(why)}</dd></div>
+        </dl>
+      </li>''')
+    return '<ul class="tests">' + "".join(out) + "</ul>"
+
+def glossary_block(items):
+    items = sorted(items, key=lambda x: x[0].lower())
+    letters = []
+    groups = {}
+    for t, d in items:
+        L = t[0].upper()
+        groups.setdefault(L, []).append((t, d))
+    jump = '<nav class="az" aria-label="Glossary letters"><ul>' + "".join(f'<li><a href="#g-{L.lower()}">{L}</a></li>' for L in groups) + "</ul></nav>"
+    secs = []
+    for L, rows in groups.items():
+        dl = "".join(f'<div class="term"><dt>{esc(t)}</dt><dd>{inline(d)}</dd></div>' for t, d in rows)
+        secs.append(f'<h3 class="az-letter" id="g-{L.lower()}">{L}</h3><dl class="terms terms-wide">{dl}</dl>')
+    return jump + "".join(secs)
+
+def build_guide(g):
+    st = STEP_STAGE[g["step"]]
+    step = next(s for s in st["steps"] if s["n"] == g["step"])
+    meta = pills([("clock", step["time"] + " read"), ("guide", "Written by PRPF31.org")])
+    h = hero([("Learning Path", "/learn/"), (f"Stage {st['n']}", f"/learn/{st['slug']}/"), (f"Step {g['step']}", None)],
+             f"Our Guide &middot; Step {g['step']} of 33", esc(g["title"]), esc(g["lede"]), meta)
+    parts = [markup(g["body"])]
+    if g.get("tests"):
+        parts.append(tests_block(g["tests"]))
+    if g.get("after"):
+        parts.append(markup(g["after"]))
+    if g.get("glossary"):
+        parts.append('<h2 id="glossary">Glossary</h2>')
+        parts.append(glossary_block(g["glossary"]))
+    src = ""
+    if g["sources"]:
+        lis = "".join(f'<li>{link(esc(t), u)}</li>' for t, u in g["sources"])
+        src = f'<section class="sources" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ol>{lis}</ol></section>'
+    nxt_n = g["step"] + 1
+    if nxt_n <= len(ALL_STEPS):
+        nst = STEP_STAGE[nxt_n]
+        nstep = next(s for s in nst["steps"] if s["n"] == nxt_n)
+        nxt = f'<a class="pager-next" href="/learn/{nst["slug"]}/#step-{nxt_n}"><span class="pager-dir">Next step{icon("arrow", "ic ic-sm")}</span><span class="pager-title">Step {nxt_n}: {esc(nstep["title"])}</span></a>'
+    else:
+        nxt = f'<a class="pager-next" href="/learn/"><span class="pager-dir">Finished{icon("arrow", "ic ic-sm")}</span><span class="pager-title">Back to the overview</span></a>'
+    back = f'<a class="pager-prev" href="/learn/{st["slug"]}/#step-{g["step"]}"><span class="pager-dir">{icon("back", "ic ic-sm")}Back to</span><span class="pager-title">Stage {st["n"]}: {esc(st["title"])}</span></a>'
+    body = f'''
+<div class="wrap lp-main">
+  <article class="guide">
+    {"".join(parts)}
+    {src}
+    <div class="guide-done">
+      <p>Finished this guide?</p>
+      {done_toggle(g["step"], g["title"])}
+    </div>
+  </article>
+  <nav class="pager" aria-label="Back to the stage and next step">{back}{nxt}</nav>
+</div>'''
+    write(f'/learn/{g["slug"]}/', page(g["title"], g["lede"], f'/learn/{g["slug"]}/', h, body))
+
+if __name__ == "__main__":
+    build_hub()
+    for st in C.STAGES:
+        build_stage(st)
+    for g in C.GUIDES:
+        build_guide(g)
+    # sanity: every guide URL used in steps exists
+    slugs = {"/learn/" + g["slug"] + "/" for g in C.GUIDES}
+    for s in ALL_STEPS:
+        if s["type"] == "guide":
+            assert s["url"] in slugs, s["url"]
+    assert [s["n"] for s in ALL_STEPS] == list(range(1, len(ALL_STEPS) + 1))
+    print("built", 1 + len(C.STAGES) + len(C.GUIDES), "pages into", OUT)
