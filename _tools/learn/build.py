@@ -599,6 +599,9 @@ def build_vision():
         ("Photoaversion in retinitis pigmentosa. British Journal of Ophthalmology, 1989.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC1041666/"),
         ("CNIB: Tips for interacting with people who are blind or partially sighted.", "https://www.cnib.ca/en/node/341"),
         ("Lighthouse Guild: Practical tips for people experiencing low vision.", "https://lighthouseguild.org/?p=16057"),
+        ("Michigan Medicine: Vision problems, living with poor eyesight.", "https://uofmhealth.org/health-library/uq2622"),
+        ("Guide Dogs Victoria: How to guide someone with low vision.", "https://vic.guidedogs.com.au/resources/about-low-vision/how-to-guide-someone"),
+        ("American Printing House for the Blind: Tips for inclusive interactions.", "https://www.aph.org/tips-for-inclusive-interactions"),
     ]
     lis = "".join(f'<li>{link(esc(t), u)}</li>' for t, u in sources)
     body = f'''
@@ -615,9 +618,23 @@ def build_vision():
     <h2 id="room-h">Walking Into a Meeting</h2>
     <p>Someone reaching out to shake hands often holds their hand low and to the side, outside the area a person with RP can still see. A wet floor sign by the door can go unseen the same way, even though it's bright yellow.</p>
     {room}
-    <p>If someone with RP doesn't take your hand, they probably haven't seen it. Blindness organizations suggest saying hello and your name, then waiting for them to offer their hand.</p>
+    <p>If someone with RP doesn't take your hand, they probably haven't seen it.</p>
     <p>Bright windows can turn a person into a dark outline. Many people with RP find bright light uncomfortable and see less contrast than other people, even without a cataract. A cataract makes it worse by spreading glare from the window across the person's face. Tick Bright windows to see the effect.</p>
-    <p>Low vision specialists often suggest sitting with your back or side to a window, which also puts the light on the faces of the people you're talking to.</p>
+  </section>
+
+  <section class="lp-section" aria-labelledby="around-h">
+    <h2 id="around-h">What This Means for the People Around Us</h2>
+    <p>RP is easy to miss from the outside. Many of us read, use our phones and look people in the eye, so friends and colleagues are often surprised when we miss a handshake, bump into a chair or walk past someone who waved. The scenes above show why: what's straight ahead can be clear while things to the side, low down or in dim light are missing altogether. As RP progresses, the area we can see gets smaller.</p>
+    <p>Some of what we miss can be dangerous, like a cyclist coming up from the side or a step down in a dim restaurant. That's why it helps when the people around us keep an eye out on our behalf, especially at street crossings, on stairs and in the dark. These habits help:</p>
+    <ul>
+      <li>Say hello and your name when you come up to us, then let us offer a hand first.</li>
+      <li>Push chairs in, close drawers and cabinet doors and keep doors fully open or fully closed.</li>
+      <li>Mention what we might not see: a step, a low sign, a bag on the floor or a bike coming up beside us.</li>
+      <li>In dim places, offer your arm. Please ask before taking ours.</li>
+      <li>Take the seat facing the window, so the light falls on your face instead of behind it.</li>
+      <li>Tell us when you're leaving, so we're not left talking to an empty space.</li>
+    </ul>
+    <p>Most of us manage well and want to stay independent, so if you're not sure whether to help, just ask.</p>
   </section>
 
   <section class="lp-section" aria-labelledby="about-h">
