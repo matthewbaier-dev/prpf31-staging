@@ -2,7 +2,7 @@
 (function () {
   var sideLevels = [
     [15, 'Little loss', 'the whole scene is visible'],
-    [35, 'Mild loss', 'the edges are dimmer but the traffic is still visible'],
+    [35, 'Mild loss', 'the edges are dimmer but things at the sides can still be seen'],
     [65, 'Moderate loss', 'things at the sides are hard or impossible to see'],
     [100, 'Severe loss', 'only a small area straight ahead is visible']
   ];

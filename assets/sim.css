@@ -30,6 +30,9 @@
 .sim-view.is-cataract .sim-glare.night { opacity: 1; }
 .sim-view.is-cataract .sim-bloom { opacity: 0.35; }
 
+/* Bright windows: switch to the dazzled version of the photo */
+.sim-view:not(.is-bright) .dazzle, .sim-view.is-bright .lit { display: none !important; }
+
 /* Controls */
 html:not(.js) .sim-control { display: none; }
 .sim-control { margin-top: 0.9rem; }

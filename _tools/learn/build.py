@@ -555,12 +555,50 @@ def build_vision():
         </div>
       </div>
     </figure>"""
+    mimg = "/assets/img/meeting-day"
+    malt = "A meeting room seen from the doorway. A smiling woman stands in front of a table and reaches out to shake hands, with her hand low on the right. A yellow wet floor sign stands on the floor to the left. Large windows behind her look out onto trees."
+    malt_rp = "The same room with narrowed side vision. Her face and smile can be seen, but her outstretched hand and the wet floor sign are lost in the dark edges. The controls below change the simulation."
+    malt_bright = "The same room with bright windows behind her. The windows glare and she appears as a dark outline, so her face is hard to make out. The controls below change the simulation."
+    bimg = "/assets/img/meeting-bright"
+    room = f"""<figure class="sim-scene" id="scene-room">
+      <div class="sim-pair">
+        <div>
+          <p class="sim-label">Typical Vision</p>
+          <picture><source type="image/webp" srcset="{mimg}.webp"><img class="sim-photo" src="{mimg}.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="{attr(malt)}"></picture>
+        </div>
+        <div>
+          <p class="sim-label">Vision With RP</p>
+          <div class="sim-view" style="--cx: 50%; --cy: 22%;">
+            <picture class="lit"><source type="image/webp" srcset="{mimg}.webp"><img class="sim-photo sim-base" src="{mimg}.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="{attr(malt_rp)}"></picture>
+            <picture class="dazzle"><source type="image/webp" srcset="{bimg}.webp"><img class="sim-photo sim-base" src="{bimg}.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="{attr(malt_bright)}"></picture>
+            <img class="sim-layer sim-cblur lit" src="{mimg}.jpg" loading="lazy" alt="" aria-hidden="true">
+            <img class="sim-layer sim-cblur dazzle" src="{bimg}.jpg" loading="lazy" alt="" aria-hidden="true">
+            <img class="sim-layer sim-glare lit" src="{mimg}.jpg" loading="lazy" alt="" aria-hidden="true">
+            <img class="sim-layer sim-glare dazzle" src="{bimg}.jpg" loading="lazy" alt="" aria-hidden="true">
+            <div class="sim-layer sim-blur" aria-hidden="true"></div>
+            <div class="sim-layer sim-dark" aria-hidden="true"></div>
+          </div>
+          <div class="sim-control">
+            <label class="sim-control-label" for="room-range">Side vision loss</label>
+            <div class="sim-range-row"><span aria-hidden="true">Less</span><input class="sim-range" data-sim="side" type="range" id="room-range" min="0" max="100" step="1" value="50"><span aria-hidden="true">More</span></div>
+            <p class="sim-level" data-sim="side" aria-hidden="true">Moderate loss</p>
+            <div class="sim-checks">
+              <label class="sim-check"><input type="checkbox" data-sim-toggle="bright">Bright windows</label>
+              <label class="sim-check"><input type="checkbox" data-sim-toggle="cataract">Add a cataract</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </figure>"""
     sources = [
         ("American Academy of Ophthalmology, EyeNet: Use straylight to plan cataract surgery in retinal dystrophy patients.", "https://www.aao.org/eyenet/article/use-straylight-to-plan-cataract-surgery"),
         ("MSD Manual Professional Version: Cataract.", "https://msdmanuals.com/professional/eye-disorders/cataract/cataract"),
         ("MedlinePlus: Retinitis pigmentosa.", "https://medlineplus.gov/genetics/condition/retinitis-pigmentosa/"),
         ("Factors influencing contrast sensitivity function in eyes with mild cataract. Journal of Clinical Medicine, 2021.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8038429/"),
         ("RNIB: Light sensitivity (photophobia).", "https://www.rnib.org.uk/eye-health/eye-conditions/light-sensitivity"),
+        ("Photoaversion in retinitis pigmentosa. British Journal of Ophthalmology, 1989.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC1041666/"),
+        ("CNIB: Tips for interacting with people who are blind or partially sighted.", "https://www.cnib.ca/en/node/341"),
+        ("Lighthouse Guild: Practical tips for people experiencing low vision.", "https://lighthouseguild.org/?p=16057"),
     ]
     lis = "".join(f'<li>{link(esc(t), u)}</li>' for t, u in sources)
     body = f'''
@@ -571,6 +609,15 @@ def build_vision():
     {street}
     <p>Night vision is usually the first thing RP affects, because the rods that work in dim light are lost first. Tick At night, then use the night blindness slider to see how a cyclist in dark clothes, a car, a tram or a bollard can disappear while only their lights stand out.</p>
     <p>Cataracts are common in RP. A cataract scatters light inside the eye, which spreads a veil of glare over the picture: bright lights dazzle and things near them lose contrast. The type seen most often in RP also blurs the center of vision, especially in bright light. Cataracts can be treated with surgery, so they're worth asking about at check-ups.</p>
+  </section>
+
+  <section class="lp-section" aria-labelledby="room-h">
+    <h2 id="room-h">Walking Into a Meeting</h2>
+    <p>Someone reaching out to shake hands often holds their hand low and to the side, outside the area a person with RP can still see. A wet floor sign by the door can go unseen the same way, even though it's bright yellow.</p>
+    {room}
+    <p>If someone with RP doesn't take your hand, they probably haven't seen it. Blindness organizations suggest saying hello and your name, then waiting for them to offer their hand.</p>
+    <p>Bright windows can turn a person into a dark outline. Many people with RP find bright light uncomfortable and see less contrast than other people, even without a cataract. A cataract makes it worse by spreading glare from the window across the person's face. Tick Bright windows to see the effect.</p>
+    <p>Low vision specialists often suggest sitting with your back or side to a window, which also puts the light on the faces of the people you're talking to.</p>
   </section>
 
   <section class="lp-section" aria-labelledby="about-h">
