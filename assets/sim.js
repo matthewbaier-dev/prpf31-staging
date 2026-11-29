@@ -28,7 +28,8 @@
       update();
     }
     Array.prototype.forEach.call(scene.querySelectorAll('[data-sim-toggle]'), function (box) {
-      var apply = function () { view.classList.toggle('is-' + box.getAttribute('data-sim-toggle'), box.checked); };
+      var target = box.getAttribute('data-sim-scope') === 'scene' ? scene : view;
+      var apply = function () { target.classList.toggle('is-' + box.getAttribute('data-sim-toggle'), box.checked); };
       box.addEventListener('change', apply);
       apply();
     });

@@ -496,20 +496,31 @@ def build_vision():
     title = "What RP Can Look Like"
     lede = "Simulations of how retinitis pigmentosa (RP) can change what someone sees in everyday places. Use the controls under each picture to change what it shows."
     h = hero([("Home", "/"), (title, None)], "Simulations", esc(title), esc(lede))
-    full_alt = "A street crossing seen from the curb. A zebra crosswalk leads to a shop front. A cyclist and a car approach from the left and a blue tram approaches from the right."
-    rp_alt = "The same crossing with narrowed side vision. The edges are dark, so the cyclist, the car and the tram are hard or impossible to see. The controls below change the simulation."
-    img = "/assets/img/crossing-full"
-    street = f'''<figure class="sim-scene" id="scene-street">
+    day, night = "/assets/img/crossing-day", "/assets/img/crossing-night"
+    alts = {
+        "day": "A street crossing seen from the curb. Three short bollards stand at the start of a zebra crosswalk that leads to a shop front. A cyclist and a car approach from the left and a blue tram approaches from the right.",
+        "night": "The same crossing at night. Street lamps, shop windows and the tram are lit and the wet road reflects the lights. The cyclist in dark clothes, the car and the bollards are dark shapes.",
+        "rp_day": "The same crossing with narrowed side vision. The edges are dark, so the cyclist, the car, the tram and the bollards at the sides are hard or impossible to see. The controls below change the simulation.",
+        "rp_night": "The same crossing at night with RP. The lights glare and dark objects such as the cyclist and the bollards fade into the darkness. The controls below change the simulation.",
+    }
+    def pic(src, alt, cls, extra=""):
+        return f'<picture class="{cls}"><source type="image/webp" srcset="{src}.webp"><img class="sim-photo{extra}" src="{src}.jpg" width="1200" height="800" decoding="async"{" loading=\"lazy\"" if cls == "night" else ""} alt="{attr(alt)}"></picture>'
+    street = f"""<figure class="sim-scene" id="scene-street">
+      <svg class="sim-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="rp-night" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="0.95" exponent="2.4" offset="0"/><feFuncG type="gamma" amplitude="0.95" exponent="2.4" offset="0"/><feFuncB type="gamma" amplitude="0.95" exponent="2.4" offset="0"/></feComponentTransfer></filter></svg>
       <div class="sim-pair">
         <div>
           <p class="sim-label">Typical Vision</p>
-          <picture><source type="image/webp" srcset="{img}.webp"><img class="sim-photo" src="{img}.jpg" width="1200" height="800" decoding="async" alt="{attr(full_alt)}"></picture>
+          {pic(day, alts["day"], "day")}
+          {pic(night, alts["night"], "night")}
         </div>
         <div>
           <p class="sim-label">Vision With RP</p>
           <div class="sim-view">
-            <picture><source type="image/webp" srcset="{img}.webp"><img class="sim-photo sim-base" src="{img}.jpg" width="1200" height="800" decoding="async" alt="{attr(rp_alt)}"></picture>
-            <img class="sim-layer sim-glare" src="{img}.jpg" alt="" aria-hidden="true">
+            {pic(day, alts["rp_day"], "day", " sim-base")}
+            {pic(night, alts["rp_night"], "night", " sim-base sim-nightbase")}
+            <img class="sim-layer sim-glare day" src="{day}.jpg" alt="" aria-hidden="true">
+            <img class="sim-layer sim-glare night" src="{night}.jpg" loading="lazy" alt="" aria-hidden="true">
+            <img class="sim-layer sim-bloom night" src="{night}.jpg" loading="lazy" alt="" aria-hidden="true">
             <div class="sim-layer sim-veil" aria-hidden="true"></div>
             <div class="sim-layer sim-blur" aria-hidden="true"></div>
             <div class="sim-layer sim-dark" aria-hidden="true"></div>
@@ -519,15 +530,17 @@ def build_vision():
             <div class="sim-range-row"><span aria-hidden="true">Less</span><input class="sim-range" type="range" id="street-range" min="0" max="100" step="1" value="50"><span aria-hidden="true">More</span></div>
             <p class="sim-level" aria-hidden="true">Moderate loss</p>
             <div class="sim-checks">
+              <label class="sim-check"><input type="checkbox" data-sim-toggle="night" data-sim-scope="scene">At night</label>
               <label class="sim-check"><input type="checkbox" data-sim-toggle="cataract">Add a cataract</label>
             </div>
           </div>
         </div>
       </div>
-    </figure>'''
+    </figure>"""
     sources = [
         ("American Academy of Ophthalmology, EyeNet: Use straylight to plan cataract surgery in retinal dystrophy patients.", "https://www.aao.org/eyenet/article/use-straylight-to-plan-cataract-surgery"),
         ("MSD Manual Professional Version: Cataract.", "https://msdmanuals.com/professional/eye-disorders/cataract/cataract"),
+        ("MedlinePlus: Retinitis pigmentosa.", "https://medlineplus.gov/genetics/condition/retinitis-pigmentosa/"),
     ]
     lis = "".join(f'<li>{link(esc(t), u)}</li>' for t, u in sources)
     body = f'''
@@ -536,7 +549,8 @@ def build_vision():
     <h2 id="street-h">Crossing a Street</h2>
     <p>As side vision narrows, the way ahead can look clear while a tram, a car and a cyclist approach unseen from the sides.</p>
     {street}
-    <p>Cataracts are common in RP. The type seen most often in RP blurs vision and causes glare, especially in bright light. Cataracts can be treated with surgery, so they're worth asking about at check-ups.</p>
+    <p>Night vision is usually the first thing RP affects. Tick At night to see how, in dim light, a cyclist in dark clothes or a bollard can fade into the background while headlights and street lamps stand out.</p>
+    <p>Cataracts are common in RP. The type seen most often in RP blurs vision and causes glare, especially in bright light and from headlights at night. Cataracts can be treated with surgery, so they're worth asking about at check-ups.</p>
   </section>
 
   <section class="lp-section" aria-labelledby="about-h">

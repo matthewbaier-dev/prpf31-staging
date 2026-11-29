@@ -37,3 +37,13 @@ html:not(.js) .sim-control { display: none; }
   .sim-range::-moz-range-thumb { border-color: #FDCB72; }
   .sim-check input { accent-color: #FDCB72; }
 }
+
+/* Night: swap pictures; on the RP side, dark tones sink into black and lights bloom */
+.sim-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.sim-scene:not(.is-night) .night, .sim-scene.is-night .day { display: none !important; }
+.sim-view .sim-nightbase { filter: url(#rp-night); }
+.sim-view.is-cataract .sim-nightbase { filter: url(#rp-night) blur(1.6px) contrast(0.8) brightness(1.08); }
+.sim-bloom { object-fit: cover; filter: contrast(3) brightness(0.75) blur(12px); mix-blend-mode: screen; opacity: 0.6; }
+.sim-view.is-cataract .sim-bloom { opacity: 0.75; filter: contrast(3.2) brightness(0.85) blur(16px); }
+.sim-scene.is-night .sim-view.is-cataract .sim-veil { opacity: 0.2; }
+.sim-scene.is-night .sim-view.is-cataract .sim-glare { opacity: 0.3; }
