@@ -23,7 +23,7 @@
     if (range) {
       var updateSide = function () {
         var v = Number(range.value);
-        var r = 6 + 84 * Math.pow(1 - v / 100, 1.5);
+        var r = (6 + 84 * Math.pow(1 - v / 100, 1.5)) * (Number(view.getAttribute('data-scale')) || 1);
         view.style.setProperty('--r', r.toFixed(1) + '%');
         var l = pick(sideLevels, v);
         if (level) { level.textContent = l[1]; }

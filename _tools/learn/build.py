@@ -556,7 +556,7 @@ def build_vision():
       </div>
     </figure>"""
     mimg = "/assets/img/meeting-day"
-    malt = "A meeting room seen from the doorway. A smiling woman stands in front of a table and reaches out to shake hands, with her hand low on the right. A yellow wet floor sign stands on the floor to the left. Large windows behind her look out onto trees."
+    malt = "A meeting room seen from the doorway. A smiling woman in a navy sweater stands in front of a long table and reaches out to shake hands, with her hand held low in front of her. A yellow wet floor sign stands on the floor to the left. A wall of windows behind her looks out onto trees."
     malt_rp = "The same room with narrowed side vision. Her face and smile can be seen, but her outstretched hand and the wet floor sign are lost in the dark edges. The controls below change the simulation."
     malt_bright = "The same room with bright windows behind her. The windows glare and she appears as a dark outline, so her face is hard to make out. The controls below change the simulation."
     bimg = "/assets/img/meeting-bright"
@@ -568,7 +568,7 @@ def build_vision():
         </div>
         <div>
           <p class="sim-label">Vision With RP</p>
-          <div class="sim-view" style="--cx: 50%; --cy: 22%;">
+          <div class="sim-view" data-scale="0.78" style="--cx: 47%; --cy: 37%; --r: 27.8%;">
             <picture class="lit"><source type="image/webp" srcset="{mimg}.webp"><img class="sim-photo sim-base" src="{mimg}.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="{attr(malt_rp)}"></picture>
             <picture class="dazzle"><source type="image/webp" srcset="{bimg}.webp"><img class="sim-photo sim-base" src="{bimg}.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="{attr(malt_bright)}"></picture>
             <img class="sim-layer sim-cblur lit" src="{mimg}.jpg" loading="lazy" alt="" aria-hidden="true">
@@ -616,7 +616,7 @@ def build_vision():
 
   <section class="lp-section" aria-labelledby="room-h">
     <h2 id="room-h">Walking Into a Meeting</h2>
-    <p>Someone reaching out to shake hands often holds their hand low and to the side, outside the area a person with RP can still see. A wet floor sign by the door can go unseen the same way, even though it's bright yellow.</p>
+    <p>Someone reaching out to shake hands holds their hand low, below the area a person with RP can still see while looking at their face. A wet floor sign by the door can go unseen the same way, even though it's bright yellow.</p>
     {room}
     <p>If someone with RP doesn't take your hand, they probably haven't seen it.</p>
     <p>Bright windows can turn a person into a dark outline. Many people with RP find bright light uncomfortable and see less contrast than other people, even without a cataract. A cataract makes it worse by spreading glare from the window across the person's face. Tick Bright windows to see the effect.</p>
