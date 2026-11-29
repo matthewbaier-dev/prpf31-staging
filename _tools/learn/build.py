@@ -431,7 +431,7 @@ def tests_block(tests):
         <dl>
           <div><dt>What it shows</dt><dd>{inline(shows)}</dd></div>
           <div><dt>What it's like</dt><dd>{inline(like)}</dd></div>
-          <div><dt>Why researchers care</dt><dd>{inline(why)}</dd></div>
+          <div><dt>Why it matters</dt><dd>{inline(why)}</dd></div>
         </dl>
       </li>''')
     return '<ul class="tests">' + "".join(out) + "</ul>"
