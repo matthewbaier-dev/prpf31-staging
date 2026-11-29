@@ -27,12 +27,12 @@ STAGES = [
         "n": 1,
         "slug": "chapter-1",
         "title": "Get Oriented",
-        "time": "About 30 minutes",
+        "time": "About 25 minutes",
         "summary": "What RP is, what the retina does and where PRPF31 fits in.",
         "outcome": "By the end of this chapter you'll know what retinitis pigmentosa is, what the retina does and where PRPF31 (RP11) fits in.",
         "why": "These three steps cover what RP is and how the retina works. The rest of the course builds on them.",
         "steps": [
-            {"n": 1, "type": "guide", "title": "Start Here", "source": "PRPF31.org", "time": "10 min",
+            {"n": 1, "type": "guide", "title": "Start Here", "source": "PRPF31.org", "time": "5 min",
              "url": "/learn/start-here/", "why": "A one-page summary of PRPF31 (RP11), where the science stands and how this course works."},
             {"n": 2, "type": "reading", "title": "Retinitis Pigmentosa", "source": "National Eye Institute", "time": "10 min",
              "url": "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/retinitis-pigmentosa",
@@ -77,7 +77,7 @@ STAGES = [
              "url": "https://www.youtube.com/watch?v=8m6hHRlKwxY",
              "why": "A cartoon video on how DNA, chromosomes and genes relate to each other.",
              "note": "If you'd rather read than watch, Learn.Genetics covers the same basics on its page [What Are DNA and Genes?](https://learn.genetics.utah.edu/content/basics/dna)."},
-            {"n": 5, "type": "reading", "title": "What Are Dominant and Recessive?", "source": "Learn.Genetics, University of Utah", "time": "10 min",
+            {"n": 5, "type": "reading", "title": "What Are Dominant and Recessive?", "source": "Learn.Genetics, University of Utah", "time": "15 min",
              "url": "https://learn.genetics.utah.edu/content/basics/patterns",
              "why": "Why we each have two copies of every gene and what makes a trait dominant."},
             {"n": 6, "type": "reading", "title": "What Are the Different Ways a Genetic Condition Can Be Inherited?", "source": "MedlinePlus", "time": "10 min",
@@ -92,7 +92,7 @@ STAGES = [
              "url": "https://dnalc.cshl.edu/view/16936-An-Introduction-to-RNA-Splicing.html",
              "why": "Rich Roberts, who shared the 1993 Nobel Prize for discovering that genes come in pieces, explains splicing by comparing it to editing a film. He also covers how one gene can make more than one protein, and how changing a single cut point changes what gets made. That idea comes back in Chapter 4.",
              "note": "A full transcript is on the page."},
-            {"n": 9, "type": "guide", "title": "Faulty Messages and Why Amounts Matter", "source": "PRPF31.org", "time": "10 min",
+            {"n": 9, "type": "guide", "title": "Faulty Messages and Why Amounts Matter", "source": "PRPF31.org", "time": "5 min",
              "url": "/learn/messages-and-amounts/",
              "why": "How cells deal with faulty messages and why having too little of a protein can cause disease."},
         ],
@@ -135,21 +135,21 @@ STAGES = [
         "n": 3,
         "slug": "chapter-3",
         "title": "PRPF31 and Your Diagnosis",
-        "time": "About 1 hour",
+        "time": "About 35 minutes",
         "summary": "What PRPF31 does, why the retina is affected and how to read test results.",
         "outcome": "By the end of this chapter you'll know what PRPF31 (RP11) does, why it mostly affects the retina, how to read a genetic test report and what each common eye test measures.",
         "why": "Here the biology from Chapter 2 is applied to PRPF31 itself. This chapter also covers genetic test reports and eye tests, which come up at most appointments.",
         "steps": [
-            {"n": 10, "type": "guide", "title": "What PRPF31 Does", "source": "PRPF31.org", "time": "20 min",
+            {"n": 10, "type": "guide", "title": "What PRPF31 Does", "source": "PRPF31.org", "time": "10 min",
              "url": "/learn/what-prpf31-does/",
              "why": "PRPF31's job in the cell, why half isn't enough, why some people with a change keep their sight and why the type of change can matter."},
-            {"n": 11, "type": "guide", "title": "Why Mostly the Retina", "source": "PRPF31.org", "time": "10 min",
+            {"n": 11, "type": "guide", "title": "Why Mostly the Retina", "source": "PRPF31.org", "time": "5 min",
              "url": "/learn/why-the-retina/",
              "why": "PRPF31 is needed in every cell, yet the disease shows up mainly in the retina. This guide covers the main explanations researchers have put forward."},
             {"n": 12, "type": "reading", "title": "What Do the Results of Genetic Tests Mean?", "source": "MedlinePlus", "time": "10 min",
              "url": "https://medlineplus.gov/genetics/understanding/testing/interpretingresults/",
              "why": "Explains positive, negative and uncertain results, including a variant of uncertain significance (VUS)."},
-            {"n": 13, "type": "guide", "title": "Eye Tests Explained", "source": "PRPF31.org", "time": "20 min",
+            {"n": 13, "type": "guide", "title": "Eye Tests Explained", "source": "PRPF31.org", "time": "10 min",
              "url": "/learn/eye-tests/",
              "why": "What each common eye test shows, what it's like to take and why researchers care about it."},
         ],
@@ -192,7 +192,7 @@ STAGES = [
         "n": 4,
         "slug": "chapter-4",
         "title": "How Treatments Could Work",
-        "time": "About 1.25 hours",
+        "time": "About 1 hour",
         "summary": "The main approaches in development, explained by type.",
         "outcome": "By the end of this chapter you'll understand the main kinds of treatment being developed for PRPF31 (RP11) and for RP in general and why the amount of PRPF31 matters.",
         "why": "There is no approved treatment for PRPF31 RP yet. Knowing how each approach works makes news stories and trial descriptions easier to follow. We describe approaches by type and don't endorse any company, treatment or trial.",
@@ -200,19 +200,23 @@ STAGES = [
             {"n": 14, "type": "reading", "title": "What Is Gene Therapy?", "source": "American Society of Gene and Cell Therapy", "time": "10 min",
              "url": "https://patienteducation.asgct.org/understanding-cell-gene-therapy/what-is-gene-therapy",
              "why": "An introduction for patients from the main professional society for gene therapy."},
-            {"n": 15, "type": "video", "title": "Antisense Oligonucleotide Therapy for SMA", "source": "Cold Spring Harbor Laboratory DNA Learning Center", "time": "5 min",
-             "url": "https://dnalc.cshl.edu/view/16950-2D-Animation-of-Antisense-Oligonucleotide-Therapy-for-SMA.html",
-             "why": "An animation of how a short strand of genetic material, called an antisense oligonucleotide, changes the way a gene is spliced. It uses spinal muscular atrophy (SMA), a different disease, as its example, but the idea carries over.",
-             "note": "No narration or transcript."},
-            {"n": 16, "type": "guide", "title": "How Treatments Could Raise PRPF31", "source": "PRPF31.org", "time": "20 min",
+            {"n": 15, "type": "video", "title": "Fixing Genes with ASOs", "source": "Harvard Medical School", "time": "5 min",
+             "url": "https://hms.harvard.edu/news-events/multimedia/fixing-genes-asos",
+             "why": "An animated overview of antisense oligonucleotides (ASOs), short made-to-order strands of genetic material, and how they're used to treat some genetic conditions.",
+             "note": "The page also links to an audio-described version."},
+            {"n": 16, "type": "guide", "title": "How Treatments Could Raise PRPF31", "source": "PRPF31.org", "time": "10 min",
              "url": "/learn/raising-prpf31/",
              "why": "The main approaches for PRPF31 RP and for RP in general, by type. It also covers why researchers are careful not to raise PRPF31 too far."},
-            {"n": 17, "type": "audio", "title": "Eye on the Cure, Episode 97: Lindsey Rambo", "source": "Foundation Fighting Blindness", "time": "30 to 45 min",
+            {"n": 17, "type": "audio", "title": "Eye on the Cure, Episode 97: Lindsey Rambo", "source": "Foundation Fighting Blindness", "time": "39 min",
              "url": "https://www.fightingblindness.org/podcasts/eye-on-the-cure-podcast-episode-97-lindsey-rambo-925",
              "why": "The first person treated in a gene therapy trial for another inherited retinal disease talks about the experience in her own words.",
              "note": "There's no transcript for this episode yet. Transcripts of many other episodes are on the [podcast transcript page](https://www.fightingblindness.org/news/eye-cure-podcast-transcripts-377)."},
         ],
         "optional": [
+            {"type": "video", "title": "Antisense Oligonucleotide Therapy for SMA", "source": "Cold Spring Harbor Laboratory DNA Learning Center", "time": "5 min",
+             "url": "https://dnalc.cshl.edu/view/16950-2D-Animation-of-Antisense-Oligonucleotide-Therapy-for-SMA.html",
+             "why": "An animation of how an ASO changes the way a gene is spliced, using spinal muscular atrophy (SMA), a different disease, as its example. In SMA the ASO helps a backup gene make more working protein, a similar goal to turning up the healthy copy of PRPF31.",
+             "note": "No narration or transcript."},
             {"type": "reading", "title": "Viral Vectors", "source": "American Society of Gene and Cell Therapy", "time": "10 min",
              "url": "https://patienteducation.asgct.org/vector-delivery/viral-vectors",
              "why": "How modified viruses are used to deliver a gene into cells, including AAV (adeno-associated virus), the type most often used in the eye."},
@@ -244,18 +248,18 @@ STAGES = [
         "n": 5,
         "slug": "chapter-5",
         "title": "Becoming an Informed Participant",
-        "time": "About 4.5 hours",
+        "time": "About 5 hours",
         "summary": "How research moves from the lab to the clinic and how to read the science yourself.",
         "outcome": "By the end of this chapter you'll understand how a treatment moves from the lab to the clinic, why natural history studies matter and how to read a scientific paper about PRPF31 (RP11).",
         "why": "Rare disease research depends on patients and families taking part in natural history studies, registries and trials. This chapter explains how that research works and how to read a scientific paper for yourself.",
         "steps": [
-            {"n": 18, "type": "reading", "title": "NIH Clinical Research Trials and You: The Basics", "source": "National Institutes of Health", "time": "15 min",
+            {"n": 18, "type": "reading", "title": "NIH Clinical Research Trials and You: The Basics", "source": "National Institutes of Health", "time": "30 min",
              "url": "https://www.nih.gov/health-information/nih-clinical-research-trials-you/basics",
              "why": "What clinical trials are, how the four phases work and what to ask before joining one."},
-            {"n": 19, "type": "course", "title": "Rare Disease Drug Development Series: What Patients and Advocates Need to Know", "source": "National Organization for Rare Disorders (NORD)", "time": "About 2.5 hours",
+            {"n": 19, "type": "course", "title": "Rare Disease Drug Development Series, Part 1: Foundations and Pre-Clinical Research", "source": "National Organization for Rare Disorders (NORD)", "time": "About 3 hours",
              "url": "https://learn.rarediseases.org/courses/rare-disease-drug-development-series/",
              "why": "Made with the FDA. Short videos on how rare disease treatments are developed, who does what and why natural history studies matter.",
-             "note": "Free. You'll need to create an account. It has four modules, so it splits easily over several sittings. Certificate on completion."},
+             "note": "Free. You'll need to create an account. Part 1 has four sections, so it splits easily over several sittings; about 2.5 hours of it is video. Parts 2 and 3 cover drug review and clinical trials if you want to keep going. Certificate on completion."},
             {"n": 20, "type": "interactive", "title": "Know the Science: How To Make Sense of a Scientific Journal Article", "source": "National Institutes of Health (NCCIH)", "time": "15 min",
              "url": "https://www.nccih.nih.gov/health/know-science/make-sense-health-research",
              "why": "Walks through each part of a research paper and what to look for. Pair it with the five-minute method in step 22."},
@@ -263,7 +267,7 @@ STAGES = [
              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10872823/",
              "why": "A review of what is known about PRPF31 RP and the approaches to treating it. Start with the abstract and the figures.",
              "note": "The free version is the authors' accepted manuscript. As with any paper, check the authors' disclosures, where they list any links to companies."},
-            {"n": 22, "type": "guide", "title": "Conversation Toolkit", "source": "PRPF31.org", "time": "20 min",
+            {"n": 22, "type": "guide", "title": "Conversation Toolkit", "source": "PRPF31.org", "time": "5 min",
              "url": "/learn/toolkit/",
              "why": "Questions for your retina specialist, genetic counselor and researchers. Also a five-minute way to read an abstract and a glossary of the words you'll hear."},
         ],
@@ -518,9 +522,13 @@ The American Academy of Ophthalmology's page on [optical coherence tomography](h
         "body": """
 There is no approved treatment for PRPF31 RP yet. Everything on this page is still being researched and none of it has been proven safe and effective for PRPF31 RP. We don't endorse any company, treatment or trial.
 
-## Raising the Amount of PRPF31
+Most PRPF31 changes leave cells with too little PRPF31 protein, so most approaches built for PRPF31 aim to raise the amount.
 
-Because most PRPF31 changes lead to the same problem (too little PRPF31 protein), most approaches built for PRPF31 aim to raise the amount. The sections below describe the different ways of doing that.
+## Turn Up the Healthy Copy
+
+The healthy copy works normally, so one route is to help it produce more. One way uses antisense oligonucleotides (ASOs): short, made-to-order strands of genetic material that change how a gene's message is handled. An ASO can lower one of the natural brakes on PRPF31, such as CNOT3, so the healthy copy makes more. ASOs are usually given as repeated injections into the eye. An approach of this kind is in clinical trials for PRPF31 RP.
+
+Researchers hope that working through the healthy copy will keep PRPF31 near a natural level, but that hasn't been shown yet.
 
 ## Add a Working Copy
 
@@ -531,12 +539,6 @@ Most gene therapies for inherited retinal diseases are injected under the retina
 In the lab, adding a working copy has restored normal splicing in retinal cells and mini-retinas grown from patients' own cells and has protected the retina in a mouse model. It has not yet been tested in people with PRPF31 RP.
 
 As of late 2026, the only approved gene therapy for an inherited retinal disease treats changes in a different gene called RPE65. It is also injected under the retina and shows that the approach can work in the eye.
-
-## Turn Up the Healthy Copy
-
-The healthy copy works normally, so another route is to help it produce more. One way uses antisense oligonucleotides (ASOs): short, made-to-order strands of genetic material that change how a gene's message is handled. An ASO can lower one of the natural brakes on PRPF31, such as CNOT3, so the healthy copy makes more. ASOs are usually given as repeated injections into the eye. An approach of this kind is in clinical trials for PRPF31 RP.
-
-Researchers hope that working through the healthy copy will keep PRPF31 near a natural level, but that hasn't been shown yet.
 
 ## Repair the Changed Copy
 
