@@ -5,7 +5,7 @@
 @media (min-width: 40rem) { .sim-pair { grid-template-columns: 1fr 1fr; } }
 .sim-label { font-weight: 700; font-size: 1.15rem; margin: 0 0 0.4rem; }
 .sim-photo { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow); }
-.sim-view { position: relative; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); background: #000; --r: 35.7%; --f: 9%; --cx: 50%; --cy: 55%; }
+.sim-view { position: relative; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); background: #000; --rn: 35.7; --fn: 9; --u: 1%; --r: calc(var(--rn) * var(--u)); --f: calc(var(--fn) * var(--u)); --cx: 50%; --cy: 55%; }
 .sim-view .sim-photo { border-radius: 0; box-shadow: none; }
 .sim-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 
@@ -13,7 +13,7 @@
 .sim-scene:not(.is-night) .night, .sim-scene.is-night .day { display: none !important; }
 
 /* Side vision loss: dark, softly blurred edge */
-.sim-blur { -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 6%), #000 calc(var(--r) + 3%)); mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 6%), #000 calc(var(--r) + 3%)); }
+.sim-blur { -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 6 * var(--u)), #000 calc(var(--r) + 3 * var(--u))); mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 6 * var(--u)), #000 calc(var(--r) + 3 * var(--u))); }
 .sim-dark { background: radial-gradient(circle at var(--cx) var(--cy), rgba(0, 0, 0, 0) var(--r), rgba(0, 0, 0, 0.97) calc(var(--r) + var(--f))); }
 
 /* Night blindness on the RP side: dark tones sink into black, lights spread a little */
@@ -24,7 +24,7 @@
 .sim-cblur, .sim-glare { display: none; }
 .sim-view.is-cataract .sim-base { filter: brightness(0.8) contrast(0.82) blur(0.4px); }
 .sim-view.is-cataract .sim-nightbase { filter: url(#rp-night) brightness(0.9) blur(0.4px); }
-.sim-view.is-cataract .sim-cblur { display: block; filter: brightness(0.8) contrast(0.82) blur(2.2px); -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), #000 0%, #000 8%, transparent 30%); mask-image: radial-gradient(circle at var(--cx) var(--cy), #000 0%, #000 8%, transparent 30%); }
+.sim-view.is-cataract .sim-cblur { display: block; filter: brightness(0.8) contrast(0.82) blur(2.2px); -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), #000 0%, #000 calc(8 * var(--u)), transparent calc(30 * var(--u))); mask-image: radial-gradient(circle at var(--cx) var(--cy), #000 0%, #000 calc(8 * var(--u)), transparent calc(30 * var(--u))); }
 .sim-view.is-cataract .sim-cblur.night { filter: url(#rp-night) brightness(0.9) blur(2.2px); }
 .sim-view.is-cataract .sim-glare { display: block; filter: url(#cat-glare); mix-blend-mode: screen; opacity: 0.85; }
 .sim-view.is-cataract .sim-glare.night { opacity: 1; }
@@ -79,7 +79,7 @@ html:not(.js) .sim-control { display: none; }
 .sim-view { --rim: radial-gradient(ellipse farthest-side at 50% 42%, #000 84%, rgba(0, 0, 0, 0.68) 97%); }
 .sim-view.is-rim .sim-dark { -webkit-mask-image: var(--rim); mask-image: var(--rim); }
 .sim-view.is-rim .sim-blur {
-  -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 6%), #000 calc(var(--r) + 3%)), radial-gradient(ellipse farthest-side at 50% 42%, transparent 80%, #000 94%);
-  mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 6%), #000 calc(var(--r) + 3%)), radial-gradient(ellipse farthest-side at 50% 42%, transparent 80%, #000 94%);
+  -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 6 * var(--u)), #000 calc(var(--r) + 3 * var(--u))), radial-gradient(ellipse farthest-side at 50% 42%, transparent 80%, #000 94%);
+  mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 6 * var(--u)), #000 calc(var(--r) + 3 * var(--u))), radial-gradient(ellipse farthest-side at 50% 42%, transparent 80%, #000 94%);
   -webkit-mask-composite: source-over; mask-composite: add;
 }

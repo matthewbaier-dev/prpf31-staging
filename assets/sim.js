@@ -66,7 +66,7 @@
   Scanner.prototype.jump = function () {
     var now = performance.now();
     this.trail.push({ x: this.offset.x, y: this.offset.y, t: now });
-    var r = pct(this.views[0], '--r', 30);
+    var r = pct(this.views[0], '--rn', 30);
     if (Math.random() < 0.25 && (this.offset.x || this.offset.y)) {
       this.offset = { x: 0, y: 0 };
     } else {
@@ -105,6 +105,22 @@
     });
   };
 
+  /* Keep the clear area the same size wherever the eyes point: gradient stops are set in pixels,
+     based on the distance from the view's resting point to its farthest corner. */
+  function setUnit(view) {
+    var w = view.clientWidth, h = view.clientHeight;
+    if (!w || !h) { return; }
+    var hx = view._homeX, hy = view._homeY;
+    var dx = Math.max(hx, 100 - hx) / 100 * w, dy = Math.max(hy, 100 - hy) / 100 * h;
+    view.style.setProperty('--u', (Math.sqrt(dx * dx + dy * dy) / 100).toFixed(3) + 'px');
+  }
+  each(document.querySelectorAll('.sim-view'), function (view) {
+    view._homeX = pct(view, '--cx', 50);
+    view._homeY = pct(view, '--cy', 50);
+    setUnit(view);
+    if (window.ResizeObserver) { new ResizeObserver(function () { setUnit(view); }).observe(view); }
+  });
+
   each(document.querySelectorAll('.sim-scene'), function (scene) {
     var views = Array.prototype.slice.call(scene.querySelectorAll('.sim-view'));
     if (!views.length) { return; }
@@ -115,7 +131,7 @@
         var v = Number(range.value);
         views.forEach(function (view) {
           var r = (6 + 84 * Math.pow(1 - v / 100, 1.5)) * (Number(view.getAttribute('data-scale')) || 1);
-          view.style.setProperty('--r', r.toFixed(1) + '%');
+          view.style.setProperty('--rn', r.toFixed(1));
         });
         var l = pick(sideLevels, v);
         if (level) { level.textContent = l[1]; }
