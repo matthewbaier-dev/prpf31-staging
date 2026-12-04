@@ -114,6 +114,13 @@
     var dx = Math.max(hx, 100 - hx) / 100 * w, dy = Math.max(hy, 100 - hy) / 100 * h;
     view.style.setProperty('--u', (Math.sqrt(dx * dx + dy * dy) / 100).toFixed(3) + 'px');
   }
+  /* Outer rim: a layer under the darkness that lifts bright spots at the edge, so lights and bright objects stand out more than the rest. */
+  each(document.querySelectorAll('.sim-view .sim-dark'), function (dark) {
+    var lift = document.createElement('div');
+    lift.className = 'sim-layer sim-rimlight';
+    lift.setAttribute('aria-hidden', 'true');
+    dark.parentNode.insertBefore(lift, dark);
+  });
   each(document.querySelectorAll('.sim-view'), function (view) {
     view._homeX = pct(view, '--cx', 50);
     view._homeY = pct(view, '--cy', 50);

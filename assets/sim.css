@@ -76,10 +76,13 @@ html:not(.js) .sim-control { display: none; }
 
 /* Outer rim: faint vision left at the far edge, so the loss looks like a dark ring around the center.
    Strongest low and at the sides, where the far periphery tends to last longest. */
-.sim-view { --rim: radial-gradient(ellipse farthest-side at 50% 42%, #000 84%, rgba(0, 0, 0, 0.68) 97%); }
+.sim-view { --rim: radial-gradient(ellipse farthest-side at 50% 42%, #000 88%, rgba(0, 0, 0, 0.5) 97%); }
 .sim-view.is-rim .sim-dark { -webkit-mask-image: var(--rim); mask-image: var(--rim); }
 .sim-view.is-rim .sim-blur {
-  -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 6 * var(--u)), #000 calc(var(--r) + 3 * var(--u))), radial-gradient(ellipse farthest-side at 50% 42%, transparent 80%, #000 94%);
-  mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 6 * var(--u)), #000 calc(var(--r) + 3 * var(--u))), radial-gradient(ellipse farthest-side at 50% 42%, transparent 80%, #000 94%);
+  -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 6 * var(--u)), #000 calc(var(--r) + 3 * var(--u))), radial-gradient(ellipse farthest-side at 50% 42%, transparent 85%, #000 95%);
+  mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 6 * var(--u)), #000 calc(var(--r) + 3 * var(--u))), radial-gradient(ellipse farthest-side at 50% 42%, transparent 85%, #000 95%);
   -webkit-mask-composite: source-over; mask-composite: add;
 }
+.sim-rimlight { display: none; }
+.sim-view.is-rim .sim-rimlight { display: block; -webkit-backdrop-filter: brightness(1.2) contrast(1.9) saturate(0.7); backdrop-filter: brightness(1.2) contrast(1.9) saturate(0.7);
+  -webkit-mask-image: radial-gradient(ellipse farthest-side at 50% 42%, transparent 85%, #000 95%); mask-image: radial-gradient(ellipse farthest-side at 50% 42%, transparent 85%, #000 95%); }
