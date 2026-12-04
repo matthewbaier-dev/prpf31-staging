@@ -13,7 +13,6 @@
     [100, 'Severe night blindness', 'only the brightest lights can be seen']
   ];
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var TRACE_MS = 1000;
   function pick(levels, v) {
     for (var i = 0; i < levels.length; i++) { if (v <= levels[i][0]) { return levels[i]; } }
     return levels[levels.length - 1];
@@ -33,6 +32,7 @@
     this.trail = [];
     this.home = views.map(function (v) { return { x: pct(v, '--cx', 50), y: pct(v, '--cy', 50) }; });
     this.offset = { x: 0, y: 0 };
+    this.traceMs = Number(scene.getAttribute('data-eyes-trace')) || 1000;
   }
   Scanner.prototype.rate = function () {
     var r = Number(this.scene.getAttribute('data-eyes-rate') || document.documentElement.getAttribute('data-eyes-rate'));
@@ -84,7 +84,8 @@
   };
   Scanner.prototype.drawTrail = function () {
     var now = performance.now();
-    this.trail = this.trail.filter(function (p) { return now - p.t < TRACE_MS; });
+    var ms = this.traceMs;
+    this.trail = this.trail.filter(function (p) { return now - p.t < ms; });
     var self = this;
     this.views.forEach(function (v, i) {
       if (v.getAttribute('data-eyes-mode') !== 'trace') { return; }
@@ -93,10 +94,11 @@
       var layers = self.trail.map(function (p) {
         var x = Math.max(8, Math.min(92, self.home[i].x + p.x));
         var y = Math.max(8, Math.min(92, self.home[i].y + p.y));
-        var keep = 1 - (now - p.t) / TRACE_MS;
+        var keep = 1 - (now - p.t) / ms;
         var a = (1 - 0.8 * keep).toFixed(3);
         return 'radial-gradient(circle at ' + x.toFixed(1) + '% ' + y.toFixed(1) + '%, rgba(0,0,0,' + a + ') var(--r), #000 calc(var(--r) + var(--f)))';
       });
+      if (layers.length && v.classList.contains('is-rim')) { layers.push('var(--rim)'); }
       var img = layers.length ? layers.join(', ') : '';
       dark.style.webkitMaskImage = img;
       dark.style.maskImage = img;
