@@ -21,7 +21,7 @@
 <link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/learn.css">
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="/assets/sim.css">
+<link rel="stylesheet" href="/assets/sim.css?v=20261204">
 </head>
 <body>
 <div class="staging-banner">Staging preview of unpublished changes. The live site is <a href="https://prpf31.org">prpf31.org</a>.</div>
@@ -82,13 +82,13 @@
         <filter id="rp-night" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="0.85" exponent="5.4" offset="0"/><feFuncG type="gamma" amplitude="0.85" exponent="5.4" offset="0"/><feFuncB type="gamma" amplitude="0.85" exponent="5.4" offset="0"/></feComponentTransfer><feColorMatrix type="saturate" values="0.8"/></filter>
         <filter id="cat-glare" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
           <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.2126 0.7152 0.0722 0 0" result="lum"/>
-          <feComponentTransfer in="lum" result="mask"><feFuncA type="table" tableValues="0 0 0 0 0 0 0.05 0.35 0.8 1"/></feComponentTransfer>
+          <feComponentTransfer in="lum" result="mask"><feFuncA type="table" tableValues="0 0 0 0 0 0 0 0.04 0.4 1"/></feComponentTransfer>
           <feComposite in="SourceGraphic" in2="mask" operator="in" result="bright"/>
-          <feGaussianBlur in="bright" stdDeviation="4" result="g1"/>
-          <feGaussianBlur in="bright" stdDeviation="14" result="g2"/>
-          <feGaussianBlur in="bright" stdDeviation="40" result="g3"/>
-          <feMerge result="glow"><feMergeNode in="g3"/><feMergeNode in="g2"/><feMergeNode in="g2"/><feMergeNode in="g1"/></feMerge>
-          <feComponentTransfer in="glow"><feFuncR type="linear" slope="1.5"/><feFuncG type="linear" slope="1.5"/><feFuncB type="linear" slope="1.5"/></feComponentTransfer>
+          <feGaussianBlur in="bright" stdDeviation="3" result="g1"/>
+          <feGaussianBlur in="bright" stdDeviation="12" result="g2"/>
+          <feGaussianBlur in="bright" stdDeviation="34" result="g3"/>
+          <feMerge result="glow"><feMergeNode in="g3"/><feMergeNode in="g2"/><feMergeNode in="g1"/></feMerge>
+          <feComponentTransfer in="glow"><feFuncR type="linear" slope="0.9"/><feFuncG type="linear" slope="0.9"/><feFuncB type="linear" slope="0.9"/></feComponentTransfer>
         </filter>
       </svg>
       <div class="sim-pair">
@@ -204,6 +204,6 @@
   </div>
 </footer>
 <script src="/assets/learn.js" defer></script>
-<script src="/assets/sim.js" defer></script>
+<script src="/assets/sim.js?v=20261204" defer></script>
 </body>
 </html>

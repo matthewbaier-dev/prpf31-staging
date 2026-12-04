@@ -1,4 +1,5 @@
-/* PRPF31 Vision Loss Simulator: sliders for side vision loss and night blindness, checkboxes for added effects. */
+/* PRPF31 Vision Loss Simulator: sliders for side vision loss and night blindness, checkboxes for added effects,
+   and Moving eyes, which makes the clear area jump the way our eyes do (optionally leaving a fading trace). */
 (function () {
   var sideLevels = [
     [15, 'Little loss', 'the whole scene is visible'],
@@ -11,20 +12,109 @@
     [70, 'Moderate night blindness', 'only lights and brightly lit areas stand out'],
     [100, 'Severe night blindness', 'only the brightest lights can be seen']
   ];
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TRACE_MS = 1000;
   function pick(levels, v) {
     for (var i = 0; i < levels.length; i++) { if (v <= levels[i][0]) { return levels[i]; } }
     return levels[levels.length - 1];
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.sim-scene'), function (scene) {
-    var view = scene.querySelector('.sim-view');
-    if (!view) { return; }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function pct(view, name, fallback) {
+    var v = parseFloat(getComputedStyle(view).getPropertyValue(name));
+    return isNaN(v) ? fallback : v;
+  }
+
+  /* Moving eyes: one path per scene, shared by every RP view in it, so side-by-side views stay comparable. */
+  function Scanner(scene, views) {
+    this.scene = scene;
+    this.views = views;
+    this.timer = null;
+    this.frame = null;
+    this.trail = [];
+    this.home = views.map(function (v) { return { x: pct(v, '--cx', 50), y: pct(v, '--cy', 50) }; });
+    this.offset = { x: 0, y: 0 };
+  }
+  Scanner.prototype.rate = function () {
+    var r = Number(this.scene.getAttribute('data-eyes-rate') || document.documentElement.getAttribute('data-eyes-rate'));
+    return r > 0 ? r : 3.5;
+  };
+  Scanner.prototype.start = function () {
+    if (this.timer || reduceMotion) { return; }
+    var self = this;
+    var tick = function () {
+      self.jump();
+      var gap = 1000 / self.rate();
+      self.timer = setTimeout(tick, gap * (0.8 + Math.random() * 0.4));
+    };
+    tick();
+    var draw = function () { self.drawTrail(); self.frame = requestAnimationFrame(draw); };
+    this.frame = requestAnimationFrame(draw);
+  };
+  Scanner.prototype.stop = function () {
+    clearTimeout(this.timer); this.timer = null;
+    cancelAnimationFrame(this.frame); this.frame = null;
+    this.trail = [];
+    this.offset = { x: 0, y: 0 };
+    var self = this;
+    this.views.forEach(function (v, i) {
+      v.style.setProperty('--cx', self.home[i].x + '%');
+      v.style.setProperty('--cy', self.home[i].y + '%');
+      var dark = v.querySelector('.sim-dark');
+      if (dark) { dark.style.webkitMaskImage = ''; dark.style.maskImage = ''; }
+    });
+  };
+  Scanner.prototype.jump = function () {
+    var now = performance.now();
+    this.trail.push({ x: this.offset.x, y: this.offset.y, t: now });
+    var r = pct(this.views[0], '--r', 30);
+    if (Math.random() < 0.25 && (this.offset.x || this.offset.y)) {
+      this.offset = { x: 0, y: 0 };
+    } else {
+      var angle = Math.random() * Math.PI * 2;
+      var dist = r * (0.45 + Math.random() * 0.5);
+      this.offset = { x: Math.cos(angle) * dist * 0.75, y: Math.sin(angle) * dist };
+    }
+    var self = this;
+    this.views.forEach(function (v, i) {
+      var x = Math.max(8, Math.min(92, self.home[i].x + self.offset.x));
+      var y = Math.max(8, Math.min(92, self.home[i].y + self.offset.y));
+      v.style.setProperty('--cx', x.toFixed(1) + '%');
+      v.style.setProperty('--cy', y.toFixed(1) + '%');
+    });
+  };
+  Scanner.prototype.drawTrail = function () {
+    var now = performance.now();
+    this.trail = this.trail.filter(function (p) { return now - p.t < TRACE_MS; });
+    var self = this;
+    this.views.forEach(function (v, i) {
+      if (v.getAttribute('data-eyes-mode') !== 'trace') { return; }
+      var dark = v.querySelector('.sim-dark');
+      if (!dark) { return; }
+      var layers = self.trail.map(function (p) {
+        var x = Math.max(8, Math.min(92, self.home[i].x + p.x));
+        var y = Math.max(8, Math.min(92, self.home[i].y + p.y));
+        var keep = 1 - (now - p.t) / TRACE_MS;
+        var a = (1 - 0.8 * keep).toFixed(3);
+        return 'radial-gradient(circle at ' + x.toFixed(1) + '% ' + y.toFixed(1) + '%, rgba(0,0,0,' + a + ') var(--r), #000 calc(var(--r) + var(--f)))';
+      });
+      var img = layers.length ? layers.join(', ') : '';
+      dark.style.webkitMaskImage = img;
+      dark.style.maskImage = img;
+    });
+  };
+
+  each(document.querySelectorAll('.sim-scene'), function (scene) {
+    var views = Array.prototype.slice.call(scene.querySelectorAll('.sim-view'));
+    if (!views.length) { return; }
     var range = scene.querySelector('.sim-range[data-sim="side"]');
     var level = scene.querySelector('.sim-level[data-sim="side"]');
     if (range) {
       var updateSide = function () {
         var v = Number(range.value);
-        var r = (6 + 84 * Math.pow(1 - v / 100, 1.5)) * (Number(view.getAttribute('data-scale')) || 1);
-        view.style.setProperty('--r', r.toFixed(1) + '%');
+        views.forEach(function (view) {
+          var r = (6 + 84 * Math.pow(1 - v / 100, 1.5)) * (Number(view.getAttribute('data-scale')) || 1);
+          view.style.setProperty('--r', r.toFixed(1) + '%');
+        });
         var l = pick(sideLevels, v);
         if (level) { level.textContent = l[1]; }
         range.setAttribute('aria-valuetext', l[1] + ': ' + l[2]);
@@ -40,7 +130,7 @@
         var v = Number(night.value) / 100;
         var exponent = (1.5 + 6.5 * v).toFixed(2);
         var amplitude = (1 - 0.25 * v).toFixed(2);
-        Array.prototype.forEach.call(funcs, function (f) { f.setAttribute('exponent', exponent); f.setAttribute('amplitude', amplitude); });
+        each(funcs, function (f) { f.setAttribute('exponent', exponent); f.setAttribute('amplitude', amplitude); });
         var l = pick(nightLevels, Number(night.value));
         if (nightLevel) { nightLevel.textContent = l[1]; }
         night.setAttribute('aria-valuetext', l[1] + ': ' + l[2]);
@@ -48,11 +138,32 @@
       night.addEventListener('input', updateNight);
       updateNight();
     }
-    Array.prototype.forEach.call(scene.querySelectorAll('[data-sim-toggle]'), function (box) {
-      var target = box.getAttribute('data-sim-scope') === 'scene' ? scene : view;
-      var apply = function () { target.classList.toggle('is-' + box.getAttribute('data-sim-toggle'), box.checked); };
+    var scanner = null;
+    each(scene.querySelectorAll('[data-sim-toggle]'), function (box) {
+      var name = box.getAttribute('data-sim-toggle');
+      var targets = box.getAttribute('data-sim-scope') === 'scene' ? [scene] : views;
+      if (name === 'eyes' && reduceMotion) {
+        box.checked = false;
+        box.disabled = true;
+        var note = scene.querySelector('.sim-eyes-note');
+        if (note) { note.hidden = false; }
+      }
+      var apply = function () {
+        targets.forEach(function (t) { t.classList.toggle('is-' + name, box.checked); });
+        if (name === 'eyes') {
+          scanner = scanner || new Scanner(scene, views);
+          if (box.checked) { scanner.start(); } else { scanner.stop(); }
+        }
+      };
       box.addEventListener('change', apply);
       apply();
     });
+  });
+
+  /* Review page only: switch between jump speeds. */
+  each(document.querySelectorAll('input[name="eyes-rate"]'), function (radio) {
+    var set = function () { if (radio.checked) { document.documentElement.setAttribute('data-eyes-rate', radio.value); } };
+    radio.addEventListener('change', set);
+    set();
   });
 })();
