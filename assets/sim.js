@@ -137,6 +137,14 @@
     return (6 + 84 * Math.pow(t, 1.5)) * s + (115 - 90 * s) * Math.pow(t, 6);
   }
 
+  /* Near the "less" end the loss also fades out (--fade, eased over the last quarter of the slider), so
+     the dark, blurred edge dissolves instead of sliding off the picture as a ring. */
+  function applySide(v, view) {
+    var x = Math.min(1, Math.max(0, v / 25));
+    view.style.setProperty('--rn', sideRadius(v, view).toFixed(1));
+    view.style.setProperty('--fade', (x * x * (3 - 2 * x)).toFixed(3));
+  }
+
   each(document.querySelectorAll('.sim-scene'), function (scene) {
     var views = Array.prototype.slice.call(scene.querySelectorAll('.sim-view'));
     if (!views.length) { return; }
@@ -145,7 +153,7 @@
     if (range) {
       var updateSide = function () {
         var v = Number(range.value);
-        views.forEach(function (view) { view.style.setProperty('--rn', sideRadius(v, view).toFixed(1)); });
+        views.forEach(function (view) { applySide(v, view); });
         var l = pick(sideLevels, v);
         if (level) { level.textContent = l[1]; }
         range.setAttribute('aria-valuetext', l[1] + ': ' + l[2]);
@@ -156,7 +164,7 @@
     /* A scene with no slider can fix its side loss (data-side) and keep the eyes moving (data-eyes="on"),
        pausing while it is off screen. */
     if (!range && scene.hasAttribute('data-side')) {
-      views.forEach(function (view) { view.style.setProperty('--rn', sideRadius(Number(scene.getAttribute('data-side')), view).toFixed(1)); });
+      views.forEach(function (view) { applySide(Number(scene.getAttribute('data-side')), view); });
     }
     if (scene.getAttribute('data-eyes') === 'on') {
       var always = new Scanner(scene, views);

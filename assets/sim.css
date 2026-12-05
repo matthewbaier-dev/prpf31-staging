@@ -13,7 +13,9 @@
 .sim-scene:not(.is-night) .night, .sim-scene.is-night .day { display: none !important; }
 
 /* Side vision loss: dark, softly blurred edge */
-.sim-blur { -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 6 * var(--u)), #000 calc(var(--r) + 3 * var(--u))); mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 6 * var(--u)), #000 calc(var(--r) + 3 * var(--u))); }
+.sim-blur { -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 3 * var(--u)), #000 calc(var(--r) + var(--f))); mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - 3 * var(--u)), #000 calc(var(--r) + var(--f))); }
+/* fades the whole loss out near the "less" end of the slider (set by sim.js) */
+.sim-blur, .sim-dark, .sim-rimlight { opacity: var(--fade, 1); }
 .sim-dark { background: radial-gradient(circle at var(--cx) var(--cy), rgba(0, 0, 0, 0) var(--r), rgba(0, 0, 0, 0.97) calc(var(--r) + var(--f))); }
 
 /* Night blindness on the RP side: dark tones sink into black, lights spread a little */
@@ -82,7 +84,7 @@ html:not(.js) .sim-control { display: none; }
 .sim-view.is-rim .sim-dark { -webkit-mask-image: var(--rim); mask-image: var(--rim); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 .sim-rimlight { display: none; }
 .sim-view.is-rim .sim-rimlight { display: block; -webkit-backdrop-filter: brightness(1.2) contrast(1.9) saturate(0.7); backdrop-filter: brightness(1.2) contrast(1.9) saturate(0.7);
-  -webkit-mask-image: var(--rim-lift), radial-gradient(circle at var(--cx) var(--cy), transparent var(--r), #000 calc(var(--r) + var(--f)));
-  mask-image: var(--rim-lift), radial-gradient(circle at var(--cx) var(--cy), transparent var(--r), #000 calc(var(--r) + var(--f)));
+  -webkit-mask-image: var(--rim-lift), radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) + 0.6 * var(--f)), #000 calc(var(--r) + 1.6 * var(--f)));
+  mask-image: var(--rim-lift), radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) + 0.6 * var(--f)), #000 calc(var(--r) + 1.6 * var(--f)));
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   -webkit-mask-composite: source-in; mask-composite: intersect; }
