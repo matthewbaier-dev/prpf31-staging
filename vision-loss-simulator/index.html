@@ -21,7 +21,7 @@
 <link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/learn.css">
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="/assets/sim.css?v=20261204e">
+<link rel="stylesheet" href="/assets/sim.css?v=20261204f">
 </head>
 <body>
 <div class="staging-banner">Staging preview of unpublished changes. The live site is <a href="https://prpf31.org">prpf31.org</a>.</div>
@@ -173,7 +173,7 @@
 
   <section class="lp-section" aria-labelledby="brain-h">
     <h2 id="brain-h">Why We Sometimes Think We See More Than We Do</h2>
-    <figure class="sim-scene" id="scene-brain" data-eyes-rate="3" data-eyes-trace="2000">
+    <figure class="sim-scene" id="scene-brain" data-eyes-rate="3" data-eyes-trace="2000" data-side="60" data-eyes="on">
       <div class="sim-review-pair">
         <div>
           <p class="sim-label">What We Actually See</p>
@@ -192,15 +192,7 @@
           </div>
         </div>
       </div>
-      <div class="sim-control">
-        <label class="sim-control-label" for="brain-range">Side vision loss</label>
-        <div class="sim-range-row"><span aria-hidden="true">Less</span><input class="sim-range" data-sim="side" type="range" id="brain-range" min="0" max="100" step="1" value="60"><span aria-hidden="true">More</span></div>
-        <p class="sim-level" data-sim="side" aria-hidden="true">Moderate loss</p>
-        <div class="sim-checks">
-          <label class="sim-check"><input type="checkbox" data-sim-toggle="eyes" checked>Moving eyes</label>
-        </div>
-        <p class="sim-eyes-note" hidden>Your device is set to reduce motion, so the eyes stay still here.</p>
-      </div>
+      <p class="sim-eyes-note" hidden>Your device is set to reduce motion, so the eyes stay still here.</p>
     </figure>
     <p>Our eyes jump from spot to spot several times a second, and the brain combines what each glance takes in into one picture. On the left is what we actually see at any one moment. On the right is the picture our brain pieces together from the last few glances, which is why it can feel as if we see much more than the narrow area that is actually clear.</p>
     <p>Many of us with RP move our eyes and head more to make up for lost side vision. In one study of people walking a set course, those with RP made about 2.9 quick eye movements a second, against 2.1 for people with typical vision, and moved their heads more. This is how we sometimes spot things the people around us assume we can't see. It also means anything that moves into a gap between glances, like a cyclist or a child, isn't in the picture until we look that way.</p>
@@ -243,6 +235,6 @@
   </div>
 </footer>
 <script src="/assets/learn.js" defer></script>
-<script src="/assets/sim.js?v=20261204e" defer></script>
+<script src="/assets/sim.js?v=20261204f" defer></script>
 </body>
 </html>

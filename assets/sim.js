@@ -128,6 +128,15 @@
     if (window.ResizeObserver) { new ResizeObserver(function () { setUnit(view); }).observe(view); }
   });
 
+  /* Clear-area radius for a side-loss slider value (0 = less, 100 = more). Scenes with a smaller tunnel
+     (data-scale) still open fully at the "less" end: the last term grows only near 0 and takes every
+     view to the same radius there, past the farthest corner, so nothing dark or blurred is left. */
+  function sideRadius(v, view) {
+    var t = 1 - v / 100;
+    var s = Number(view.getAttribute('data-scale')) || 1;
+    return (6 + 84 * Math.pow(t, 1.5)) * s + (115 - 90 * s) * Math.pow(t, 6);
+  }
+
   each(document.querySelectorAll('.sim-scene'), function (scene) {
     var views = Array.prototype.slice.call(scene.querySelectorAll('.sim-view'));
     if (!views.length) { return; }
@@ -136,16 +145,34 @@
     if (range) {
       var updateSide = function () {
         var v = Number(range.value);
-        views.forEach(function (view) {
-          var r = (6 + 84 * Math.pow(1 - v / 100, 1.5)) * (Number(view.getAttribute('data-scale')) || 1);
-          view.style.setProperty('--rn', r.toFixed(1));
-        });
+        views.forEach(function (view) { view.style.setProperty('--rn', sideRadius(v, view).toFixed(1)); });
         var l = pick(sideLevels, v);
         if (level) { level.textContent = l[1]; }
         range.setAttribute('aria-valuetext', l[1] + ': ' + l[2]);
       };
       range.addEventListener('input', updateSide);
       updateSide();
+    }
+    /* A scene with no slider can fix its side loss (data-side) and keep the eyes moving (data-eyes="on"),
+       pausing while it is off screen. */
+    if (!range && scene.hasAttribute('data-side')) {
+      views.forEach(function (view) { view.style.setProperty('--rn', sideRadius(Number(scene.getAttribute('data-side')), view).toFixed(1)); });
+    }
+    if (scene.getAttribute('data-eyes') === 'on') {
+      var always = new Scanner(scene, views);
+      if (reduceMotion) {
+        var still = scene.querySelector('.sim-eyes-note');
+        if (still) { still.hidden = false; }
+      } else {
+        views.forEach(function (v) { v.classList.add('is-eyes'); });
+        if (window.IntersectionObserver) {
+          new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) { always.start(); } else { always.stop(); }
+          }).observe(scene);
+        } else {
+          always.start();
+        }
+      }
     }
     var night = scene.querySelector('.sim-range[data-sim="night"]');
     var nightLevel = scene.querySelector('.sim-level[data-sim="night"]');
