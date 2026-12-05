@@ -678,7 +678,7 @@ def build_about():
 
   <section class="lp-section" aria-labelledby="who-h">
     <h2 id="who-h">Who We Are</h2>
-    <p>The PRPF31 Foundation was founded in 2026 by three families living with PRPF31 retinitis pigmentosa (RP11): the Baier, Bergstein and Dudley families. Its founding directors are Matthew Baier, Jordan Bergstein and Michele Dudley. It is a California nonprofit public benefit corporation and runs PRPF31.org, a free, independent community for people and families living with PRPF31 RP, run by patients for patients.</p>
+    <p>The PRPF31 Foundation was founded in 2026 by three families living with PRPF31 retinitis pigmentosa (RP11): the Baier, Bergstein and Dudley families. It is a California nonprofit public benefit corporation and runs PRPF31.org, a free, independent community for people and families living with PRPF31 RP, run by patients for patients.</p>
   </section>
 
   <section class="lp-section" aria-labelledby="mission-h">
