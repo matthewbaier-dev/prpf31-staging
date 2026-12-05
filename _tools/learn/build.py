@@ -87,27 +87,41 @@ def markup(text):
 # ---------- shared chrome ----------
 
 NAV_GROUPS = [
-    ("about", "About PRPF31", [("/#what-is-prpf31", "PRPF31 Explained"), ("/#symptoms", "Symptoms"), ("/vision-loss-simulator/", "Vision Loss Simulator"), ("/#inheritance", "Inheritance")]),
-    ("care", "Testing &amp; Care", [("/#genetic-testing", "Genetic Testing"), ("/#next-steps", "Next Steps")]),
+    ("learn", "Learn", [("/learn/", "PRPF31 Academy"), ("/#what-is-prpf31", "PRPF31 Explained"), ("/#symptoms", "Symptoms"), ("/#inheritance", "Inheritance"), ("/vision-loss-simulator/", "Vision Loss Simulator")]),
+    ("community", "Community", [("/#community", "Our Private Group"), ("/#why-organize", "Why We Organize")]),
     ("research", "Research &amp; Trials", [("/#why-prpf31-is-different", "Why PRPF31 Is Different"), ("/#treatment-research", "Research"), ("/#which-trials", "Which Trials Fit You")]),
-    ("community", "Community", [("/#why-organize", "Why We Organize"), ("/#community", "Our Private Group"), ("/#about", "About Us")]),
+    ("care", "Testing &amp; Care", [("/#genetic-testing", "Genetic Testing"), ("/#next-steps", "Next Steps")]),
 ]
+NAV_LINKS = [("about", "/about/", "About"), ("faq", "/#faq", "Questions")]
+CURRENT = ' aria-current="page"'
 
-def nav(current="learn"):
+def nav(current="learn", path=None):
+    """Site menu. The group or link named by `current` is marked, and so is the item for `path`.
+    The home page carries its own copy of this menu in index.html: keep the two the same."""
     g = []
     for gid, label, items in NAV_GROUPS:
-        lis = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items)
+        lis = "".join(f'<li><a href="{h}"{CURRENT if h == path else ""}>{t}</a></li>' for h, t in items)
+        cur = " is-current" if gid == current else ""
         g.append(f'''        <div class="menu-group">
-          <button type="button" class="group-toggle" aria-expanded="false" aria-controls="menu-{gid}">{label}</button>
+          <button type="button" class="group-toggle{cur}" aria-expanded="false" aria-controls="menu-{gid}">{label}</button>
           <p class="group-label" id="menu-{gid}-label">{label}</p>
           <ul class="group-list" id="menu-{gid}" aria-labelledby="menu-{gid}-label">{lis}</ul>
         </div>''')
-    if current == "learn":
-        g.append('        <div class="menu-group menu-single"><a class="group-link is-current" href="/learn/" aria-current="true">Learn</a></div>')
-    else:
-        g.append('        <div class="menu-group menu-single"><a class="group-link" href="/learn/">Learn</a></div>')
-    g.append('        <div class="menu-group menu-single"><a class="group-link" href="/#faq">Questions</a></div>')
+    for lid, href, label in NAV_LINKS:
+        if lid == current:
+            g.append(f'        <div class="menu-group menu-single"><a class="group-link is-current" href="{href}" aria-current="page">{label}</a></div>')
+        else:
+            g.append(f'        <div class="menu-group menu-single"><a class="group-link" href="{href}">{label}</a></div>')
     return "\n".join(g)
+
+def refresh_nav(path, current):
+    """Swap in the current menu on a page that is maintained by hand rather than built here."""
+    full = os.path.join(OUT, path.lstrip("/"), "index.html")
+    html = open(full).read()
+    start = html.index('<div class="menu-panel" id="menu-panel">\n') + len('<div class="menu-panel" id="menu-panel">\n')
+    end = html.index('\n      </div>\n    </nav>', start)
+    with open(full, "w") as f:
+        f.write(html[:start] + nav(current, path) + html[end:])
 
 def page(title, desc, path, hero, body, extra_head="", full_title=None, strip=True, current="learn", title_suffix=" | PRPF31 Academy", extra_script=""):
     canonical = BASE + path
@@ -145,7 +159,7 @@ def page(title, desc, path, hero, body, extra_head="", full_title=None, strip=Tr
     <nav class="sitenav" aria-label="Site">
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
       <div class="menu-panel" id="menu-panel">
-{nav(current)}
+{nav(current, path)}
       </div>
     </nav>
   </div>
@@ -492,6 +506,8 @@ def build_guide(g):
     write(f'/learn/{g["slug"]}/', page(g["title"], g["lede"], f'/learn/{g["slug"]}/', h, body))
 
 def build_vision():
+    # Out of date: the live page is vision-loss-simulator/index.html, edited by hand since Dec 4, 2026.
+    # Kept for reference only; not called.
     path = "/vision-loss-simulator/"
     title = "PRPF31 Vision Loss Simulator"
     lede = "See how PRPF31 retinitis pigmentosa (RP11) can change what someone sees in everyday places. Use the controls under each picture to change what it shows."
@@ -650,6 +666,48 @@ def build_vision():
 </div>'''
     write(path, page(title, lede, path, h, body, extra_head='<link rel="stylesheet" href="/assets/sim.css">\n', strip=False, current="about", title_suffix=" | PRPF31.org", extra_script='<script src="/assets/sim.js" defer></script>\n'))
 
+def build_about():
+    # Placeholder for review on staging (Dec 4, 2026). Don't publish until Matthew has approved the text,
+    # including naming the founding families.
+    path = "/about/"
+    title = "About the PRPF31 Foundation"
+    lede = "The nonprofit behind PRPF31.org, founded by three families living with PRPF31 retinitis pigmentosa."
+    h = hero([("Home", "/"), ("About", None)], "About", esc(title), esc(lede))
+    body = '''<div class="wrap lp-main">
+  <p class="callout">Draft placeholder for review. The wording on this page is not final.</p>
+
+  <section class="lp-section" aria-labelledby="who-h">
+    <h2 id="who-h">Who We Are</h2>
+    <p>The PRPF31 Foundation was founded in 2026 by three families living with PRPF31 retinitis pigmentosa (RP11): the Baier, Bergstein and Dudley families. It is a California nonprofit public benefit corporation and runs PRPF31.org, a free, independent community for people and families living with PRPF31 RP, run by patients for patients.</p>
+  </section>
+
+  <section class="lp-section" aria-labelledby="mission-h">
+    <h2 id="mission-h">Our Mission</h2>
+    <p>To bring together people and families affected by PRPF31 wherever they live, help them understand the condition and take part in research, and work with researchers, clinicians and other foundations to move PRPF31 toward treatments.</p>
+  </section>
+
+  <section class="lp-section" aria-labelledby="do-h">
+    <h2 id="do-h">What We Do</h2>
+    <ul>
+      <li>Plain-language guides to PRPF31, RP and genetic testing, including <a href="/learn/">PRPF31 Academy</a>, our free course, and the <a href="/vision-loss-simulator/">Vision Loss Simulator</a>.</li>
+      <li>A <a href="/#community">private Facebook group</a> where patients and families can find each other.</li>
+      <li>Outreach to RP communities in several languages.</li>
+      <li>Bringing families and researchers together, so the people living with PRPF31 have a voice in research.</li>
+    </ul>
+  </section>
+
+  <section class="lp-section" aria-labelledby="ind-h">
+    <h2 id="ind-h">Independence</h2>
+    <p>We don't sell anything, we take no money from companies and we don't endorse any company, treatment or trial.</p>
+  </section>
+
+  <section class="lp-section" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <p>Questions or ideas? Email us at <a href="mailto:hello@prpf31.org">hello@prpf31.org</a> or <a href="https://www.facebook.com/profile.php?id=61595063795062">message us on Facebook</a>.</p>
+  </section>
+</div>'''
+    write(path, page(title, lede, path, h, body, strip=False, current="about", title_suffix=" | PRPF31.org"))
+
 def build_old_vision_redirect():
     # The simulator first went live at /what-rp-can-look-like/; keep that address working.
     new = BASE + "/vision-loss-simulator/"
@@ -696,7 +754,10 @@ if __name__ == "__main__":
         build_stage(st)
     for g in C.GUIDES:
         build_guide(g)
-    build_vision()
+    # The simulator page is now edited by hand (Dec 4, 2026), so build_vision() is out of date and no longer
+    # runs; only its menu is refreshed here.
+    refresh_nav("/vision-loss-simulator/", "learn")
+    build_about()
     build_old_vision_redirect()
     build_old_stage_redirects()
     # sanity: every guide URL used in steps exists
