@@ -18,7 +18,7 @@ HUB = {
         ("Free Sources and Our Own Guides", "Most steps are free videos, readings and interactive pages from places like the National Eye Institute, MedlinePlus and Cold Spring Harbor Laboratory. Where we couldn't find a good plain explanation, we wrote a short guide ourselves."),
         ("Track Your Progress", "Tick off each step as you finish it. Your progress is saved only in this browser (we don't collect it)."),
     ],
-    "note": "This course is for general learning and isn't medical advice. Your retina specialist and genetic counselor know your situation and are the right people to ask about your own eyes, results and family. Where we link to other websites, we chose each one because it explains something well. We don't endorse any company, treatment or trial.",
+    "note": "This course is for general learning and isn't medical advice. Your retina specialist and genetic counselor know your situation and are the right people to ask about your own eyes, results and family. Where we link to other websites, we chose each one because it explains something well.",
 }
 
 # Step types: video, reading, interactive, audio, course, paper, guide
@@ -195,7 +195,7 @@ STAGES = [
         "time": "About 1 hour",
         "summary": "The main approaches in development, explained by type.",
         "outcome": "By the end of this chapter you'll understand the main kinds of treatment being developed for PRPF31 (RP11) and for RP in general and why the amount of PRPF31 matters.",
-        "why": "There is no approved treatment for PRPF31 RP yet. Knowing how each approach works makes news stories and trial descriptions easier to follow. We describe approaches by type and don't endorse any company, treatment or trial.",
+        "why": "There is no approved treatment for PRPF31 RP yet. Knowing how each approach works makes news stories and trial descriptions easier to follow. We describe approaches by type.",
         "steps": [
             {"n": 14, "type": "reading", "title": "What Is Gene Therapy?", "source": "American Society of Gene and Cell Therapy", "time": "10 min",
              "url": "https://patienteducation.asgct.org/understanding-cell-gene-therapy/what-is-gene-therapy",
@@ -520,7 +520,7 @@ The American Academy of Ophthalmology's page on [optical coherence tomography](h
         "title": "How Treatments Could Raise PRPF31",
         "lede": "The main approaches being studied for PRPF31 (RP11) and for RP in general, described by type.",
         "body": """
-There is no approved treatment for PRPF31 RP yet. Everything on this page is still being researched and none of it has been proven safe and effective for PRPF31 RP. We don't endorse any company, treatment or trial.
+There is no approved treatment for PRPF31 RP yet. Everything on this page is still being researched and none of it has been proven safe and effective for PRPF31 RP.
 
 Most PRPF31 changes leave cells with too little PRPF31 protein, so most approaches built for PRPF31 aim to raise the amount.
 
