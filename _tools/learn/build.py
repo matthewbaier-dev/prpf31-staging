@@ -698,7 +698,7 @@ def build_about():
 
   <section class="lp-section" aria-labelledby="ind-h">
     <h2 id="ind-h">Independence</h2>
-    <p>The PRPF31 Foundation is independent. We serve everyone affected by PRPF31, not any one family, company or organization, and we make our own decisions. We don't sell anything, we take no money from companies and we don't endorse any company, treatment or trial.</p>
+    <p>The PRPF31 Foundation is independent. We serve everyone affected by PRPF31, not any one family, company or organization, and we make our own decisions. The Foundation does not sell anything and does not take money from companies.</p>
     <p>PRPF31 is a small field, and the people who lead the Foundation have their own ties within it. Those ties are personal, not the Foundation's. Our bylaws and conflict of interest policy require each of us to disclose our interests every year and to stay out of any decision in which we have one.</p>
   </section>
 
