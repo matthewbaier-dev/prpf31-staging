@@ -667,15 +667,12 @@ def build_vision():
     write(path, page(title, lede, path, h, body, extra_head='<link rel="stylesheet" href="/assets/sim.css">\n', strip=False, current="about", title_suffix=" | PRPF31.org", extra_script='<script src="/assets/sim.js" defer></script>\n'))
 
 def build_about():
-    # Placeholder for review on staging (Dec 4, 2026). Don't publish until Matthew has approved the text,
-    # including naming the founding families.
+    # Approved by Matthew and published Dec 15, 2026 (Jordan and Michele reviewed it Dec 14 and 15).
     path = "/about/"
     title = "About the PRPF31 Foundation"
     lede = "The nonprofit behind PRPF31.org, founded by three families living with PRPF31 retinitis pigmentosa."
     h = hero([("Home", "/"), ("About", None)], "About", esc(title), esc(lede))
     body = '''<div class="wrap lp-main">
-  <p class="callout">Draft placeholder for review. The wording on this page is not final.</p>
-
   <section class="lp-section" aria-labelledby="who-h">
     <h2 id="who-h">Who We Are</h2>
     <p>The PRPF31 Foundation was founded in 2026 by three families living with PRPF31 retinitis pigmentosa (RP11): the Baier, Bergstein and Dudley families. It is a California nonprofit public benefit corporation and runs PRPF31.org, a free, independent community for people and families living with PRPF31 RP, run by patients for patients.</p>
