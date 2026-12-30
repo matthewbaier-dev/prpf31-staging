@@ -304,6 +304,21 @@ html:not(.js) .sitenav { display: none; }
 .pager-title { font-family: var(--font-head); font-size: 1.35rem; font-weight: 600; color: var(--link); line-height: 1.25; }
 @media (max-width: 40rem) { .pager-next { text-align: left; justify-items: start; } }
 
+/* ---------- Diagrams copied from the home page ---------- */
+:root { --dia-blue-fill: #D9E6F3; --dia-blue-stroke: #1F4E7A; --dia-off: #DFE5EC; }
+@media (prefers-color-scheme: dark) { :root { --dia-blue-fill: #143457; --dia-blue-stroke: #9CC3E6; --dia-off: #172B44; } }
+figure.dia { margin: 1.75rem 0 2rem; max-width: 30rem; }
+figure.dia svg { display: block; width: 100%; height: auto; overflow: visible; }
+figure.dia figcaption { margin-top: 0.875rem; font-size: 1.125rem; line-height: 1.5; color: var(--muted); }
+.dia text { fill: var(--ink); font-family: var(--font-body); }
+.dia .s { font-size: 21px; }
+.dia .b { font-weight: 700; }
+.dia .box { fill: var(--panel); stroke: var(--rule); stroke-width: 2; }
+.dia .blue { fill: var(--dia-blue-fill); stroke: var(--dia-blue-stroke); stroke-width: 2; }
+.dia .off { fill: var(--dia-off); stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 4; }
+.dia .ln { fill: none; stroke: var(--muted); stroke-width: 2.5; }
+.dia .thin { stroke-width: 1.75; }
+
 /* ---------- Guides ---------- */
 .guide { max-width: var(--col); margin: 0 auto; padding-top: 2rem; }
 .guide > p, .guide > ul, .guide > ol, .guide > h2, .guide > .az, .guide > .terms, .guide > .az-letter, .guide > .sources, .guide > .guide-done { max-width: var(--measure); }
@@ -317,6 +332,8 @@ html:not(.js) .sitenav { display: none; }
 .guide ol.num li::before { content: counter(n); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--marker); color: var(--marker-ink); font-weight: 700; font-size: 1.05rem; }
 .guide .callout { margin: 1.5rem 0; }
 .tests { list-style: none; margin: 1.5rem 0; padding: 0; display: grid; gap: 1rem; }
+.guide .tests { margin: 1.5rem 0; padding: 0; }
+.guide .tests > li { margin-bottom: 0; }
 .test { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 1.25rem 1.35rem 0.6rem; box-shadow: var(--shadow); }
 .test h3 { font-size: 1.45rem; margin: 0 0 0.75rem; line-height: 1.25; }
 .test dl { margin: 0; display: grid; gap: 0.7rem; }

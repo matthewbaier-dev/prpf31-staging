@@ -18,3 +18,11 @@ Styles and progress tracking live in assets/learn.css and assets/learn.js.
 - build.py also builds the About page (/about/), currently a draft placeholder.
 - The Vision Loss Simulator page (vision-loss-simulator/index.html) is now edited by hand. build.py no
   longer rebuilds it (build_vision() is out of date and not called); it only refreshes the page's menu.
+
+## Information pages (Dec 30, 2026)
+
+- pages.py holds the text for /test-results/, /inheritance/ and /clinical-trials/. build.py turns it into pages.
+- The trials page gives study details from ClinicalTrials.gov. Check them again before publishing and at least
+  every few months, then update the text and the CHECKED date at the top of pages.py.
+- The inheritance diagram is copied from the home page when the site is built, so edit it there.
+- When these pages go live, add them to the live site's sitemap.xml.

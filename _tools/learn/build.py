@@ -3,6 +3,7 @@
 import html, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import content as C
+import pages as P
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/prpf31-staging"
 BASE = "https://prpf31.org"
@@ -87,10 +88,10 @@ def markup(text):
 # ---------- shared chrome ----------
 
 NAV_GROUPS = [
-    ("learn", "Learn", [("/learn/", "PRPF31 Academy"), ("/#what-is-prpf31", "PRPF31 Explained"), ("/#symptoms", "Symptoms"), ("/#inheritance", "Inheritance"), ("/vision-loss-simulator/", "Vision Loss Simulator")]),
+    ("learn", "Learn", [("/learn/", "PRPF31 Academy"), ("/#what-is-prpf31", "PRPF31 Explained"), ("/#symptoms", "Symptoms"), ("/inheritance/", "Inheritance"), ("/vision-loss-simulator/", "Vision Loss Simulator")]),
     ("community", "Community", [("/#community", "Our Private Group"), ("/#why-organize", "Why We Organize")]),
-    ("research", "Research &amp; Trials", [("/#why-prpf31-is-different", "Why PRPF31 Is Different"), ("/#treatment-research", "Research"), ("/#which-trials", "Which Trials Fit You")]),
-    ("care", "Testing &amp; Care", [("/#genetic-testing", "Genetic Testing"), ("/#next-steps", "Next Steps")]),
+    ("research", "Research &amp; Trials", [("/#why-prpf31-is-different", "Why PRPF31 Is Different"), ("/#treatment-research", "Research"), ("/#which-trials", "Which Trials Fit You"), ("/clinical-trials/", "Clinical Trials")]),
+    ("care", "Testing &amp; Care", [("/#genetic-testing", "Genetic Testing"), ("/test-results/", "Understanding a Test Result"), ("/#next-steps", "Next Steps")]),
 ]
 NAV_LINKS = [("about", "/about/", "About"), ("faq", "/#faq", "Questions")]
 CURRENT = ' aria-current="page"'
@@ -705,6 +706,38 @@ def build_about():
 </div>'''
     write(path, page(title, lede, path, h, body, strip=False, current="about", title_suffix=" | PRPF31.org"))
 
+def home_figure(fid):
+    """Copy a diagram from the home page so there is only one version of it to maintain."""
+    src = open(os.path.join(OUT, "index.html")).read()
+    m = re.search(r'<figure class="dia" id="' + re.escape(fid) + r'">.*?</figure>', src, re.S)
+    assert m, fid
+    return m.group(0)
+
+def studies_block(studies):
+    out = []
+    for name, rows in studies:
+        dl = "".join(f'<div><dt>{esc(k)}</dt><dd>{inline(v)}</dd></div>' for k, v in rows)
+        out.append(f'<li class="test"><h3 id="{slugify(name)}">{esc(name)}</h3><dl>{dl}</dl></li>')
+    return '<ul class="tests">' + "".join(out) + "</ul>"
+
+def build_info_page(p):
+    """Standalone pages for people arriving from a search: test results, inheritance and trials. Text is in pages.py."""
+    makers = {"md": markup, "terms": terms_block, "studies": studies_block, "figure": home_figure}
+    parts = [makers[kind](val) for kind, val in p["body"]]
+    items = [("guide", "Written by the PRPF31 Foundation")]
+    if p.get("pill"):
+        items.insert(0, ("clock", p["pill"]))
+    h = hero([("Home", "/"), (esc(p["title"]), None)], p["eyebrow"], esc(p["title"]), esc(p["lede"]), pills(items))
+    lis = "".join(f'<li>{link(esc(t), u)}</li>' for t, u in p["sources"])
+    body = f'''
+<div class="wrap lp-main">
+  <article class="guide">
+    {"".join(parts)}
+    <section class="sources" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ol>{lis}</ol></section>
+  </article>
+</div>'''
+    write(p["path"], page(p["title"], p["desc"], p["path"], h, body, full_title=p["full_title"], strip=False, current=p["nav"]))
+
 def build_old_vision_redirect():
     # The simulator first went live at /what-rp-can-look-like/; keep that address working.
     new = BASE + "/vision-loss-simulator/"
@@ -755,6 +788,8 @@ if __name__ == "__main__":
     # runs; only its menu is refreshed here.
     refresh_nav("/vision-loss-simulator/", "learn")
     build_about()
+    for p in P.PAGES:
+        build_info_page(p)
     build_old_vision_redirect()
     build_old_stage_redirects()
     # sanity: every guide URL used in steps exists
@@ -763,4 +798,4 @@ if __name__ == "__main__":
         if s["type"] == "guide":
             assert s["url"] in slugs, s["url"]
     assert [s["n"] for s in ALL_STEPS] == list(range(1, len(ALL_STEPS) + 1))
-    print("built", 2 + len(C.STAGES) + len(C.GUIDES), "pages into", OUT)
+    print("built", 2 + len(P.PAGES) + len(C.STAGES) + len(C.GUIDES), "pages into", OUT)
