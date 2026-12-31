@@ -4,6 +4,7 @@ import html, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import content as C
 import pages as P
+import signup as S
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/prpf31-staging"
 BASE = "https://prpf31.org"
@@ -89,7 +90,7 @@ def markup(text):
 
 NAV_GROUPS = [
     ("learn", "Learn", [("/learn/", "PRPF31 Academy"), ("/#what-is-prpf31", "PRPF31 Explained"), ("/#symptoms", "Symptoms"), ("/inheritance/", "Inheritance"), ("/vision-loss-simulator/", "Vision Loss Simulator")]),
-    ("community", "Community", [("/#community", "Our Private Group"), ("/#why-organize", "Why We Organize")]),
+    ("community", "Community", [("/#community", "Our Private Group"), ("/sign-up/", "Sign Up"), ("/community-map/", "Community Map"), ("/#why-organize", "Why We Organize")]),
     ("research", "Research &amp; Trials", [("/#why-prpf31-is-different", "Why PRPF31 Is Different"), ("/#treatment-research", "Research"), ("/#which-trials", "Which Trials Fit You"), ("/clinical-trials/", "Clinical Trials")]),
     ("care", "Testing &amp; Care", [("/#genetic-testing", "Genetic Testing"), ("/test-results/", "Understanding a Test Result"), ("/#next-steps", "Next Steps")]),
 ]
@@ -157,6 +158,7 @@ def page(title, desc, path, hero, body, extra_head="", full_title=None, strip=Tr
 <div class="sitebar">
   <div class="wrap sitebar-inner">
     <a class="site-name" href="/"><img class="site-icon" src="/assets/logo-icon.svg" width="32" height="32" alt="">PRPF31<span>.org</span><span class="vh"> home</span></a>
+    <a class="bar-cta" href="/sign-up/"{CURRENT if path == "/sign-up/" else ""}>Sign Up</a>
     <nav class="sitenav" aria-label="Site">
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
       <div class="menu-panel" id="menu-panel">
@@ -738,6 +740,15 @@ def build_info_page(p):
 </div>'''
     write(p["path"], page(p["title"], p["desc"], p["path"], h, body, full_title=p["full_title"], strip=False, current=p["nav"]))
 
+def build_signup():
+    """The sign-up form and the community map. Text and forms are in signup.py."""
+    t, d = "Sign Up and Be Counted", "Sign up to hear about PRPF31 (RP11) research, studies and trials and be counted on the community map. For people and families living with retinitis pigmentosa 11, anywhere in the world."
+    h = hero([("Home", "/"), ("Sign Up", None)], "Community", t, "For people and families living with PRPF31 (RP11), anywhere in the world. It takes about two minutes.", pills([("guide", "Run by the PRPF31 Foundation")]))
+    write("/sign-up/", page(t, d, "/sign-up/", h, S.signup_body(), full_title=t + " | PRPF31.org", strip=False, current="community", extra_script='<script src="/assets/signup.js" defer></script>\n'))
+    t, d = "PRPF31 Community Map", "Where people and families living with PRPF31 retinitis pigmentosa (RP11) have signed up, by country and US state."
+    h = hero([("Home", "/"), ("Community Map", None)], "Community", t, "Where people and families living with PRPF31 (RP11) have signed up, by country and US state.")
+    write("/community-map/", page(t, d, "/community-map/", h, S.map_body(), full_title=t + " | PRPF31.org", strip=False, current="community", extra_script='<script src="/assets/community-map.js" defer></script>\n'))
+
 def build_old_vision_redirect():
     # The simulator first went live at /what-rp-can-look-like/; keep that address working.
     new = BASE + "/vision-loss-simulator/"
@@ -790,6 +801,7 @@ if __name__ == "__main__":
     build_about()
     for p in P.PAGES:
         build_info_page(p)
+    build_signup()
     build_old_vision_redirect()
     build_old_stage_redirects()
     # sanity: every guide URL used in steps exists
@@ -798,4 +810,4 @@ if __name__ == "__main__":
         if s["type"] == "guide":
             assert s["url"] in slugs, s["url"]
     assert [s["n"] for s in ALL_STEPS] == list(range(1, len(ALL_STEPS) + 1))
-    print("built", 2 + len(P.PAGES) + len(C.STAGES) + len(C.GUIDES), "pages into", OUT)
+    print("built", 4 + len(P.PAGES) + len(C.STAGES) + len(C.GUIDES), "pages into", OUT)

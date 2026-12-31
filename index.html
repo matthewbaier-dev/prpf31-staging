@@ -608,6 +608,14 @@ strong { font-weight: 700; }
 }
 .sitebar { background: transparent; box-shadow: none; transition: background-color .25s ease, box-shadow .25s ease; }
 .sitebar-inner { min-height: var(--bar-h); }
+.site-name { margin-right: auto; }
+.sitebar .bar-cta { order: 1; margin-left: auto; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.15rem; border-radius: 999px; background: #001839; color: #F8F4E9; font-size: 1.05rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.sitebar .bar-cta:hover { background: #1F4E7A; }
+.sitenav { order: 1; }
+@container (max-width: 27rem) { .sitebar .bar-cta { padding: 0 0.8rem; } .sitebar-inner { gap: 0.5rem; } .menu-toggle { padding: 0 0.7rem; } }
+@container (max-width: 23rem) { .site-name { font-size: 0; } .site-name .site-icon { margin-right: 0; } }
+@container (max-width: 17rem) { .sitebar .bar-cta { display: none; } }
+@container (min-width: 66rem) { .sitebar .bar-cta { order: 2; margin-left: 0; } .sitenav { margin-left: auto; } }
 .sitebar.is-stuck { background: #FFFFFF; box-shadow: 0 1px 0 rgba(0, 24, 57, 0.08), 0 8px 24px rgba(0, 24, 57, 0.08); }
 .site-name { opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s; font-family: var(--font-body); }
 .sitebar.is-stuck .site-name { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .25s ease, visibility 0s; }
@@ -626,6 +634,7 @@ html:not(.js) .site-name { display: none; }
 .hero { border-bottom: 0; background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 70%, #F4F7FB 100%); position: relative; margin-top: calc(-1 * var(--bar-h)); }
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #001839 0%, #1F4E7A 45%, var(--gold) 100%); }
 .hero-wrap { position: relative; }
+.hero { container-type: inline-size; }
 .brand { position: absolute; z-index: 19; top: 0.6rem; left: 1.25rem; display: block; line-height: 0; border-radius: 10px; }
 .brand-logo { width: var(--logo-w); height: auto; display: block; }
 .topbar { position: absolute; top: calc(var(--bar-h) + 0.75rem); right: 1.25rem; padding: 0; }
@@ -642,6 +651,9 @@ html:not(.js) .site-name { display: none; }
 @media (max-width: 36rem) {
   :root { --bar-h: 4rem; --logo-w: 10rem; }
 }
+/* Very narrow, or enlarged text: a smaller logo beside the buttons, then the logo below them */
+@container (max-width: 25rem) { .hero-wrap { --logo-w: max(6rem, calc(100cqi - 14.75rem)); } }
+@container (max-width: 20.75rem) { .hero-wrap { --logo-w: 9rem; } .brand { top: var(--bar-h); } .hero-body { padding-top: calc(var(--logo-w) * 0.76 + 5.5rem); } }
 
 /* Splicing animation in PRPF31 Explained; plays once when scrolled into view */
 .sa-exon { fill: #001839; stroke: var(--dia-blue-stroke); stroke-width: 1.5; }
@@ -716,6 +728,7 @@ html.motion main section.rv.in { opacity: 1; transform: none; }
 <div class="sitebar">
   <div class="wrap sitebar-inner">
     <a class="site-name" href="#top" aria-hidden="true" tabindex="-1"><img class="site-icon" src="assets/logo-icon.svg" width="32" height="32" alt="">PRPF31<span>.org</span></a>
+    <a class="bar-cta" href="sign-up/">Sign Up</a>
     <nav class="sitenav" aria-label="Sections">
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
       <div class="menu-panel" id="menu-panel">
@@ -735,6 +748,8 @@ html.motion main section.rv.in { opacity: 1; transform: none; }
           <p class="group-label" id="menu-community-label">Community</p>
           <ul class="group-list" id="menu-community" aria-labelledby="menu-community-label">
             <li><a href="#community">Our Private Group</a></li>
+            <li><a href="sign-up/">Sign Up</a></li>
+            <li><a href="community-map/">Community Map</a></li>
             <li><a href="#why-organize">Why We Organize</a></li>
           </ul>
         </div>
@@ -998,12 +1013,12 @@ html.motion main section.rv.in { opacity: 1; transform: none; }
     </div>
   </section>
 
-  <section id="updates" aria-labelledby="updates-h" hidden>
-    <h2 id="updates-h">Updates</h2>
-    <p>Sign up to hear about research studies, clinical trials and news relevant to PRPF31. Every person who signs up helps show researchers and drug developers how many of us there are and that we are ready to take part.</p>
-    <p>We will never sell anyone's details or share them without permission.</p>
+  <section id="updates" aria-labelledby="updates-h">
+    <h2 id="updates-h">Sign Up and Be Counted</h2>
+    <p>Sign up to hear about PRPF31 research, studies and trials, wherever in the world you live. You can also be counted on our <a href="community-map/">community map</a>, which shows researchers and companies how many of us there are.</p>
+    <p>We never sell anyone's details or share them without permission.</p>
     <div class="cta-row">
-      <a class="btn btn-solid" href="#updates" id="signup-link">Sign up for updates</a>
+      <a class="btn btn-solid" href="sign-up/">Sign up</a>
     </div>
   </section>
 

@@ -1,0 +1,10 @@
+{
+  "sample": true,
+  "updated": "2026-12-30",
+  "minimum": 5,
+  "total": 208,
+  "countries": { "US": 96, "GB": 17, "DE": 14, "CA": 12, "FR": 11, "AU": 10, "IT": 9, "NO": 8, "ES": 7, "IL": 5 },
+  "elsewhere": { "Other countries in Europe": 8, "All other countries": 11 },
+  "states": { "CA": 18, "TX": 11, "NY": 10, "FL": 9, "PA": 7, "IL": 6, "MI": 6, "NC": 6, "OH": 5, "OR": 5 },
+  "elsewhereUS": { "All other states": 13 }
+}

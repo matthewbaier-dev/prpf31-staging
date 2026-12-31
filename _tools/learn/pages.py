@@ -228,7 +228,6 @@ Natural history studies follow people over time without giving a treatment. Rese
         ("md", f"""
 ## Wider Studies That Are Open
 
-- [Uni-Rare]({NCT}NCT05589714) is a registry and natural history study for people 4 and over with a change in one of the rarer retinal disease genes. It gives no treatment. The Foundation Fighting Blindness funds it and more than 30 eye centers in 13 countries are recruiting. A study center can say whether a PRPF31 result qualifies.
 - The free [My Retina Tracker Registry](https://www.fightingblindness.org/my-retina-tracker-registry) is open to people with any inherited retinal disease. It helps researchers find people for studies and trials.
 - Some trials take people with RP whatever their gene. Some want people who still have useful sight and others want people with severe vision loss. Our home page explains [which trials fit which stage](/#which-trials). ClinicalTrials.gov can [show the RP studies that are recruiting](https://clinicaltrials.gov/search?cond=Retinitis%20Pigmentosa&aggFilters=status:rec), although many of those are for other genes.
 
@@ -253,7 +252,7 @@ These come from the listings for the PRPF31 studies so far.
 - Eyes that can be photographed well, which a cataract can prevent.
 - No recent eye surgery and no other study treatment in the months before.
 
-Having had a gene therapy or cell therapy can rule someone out of some later studies. The US and Australian natural history study and Uni-Rare both have that rule.
+Having had a gene therapy or cell therapy can rule someone out of some later studies. The US and Australian natural history study has that rule.
 
 ## Questions to Ask Before Joining
 
@@ -281,7 +280,6 @@ Some clinics sell stem cell treatments for eye diseases that have not been appro
     ],
     "sources": [
         (f"ClinicalTrials.gov: PRPF31 studies, checked {CHECKED}.", "https://clinicaltrials.gov/search?term=PRPF31"),
-        ("ClinicalTrials.gov: Uni-Rare study listing.", NCT + "NCT05589714"),
         ("National Institutes of Health: Clinical trials, the basics.", "https://www.nih.gov/health-information/nih-clinical-research-trials-you/basics"),
         ("US Food and Drug Administration: Important patient and consumer information about regenerative medicine therapies.", "https://www.fda.gov/vaccines-blood-biologics/consumers-biologics/important-patient-and-consumer-information-about-regenerative-medicine-therapies"),
         ("Foundation Fighting Blindness: Stem cell clinics and the FDA, 2019.", "https://www.fightingblindness.org/news/fda-wins-case-against-stem-cell-clinic-that-blinded-patients-with-bogus-treatment-668"),
